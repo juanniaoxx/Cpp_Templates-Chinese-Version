@@ -1,0 +1,2282 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/appE/">
+      
+      
+        <link rel="prev" href="../appD/">
+      
+      
+        <link rel="next" href="../../glossary/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>附录 E 概念 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#附录-e-概念" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              附录 E　概念
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#e1-使用概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.1 使用概念
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e2-定义概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.2 定义概念
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e3-基于约束的重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3 基于约束的重载
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E.3 基于约束的重载">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e31-约束包含" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3.1 约束包含
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e32-约束与标签分派" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3.2 约束与标签分派
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e4-概念使用建议" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4 概念使用建议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E.4 概念使用建议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e41-测试概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4.1 测试概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e42-概念粒度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4.2 概念粒度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e43-二进制兼容性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4.3 二进制兼容性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#e1-使用概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.1 使用概念
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e2-定义概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.2 定义概念
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e3-基于约束的重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3 基于约束的重载
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E.3 基于约束的重载">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e31-约束包含" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3.1 约束包含
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e32-约束与标签分派" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.3.2 约束与标签分派
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e4-概念使用建议" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4 概念使用建议
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="E.4 概念使用建议">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e41-测试概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4.1 测试概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e42-概念粒度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4.2 概念粒度
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#e43-二进制兼容性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E.4.3 二进制兼容性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="附录-e-概念">附录 E　概念<a class="headerlink" href="#附录-e-概念" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Appendix E · Concepts</div>
+
+<div class="chap-meta"><span>约 4325 字</span><span>阅读约 10 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：附录 E Concepts（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本附录导读</p>
+<p>本附录介绍 C++20 的概念（concepts）：</p>
+<ol>
+<li><strong>使用概念</strong>：E.1 说明如何在模板声明中施加概念约束。</li>
+<li><strong>定义概念</strong>：E.2 介绍 concept 定义的语法与要点。</li>
+<li><strong>基于约束的重载</strong>：E.3 讨论按约束重载，以及约束包含（E.3.1）与约束和标签分派的配合（E.3.2）。</li>
+<li><strong>概念技巧</strong>：E.4 给出测试概念、控制概念粒度与二进制兼容性方面的建议。</li>
+</ol>
+</div>
+<p>多年来，C++ 语言的设计者们一直在探索如何约束模板的形参。例如，对于我们那个原型式的 <code>max()</code> 模板，我们希望一开始就声明：凡是不能用小于运算符比较的类型，都不应调用它。另一些模板则可能要求：只能用合法的「迭代器」类型（这里的「合法」有某种形式化定义），或者合法的「算术」类型（它可能比内建算术类型的集合更宽泛）来实例化。</p>
+<p><strong>概念</strong>（concept）是对一个或多个模板形参的一组具名<strong>约束</strong>（constraint）。在 C++11 尚在制定之时，人们曾为它设计过一套非常丰富的概念体系，但把该特性整合进语言规范最终耗费了委员会过多的资源，那一版概念也就被从 C++11 中去掉了。其后一段时间，有人提出了该特性的另一种设计，看起来它最终会以某种形式进入语言。事实上，就在本书付印之前，标准化委员会投票决定把这一新设计并入 C++20 的草案。本附录介绍这套较新设计的主要组成要素。</p>
+<p>在本书正文中，我们已经讨论过概念的动机并展示了它的一些应用：</p>
+<ul>
+<li>
+<p>第 6.5 节（原书第 103 页）说明了如何用要求与概念来限定一个构造函数：仅当模板形参可转换为字符串时才启用它（以免把一个构造函数误当作拷贝构造函数使用）。</p>
+</li>
+<li>
+<p>第 18.4 节（原书第 377 页）展示了如何用概念来规定并要求「用于表示几何对象的类型」所应满足的约束。</p>
+</li>
+</ul>
+<h2 id="e1-使用概念">E.1 使用概念<a class="headerlink" href="#e1-使用概念" title="Permanent link">&para;</a></h2>
+<p>先来看如何在客户代码中使用概念（所谓客户代码，指定义模板的代码，它不一定定义那些施加于模板形参之上的概念）。</p>
+<p><strong>处理要求</strong></p>
+<p>下面是我们惯用的双形参 <code>max()</code> 模板，只不过给它加上了一个约束：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="n">LessThanComparable</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>唯一新增的东西就是 requires 子句</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">requires</span><span class="w"> </span><span class="n">LessThanComparable</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>它假定我们此前已经声明过——多半是通过包含某个头文件——概念 <code>LessThanComparable</code>。</p>
+<p>这样的概念是一个<strong>布尔谓词</strong>（Boolean predicate，即产生 <code>bool</code> 类型值的表达式），其求值结果是常量表达式。这一点很重要，因为约束是在编译期求值的，因而不会给生成的代码带来任何开销：这个受约束的模板所生成的代码，与我们别处讨论过的无约束版本一样快。</p>
+<p>当我们试图使用这个模板时，只有在 requires 子句求值完毕并得出 <code>true</code> 之后，它才会被实例化。若求值为 <code>false</code>，就可能报出错误，说明是哪一部分要求没有满足（或者，也可能选中另一个不违反这些要求的匹配重载模板）。</p>
+<p>requires 子句不必用概念来表达（尽管这样做是好习惯，而且往往能给出更好的诊断）：任何布尔常量表达式都可以用。例如，正如第 6.5 节（原书第 103 页）所讨论的，下面这段代码确保某个模板构造函数不会被当作拷贝构造函数使用：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Person</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">STR</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">requires</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">is_convertible_v</span><span class="o">&lt;</span><span class="n">STR</span><span class="p">,</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Person</span><span class="p">(</span><span class="n">STR</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">STR</span><span class="o">&gt;</span><span class="p">(</span><span class="n">n</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"TMPL-CONSTR for '"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"'</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这里，不使用具名概念（见 E.2 节，原书第 742 页）可能是合适的，因为这个<strong>特设</strong>（ad hoc）布尔表达式（此处用的是类型萃取）</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">is_convertible_v</span><span class="o">&lt;</span><span class="n">STR</span><span class="p">,</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>被用来解决「模板构造函数可能取代拷贝构造函数被使用」这一问题。如何组织概念与约束，仍是 C++ 社区积极探索的领域，并且很可能随时间演进；但大家似乎普遍认同一点：概念应当反映代码的<strong>含义</strong>，而不是它<strong>能否编译</strong>。</p>
+<p><strong>处理多个要求</strong></p>
+<p>上面的例子只有一个要求，但要求不止一个的情形并不少见。例如，可以设想一个 <code>Sequence</code> 概念，用来描述由元素值构成的序列（与标准中的同名概念一致）；再设想一个模板 <code>find()</code>，给定一个序列和一个值，返回指向该值在该序列中首次出现处的迭代器（如果存在的话）。该模板可以定义如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">Sequence</span><span class="o">&lt;</span><span class="n">Seq</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">           </span><span class="n">EqualityComparable</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">value_type</span><span class="o">&gt;</span>
+<span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="w"> </span><span class="n">find</span><span class="p">(</span><span class="n">Seq</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">seq</span><span class="p">,</span>
+<span class="w">                            </span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">value_type</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">find</span><span class="p">(</span><span class="n">seq</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">seq</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里，任何对该模板的调用都会先逐一检查每个要求，只有所有要求都得出 <code>true</code> 时，该模板才可能被选中用于该调用并被实例化（当然，前提是重载解析没有因为其他原因丢弃它，比如另一个模板是更好的匹配）。</p>
+<p>也可以用 <code>||</code> 表达「择一」的要求。这种写法很少需要，也不应随意使用，因为 requires 子句中过度使用 <code>||</code> 运算符可能拖累编译资源（也就是让编译明显变慢）。不过在某些场合它确实很方便。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">Integral</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">||</span>
+<span class="w">           </span><span class="n">FloatingPoint</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">power</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
+</code></pre></div>
+<p>单个要求也可以涉及多个模板形参，而单个概念也可以表达作用于多个模板形参的谓词。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">SomeConcept</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">)</span>
+</code></pre></div>
+<p>由此可见，概念可以在各类型形参之间施加关系。</p>
+<p><strong>单个要求的简写形式</strong></p>
+<p>为减轻 requires 子句在记法上的负担，当约束每次只涉及一个形参时，可以使用一种语法上的捷径。用上面那个受约束的 <code>max()</code> 模板的声明来演示这种简写，也许最为直观：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="n">LessThanComparable</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这在功能上等价于前面 <code>max()</code> 的定义。不过，重新声明一个受约束的模板时，必须使用与原始声明相同的形式（在这个意义上，它是功能等价，而非等价）。</p>
+<p>对 <code>find()</code> 模板中的两个要求之一，我们也可以使用同样的简写：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="n">Sequence</span><span class="w"> </span><span class="n">Seq</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">EqualityComparable</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">value_type</span><span class="o">&gt;</span>
+<span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="w"> </span><span class="n">find</span><span class="p">(</span><span class="n">Seq</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">seq</span><span class="p">,</span>
+<span class="w">                            </span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">value_type</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">val</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">find</span><span class="p">(</span><span class="n">seq</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">seq</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>同样，对于序列类型而言，这与前面 <code>find()</code> 模板的定义等价。</p>
+<h2 id="e2-定义概念">E.2 定义概念<a class="headerlink" href="#e2-定义概念" title="Permanent link">&para;</a></h2>
+<p>概念很像类型为 <code>bool</code> 的 <code>constexpr</code> 变量模板，只是其类型并不显式写出：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">concept</span><span class="w"> </span><span class="nc">LessThanComparable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">;</span>
+</code></pre></div>
+<p>这里的「...」也许可以换成一个表达式，它使用各种萃取来判断类型 <code>T</code> 是否确实可用 <code>&lt;</code> 运算符比较；但概念提案提供了一个简化此事的工具：<strong>requires 表达式</strong>（requires expression，它有别于上文所述的 requires 子句）。该概念的完整定义可能长这样：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">LessThanComparable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>注意 requires 表达式可以带一个可选的形参列表：这些形参永远不会被实参替换，而应视为一组「哑变量」（dummy variables），可在 requires 表达式的主体中用来表达要求。此例中只有一个这样的要求，由下面的短语表达</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="p">;</span>
+</code></pre></div>
+<p>这种语法意味着：(a) 表达式 <code>x</code> <code>&lt;</code> <code>y</code> 在 SFINAE 意义上必须合法；(b) 该表达式的结果必须可转换为 <code>bool</code>。在这种形式的短语中，可以在 <code>-&gt;</code> 记号之前插入关键字 <code>noexcept</code>，以表达「花括号中的表达式应当已知不抛异常」（即把 <code>noexcept(...)</code> 施加于该表达式，结果应为 <code>true</code>）。若不需要这一转换约束，短语中隐含转换的部分（即 <code>-&gt;</code> 类型）可以整个省略；若只须检查表达式是否合法，连花括号也可以去掉，于是短语就化简为一个表达式。例如，</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">Swappable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">swap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>requires 表达式还可以表达对<strong>关联类型</strong>（associated type）的需求。考虑前面假设的 <code>Sequence</code> 概念：除了要求 <code>seq.begin()</code> 这类表达式合法之外，它还要求存在相应的序列迭代器类型。这可以表达如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">Sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="p">(</span><span class="n">Seq</span><span class="w"> </span><span class="n">seq</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="p">;</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">seq</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="p">;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>于是，短语 <code>typename type;</code> 表达的是「该类型存在」这一要求（这称为<strong>类型要求</strong>（type requirement））。此例中必须存在的类型是概念模板形参的一个成员，但情况未必总是如此。例如，我们可以改为要求存在类型 <code>IteratorFor&lt;Seq&gt;</code>，用下面这条要求短语即可做到：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">typename</span><span class="w"> </span><span class="nc">IteratorFor</span><span class="o">&lt;</span><span class="n">Seq</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>上面的 <code>Sequence</code> 概念定义说明：把这些短语一个接一个地列出来，就能把它们组合起来。还有第三类要求短语，即只是调用另一个概念。例如，假定我们已经有一个概念，它刻画的是「迭代器」这一观念。我们希望自己的 <code>Sequence</code> 概念不仅要求 <code>Seq::iterator</code> 是一个类型，还要求该类型满足 <code>Iterator</code> 概念的约束。这可以表达如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">Sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="p">(</span><span class="n">Seq</span><span class="w"> </span><span class="n">seq</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="p">;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">Iterator</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">seq</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Seq</span><span class="o">::</span><span class="n">iterator</span><span class="p">;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>也就是说，我们可以直接在 requires 表达式中加入 requires 子句（这类短语称为<strong>嵌套要求</strong>（nested requirement））。</p>
+<h2 id="e3-基于约束的重载">E.3 基于约束的重载<a class="headerlink" href="#e3-基于约束的重载" title="Permanent link">&para;</a></h2>
+<p>暂时假定我们已经定义了概念 <code>IntegerLike&lt;T&gt;</code> 与 <code>StringLike&lt;T&gt;</code>，并决定编写模板来打印满足其中任一概念的类型的值。可以这样做：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="n">IntegerLike</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">val</span><span class="p">);</span><span class="w">  </span><span class="c1">// #1</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="n">StringLike</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">print</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">val</span><span class="p">);</span><span class="w">   </span><span class="c1">// #2</span>
+</code></pre></div>
+<p>要不是约束不同，这两个声明所声明的是同一个模板。然而，约束是模板签名的一部分，因而使这两个模板能在重载解析中被区分开。具体说来，如果两个模板都被认定为可行候选，而只有模板 <code>#1</code> 的约束得到满足，那么重载就会选中约束得到满足的那个模板。例如，假定 <code>int</code> 满足 <code>IntegerLike</code>、<code>std::string</code> 满足 <code>StringLike</code>，反之不成立：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">print</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">      </span><span class="c1">// 选中模板 #1</span>
+<span class="w">  </span><span class="n">print</span><span class="p">(</span><span class="s">"1"</span><span class="n">s</span><span class="p">);</span><span class="w">   </span><span class="c1">// 选中模板 #2</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>可以设想一种既像字符串、又支持类整数计算的类型。例如，若 <code>"6"_NS</code> 与 <code>"7"_NS</code> 是该类型的两个字面量，则把这两个字面量相乘所得的值应与 <code>"42"_NS</code> 相同。这样的类型可能同时满足 <code>IntegerLike</code> 与 <code>StringLike</code>，因此像 <code>print("42"_NS)</code> 这样的调用将有二义性。</p>
+<h3 id="e31-约束包含">E.3.1 约束包含<a class="headerlink" href="#e31-约束包含" title="Permanent link">&para;</a></h3>
+<p>我们最初讨论「以约束区分的函数模板重载」时，涉及的约束都预期大体上互斥。例如在 <code>IntegerLike</code> 与 <code>StringLike</code> 的例子中，我们可以设想出同时满足这两个概念的类型，但我们预期这种情形足够罕见，以至于重载的 <code>print</code> 模板仍然有用。</p>
+<p>然而，也存在一些概念集合，它们从不互斥，但其中一个「包含」另一个。这方面的经典例子是标准库的迭代器类别：输入迭代器、前向迭代器、双向迭代器、随机访问迭代器，以及 C++17 中的<strong>连续迭代器</strong>（contiguous iterator）。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>假设我们有 <code>ForwardIterator</code> 的定义：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">concept</span><span class="w"> </span><span class="nc">ForwardIterator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span>
+</code></pre></div>
+<p>那么「更细化」的概念 <code>BidirectionalIterator</code> 可以定义如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">concept</span><span class="w"> </span><span class="nc">BidirectionIterator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">ForwardIterator</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">    </span><span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">it</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="o">--</span><span class="n">it</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span>
+<span class="w">    </span><span class="p">};</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 E.1　原书的拼写</p>
+<p>原书此处把这个概念名拼作 <code>BidirectionIterator</code>（比 <code>BidirectionalIterator</code> 少一个 <code>a</code>），而正文其他位置均作 <code>BidirectionalIterator</code>；代码按原书原样保留。</p>
+</div>
+<p>也就是说，我们在前向迭代器已提供的能力之上，再加上施用前缀 <code>operator--</code> 的能力。</p>
+<p>现在考虑 <code>std::advance()</code> 算法（我们称之为 <code>advanceIter()</code>），用受约束的模板分别针对前向迭代器与双向迭代器进行重载：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="n">ForwardIterator</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">D</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">advanceIter</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">it</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">--</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">++</span><span class="n">it</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="n">BidirectionalIterator</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">D</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">advanceIter</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">it</span><span class="p">,</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">--</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">++</span><span class="n">it</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">--</span><span class="n">it</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+<p>用一个普通的前向迭代器（即不是双向迭代器）调用 <code>advanceIter()</code> 时，只有第一个模板的约束得到满足，重载解析是直截了当的：选中第一个模板。然而，双向迭代器会同时满足两个模板的约束。在这种情形下，若重载解析没有其他依据偏好某个候选，它就会偏好其约束包含了另一候选约束的那个候选，反之则不然。包含的精确定义略微超出了本入门附录的范围，但知道下面这点就够了：若约束 <code>C2&lt;Ts...&gt;</code> 的定义中要求约束 <code>C1&lt;Ts...&gt;</code> 以及额外的约束（即用 <code>&amp;&amp;</code> 连接），则前者包含后者。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> 显然，在我们的例子中 <code>BidirectionalIterator&lt;T&gt;</code> 包含 <code>ForwardIterator&lt;T&gt;</code>，因此用双向迭代器调用时会优先选中第二个 <code>advanceIter()</code> 模板。</p>
+<h3 id="e32-约束与标签分派">E.3.2 约束与标签分派<a class="headerlink" href="#e32-约束与标签分派" title="Permanent link">&para;</a></h3>
+<p>回想第 20.2 节（原书第 467 页），我们曾用标签分派来解决 <code>advanceIter()</code> 算法的重载问题。那种方法可以相当优雅地融入受约束的模板。例如，输入迭代器与前向迭代器无法通过其语法接口区分开。于是我们可以转而借助标签，用一个来定义另一个：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">concept</span><span class="w"> </span><span class="nc">ForwardIterator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">InputIterator</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">    </span><span class="k">requires</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">iterator_category</span><span class="p">;</span>
+<span class="w">      </span><span class="n">is_convertible_v</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">iterator_category</span><span class="p">,</span>
+<span class="w">                       </span><span class="n">std</span><span class="o">::</span><span class="n">forward_iterator_tag</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
+</code></pre></div>
+<p>这样一来，<code>ForwardIterator&lt;T&gt;</code> 就包含了 <code>InputIterator&lt;T&gt;</code>，于是现在就可以为这两个迭代器类别分别提供受约束的重载模板了。</p>
+<h2 id="e4-概念使用建议">E.4 概念使用建议<a class="headerlink" href="#e4-概念使用建议" title="Permanent link">&para;</a></h2>
+<p>尽管人们对 C++ 概念的钻研已有多年，实验性实现也以某种形式存在了十多年，但关于它们的广泛经验才刚刚开始积累。我们希望本书未来的版本能就「如何设计受约束的模板库」提供更多实用指导。不过在此之前，我们先给出三点观察。</p>
+<h3 id="e41-测试概念">E.4.1 测试概念<a class="headerlink" href="#e41-测试概念" title="Permanent link">&para;</a></h3>
+<p>概念是合法的常量表达式形式的布尔谓词。因此，给定概念 <code>C</code> 以及一些以该概念为模型的类型 <code>T1</code>、<code>T2</code>……，我们可以用静态断言把这一观察写出来：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">static_assert</span><span class="p">(</span><span class="n">C</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="s">"Model failure"</span><span class="p">);</span>
+</code></pre></div>
+<p>因此，在设计概念时，建议同时设计一些以此方式测试它们的简单类型。这包括那些把概念所蕴含的要求推到边界的类型，用来回答如下问题：</p>
+<ul>
+<li>
+<p>接口和（或）算法是否需要拷贝和（或）移动被建模类型的对象？</p>
+</li>
+<li>
+<p>哪些转换是可接受的？又需要哪些转换？</p>
+</li>
+<li>
+<p>模板所假定的基本操作集合是否唯一？例如，它能否用 <code>*=</code>，或者用 <code>*</code> 与 <code>=</code> 来运作？这里，<strong>原型</strong>（archetype）的概念（见第 28.3 节，原书第 655 页）同样有用。</p>
+</li>
+</ul>
+<h3 id="e42-概念粒度">E.4.2 概念粒度<a class="headerlink" href="#e42-概念粒度" title="Permanent link">&para;</a></h3>
+<p>随着概念成为 C++ 语言的一部分，人们自然会想构建「概念的库」，正如当年类库与模板库一经可用，人们就着手构建它们一样。与其他库一样，人们也自然会想以各种方式对概念分层。我们简要讨论过迭代器类别的例子，而设想在它们旁边再建一套「范围类别」（range categories）、并在其上再建「序列概念」等等，也并非多大的跳跃。</p>
+<p>另一方面，我们可能很想把上述所有概念都建在「基本语法」概念之上。例如，可以设想：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">concept</span><span class="w"> </span><span class="nc">Addable</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div>
+<p>然而并不推荐这样做，因为它是一个没有明确语义内涵的概念，形形色色的类型都会满足它。例如，当 <code>T</code> 与 <code>U</code> 都是 <code>std::string</code> 时它成立，当一个类型是指针、另一个是整数类型时它也成立，当然算术类型更是不在话下。然而在这三种情形中，<code>Addable</code> 的含义根本不同（分别是拼接、迭代器位移，以及各种算术加法）。因此，引入这样的概念，等于给自己的库配上模糊的接口，还很可能触发古怪的二义性。</p>
+<p>相反，概念最好用来建模问题域中真实存在的语义概念。有纪律地这样做，必定会改善我们库的整体设计，因为它会为客户所见的接口带来一致性与清晰性。当年标准模板库（Standard Template Library，STL）被加入 C++ 标准库时，情形正是如此。尽管当时并没有语言层面的「概念」可用，它的设计却处处体现着概念的思路（如迭代器及迭代器层次），接下来的事就都成了历史。</p>
+<h3 id="e43-二进制兼容性">E.4.3 二进制兼容性<a class="headerlink" href="#e43-二进制兼容性" title="Permanent link">&para;</a></h3>
+<p>有经验的 C++ 程序员都知道：某些实体（尤其是函数与成员函数）被编译成低级机器码时，会关联一个名字，这个名字把实体的声明名与其类型和作用域组合起来。这个名字通常称为该实体的<strong>改编后的名字</strong>（mangled name），目标代码链接器正是用它来解析对该实体的引用（例如来自其他目标文件的引用）。例如，定义如下的函数</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">X</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>其改编后的名字在 Itanium C++ ABI [ItaniumABI] 中是 <code>_ZN1X1fEv</code>（该编码中的字母 <code>X</code> 与 <code>f</code> 分别来自命名空间名与函数名）。</p>
+<p>改编后的名字在一个程序中不能「冲突」。因此，如果两个函数有可能共存于同一个程序中，它们改编后的名字就必须不同。这反过来意味着，约束必须编码进函数名（因为除了约束与函数体之外处处相同的模板特化，可能出现在不同的翻译单元中）。考虑下面两个翻译单元：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">HasPlus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">x</span><span class="o">+</span><span class="n">y</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="n">HasPlus</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"TU1</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">g</span><span class="p">();</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w"> </span><span class="n">g</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>和</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">concept</span><span class="w"> </span><span class="nc">HasMult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">requires</span><span class="w"> </span><span class="n">HasMult</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"TU2</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这个程序必须输出</p>
+<div class="language-text highlight"><pre><span></span><code>TU1
+TU2
+</code></pre></div>
+<p>这意味着 <code>f()</code> 的两个定义必须以不同方式改编。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>连续迭代器是 C++17 引入的随机访问迭代器的一种细化。没有为它新增 <code>std::contiguous_iterator_tag</code>，因为若改换标签，那些依赖 <code>std::random_access_iterator_tag</code> 的既有算法就不再会被选中。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>提交标准化审议的规范比这里所说的要稍强一些。它把约束分解为若干「原子成分」（其中包括 requires 表达式的各个部分）构成的集合，再分析这些集合，看其中一个是否明显是另一个的真子集。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>众所周知，GCC 7.1 中概念的实验性实现在这方面是有缺陷的。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../appD/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 附录 D　标准类型工具">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                附录 D　标准类型工具
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../glossary/" class="md-footer__link md-footer__link--next" aria-label="下一页: 术语表">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                术语表
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

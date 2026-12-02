@@ -1,0 +1,2826 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch20/">
+      
+      
+        <link rel="prev" href="../ch19/">
+      
+      
+        <link rel="next" href="../ch21/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 20 章 基于类型属性的重载 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第20章-基于类型属性的重载" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 20 章　基于类型属性的重载
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#201-算法特化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.1 算法特化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202-标签分派" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.2 标签分派
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#203-启用禁用函数模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3 启用/禁用函数模板
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20.3 启用/禁用函数模板">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2031-提供多个特化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.1 提供多个特化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2032-enableif-放在哪里" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.2 EnableIf 放在哪里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2033-编译期-if" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.3 编译期 if
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2034-概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.4 概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#204-类特化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.4 类特化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20.4 类特化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2041-启用禁用类模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.4.1 启用/禁用类模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2042-类模板的标签分派" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.4.2 类模板的标签分派
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#205-实例化安全的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.5 实例化安全的模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#206-标准库中的做法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.6 标准库中的做法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#207-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.7 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#201-算法特化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.1 算法特化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#202-标签分派" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.2 标签分派
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#203-启用禁用函数模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3 启用/禁用函数模板
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20.3 启用/禁用函数模板">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2031-提供多个特化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.1 提供多个特化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2032-enableif-放在哪里" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.2 EnableIf 放在哪里
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2033-编译期-if" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.3 编译期 if
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2034-概念" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.3.4 概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#204-类特化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.4 类特化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="20.4 类特化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2041-启用禁用类模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.4.1 启用/禁用类模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2042-类模板的标签分派" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.4.2 类模板的标签分派
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#205-实例化安全的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.5 实例化安全的模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#206-标准库中的做法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.6 标准库中的做法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#207-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        20.7 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第20章-基于类型属性的重载">第 20 章　基于类型属性的重载<a class="headerlink" href="#第20章-基于类型属性的重载" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 20 · Overloading on Type Properties</div>
+
+<div class="chap-meta"><span>约 9954 字</span><span>阅读约 23 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 20 章 Overloading on Type Properties（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章讨论如何根据类型的属性在多个实现之间分派：</p>
+<ol>
+<li><strong>算法特化</strong>：20.1 以一个排序/交换算法为例，说明针对类型属性做特化的动机。</li>
+<li><strong>tag dispatching</strong>：20.2 用标签类型在重载之间分派。</li>
+<li><strong>启用/禁用函数模板</strong>：20.3 讨论提供多个特化、把 EnableIf 放在哪里、编译期 if 与 concepts。</li>
+<li><strong>类模板特化</strong>：20.4 说明类模板的启用/禁用与 tag dispatching。</li>
+<li><strong>实例化安全模板</strong>：20.5 讨论避免不必要的实例化错误。</li>
+</ol>
+</div>
+<p>函数重载（function overloading）允许把同一个函数名用于多个函数，只要这些函数能够靠各自的形参类型彼此区分开。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="p">);</span>
+</code></pre></div>
+<p>借助函数模板，我们可以针对诸如「指向 <code>T</code> 的指针」或 <code>Array&lt;T&gt;</code> 这样的类型模式（type pattern）进行重载：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="o">*</span><span class="p">);</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">Array</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">);</span>
+</code></pre></div>
+<p>鉴于类型萃取（type trait）的普遍使用（第 19 章对此有专门讨论），人们自然会希望依据模板实参的属性来重载函数模板。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Number</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">Number</span><span class="p">);</span><span class="w">          </span><span class="c1">// 仅适用于数字类型</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Container</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">Container</span><span class="p">);</span><span class="w">       </span><span class="c1">// 仅适用于容器类型</span>
+</code></pre></div>
+<p>然而，C++ 目前并没有提供任何直接表达「基于类型属性的重载」的手段。事实上，上面紧邻的两个 <code>f</code> 函数模板其实是同一个函数模板的两次声明，而非两个彼此不同的重载，因为在比较两个函数模板时，模板形参的名字是被忽略的。</p>
+<p>幸运的是，有若干技术可用来模拟「基于类型属性对函数模板进行重载」这一效果。本章将讨论这些技术，以及促使人们做这类重载的常见动机。</p>
+<h2 id="201-算法特化">20.1 算法特化<a class="headerlink" href="#201-算法特化" title="Permanent link">&para;</a></h2>
+<p>重载函数模板的常见动机之一，是依据对所涉类型的了解，为某个算法提供更特化的版本。考虑一个用于交换两个值的简单 <code>swap()</code> 操作：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">swap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="nf">tmp</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">  </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这一实现涉及三次拷贝操作。不过，对某些类型来说，我们可以提供更高效的 <code>swap()</code> 操作，例如对于这样的 <code>Array&lt;T&gt;</code>：它把数据存储为指向数组内容的指针，外加一个长度：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">swap</span><span class="p">(</span><span class="n">Array</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">swap</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="n">ptr</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="n">ptr</span><span class="p">);</span>
+<span class="w">  </span><span class="n">swap</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="n">len</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>两个 <code>swap()</code> 实现都能正确交换两个 <code>Array&lt;T&gt;</code> 对象的内容，结果完全一致。不过后一个实现更高效，因为它利用了 <code>Array&lt;T&gt;</code> 的额外属性（具体说来，是对 <code>ptr</code> 与 <code>len</code> 及其各自作用的了解），而这些属性对任意类型都不可用。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> 因此，后一个函数模板（在概念上）比前一个更特化，因为对于前一个函数模板所接受类型中的一个子集，它执行的是同一操作。幸运的是，按照函数模板的偏序规则（见 16.2.2 节，原书第 330 页），第二个函数模板同时也是更特化的，所以只要它适用（即实参为 <code>Array&lt;T&gt;</code> 时），编译器就会挑选这个更特化（因而更高效）的函数模板；而当更特化的版本不适用时，则回退到更通用（可能效率较低）的算法。</p>
+<p>这种为泛型算法引入更特化变体的设计与优化手法，称为<strong>算法特化</strong>（algorithm specialization）。更特化的变体适用于该泛型算法全部有效输入中的一个子集，其识别依据是具体的类型或类型的属性，并且通常比该泛型算法最通用的实现更高效。</p>
+<p>实现算法特化的关键，在于这样一个性质：只要更特化的变体适用，它就会被自动选中，而调用方甚至无须知道这些变体存在。在我们的 <code>swap()</code> 示例中，这一点是通过把（概念上）更特化的函数模板（第二个 <code>swap()</code>）与最通用的函数模板（第一个 <code>swap()</code>）构成重载，并确保该更特化的函数模板按 C++ 的偏序规则也确实更特化来实现的。</p>
+<p>并非所有在概念上更特化的算法变体都能直接转换成偏序行为正确的函数模板。接下来的例子请考虑 <code>advanceIter()</code> 函数（类似于 C++ 标准库中的 <code>std::advance()</code>），它把迭代器 <code>x</code> 向前移动 <code>n</code> 步。这个通用算法可作用于任何输入迭代器（input iterator）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">InputIterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">advanceIter</span><span class="p">(</span><span class="n">InputIterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// 线性时间</span>
+<span class="w">    </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>对于某一类迭代器——即提供随机访问操作的那些——我们可以给出更高效的实现：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">RandomAccessIterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">advanceIter</span><span class="p">(</span><span class="n">RandomAccessIterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">                </span><span class="c1">// 常数时间</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>遗憾的是，同时定义这两个函数模板会导致编译器报错，因为——正如引言中所说——仅模板形参名字不同的函数模板不能彼此重载。本章余下部分将讨论一些技术，用以模拟对这些函数模板进行重载的预期效果。</p>
+<div class="admonition note">
+<p class="admonition-title">注 20.1　两种「更特化」</p>
+<p>「在概念上更特化」与「按偏序规则更特化」是两回事：前者说的是对通用算法所接受输入的一个子集执行同样的操作，后者则是语言规则能够判定的结果。<code>swap()</code> 的两个重载恰好两者兼具；标签分派则把前者编码进额外的标签实参，再借普通的函数重载取得后者。<code>advanceIter()</code> 的两个版本在形参模式上完全相同（都是 <code>(I&amp;, D)</code>），概念上再特化也无济于事：按偏序规则二者无法区分，编译器只会把两个声明当成同一个模板的重复定义。</p>
+</div>
+<h2 id="202-标签分派">20.2 标签分派<a class="headerlink" href="#202-标签分派" title="Permanent link">&para;</a></h2>
+<p>实现算法特化的一种做法，是用一个能标识某个变体的唯一类型，给算法的不同实现变体「打标签」。例如，为处理刚才提出的 <code>advanceIter()</code> 问题，我们可以用标准库提供的迭代器类别（iterator category）标签类型——其定义见下文——来标识 <code>advanceIter()</code> 算法的两个实现变体：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">advanceIterImpl</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">input_iterator_tag</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// 线性时间</span>
+<span class="w">    </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">advanceIterImpl</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">,</span>
+<span class="w">                     </span><span class="n">std</span><span class="o">::</span><span class="n">random_access_iterator_tag</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">                </span><span class="c1">// 常数时间</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>然后，<code>advanceIter()</code> 函数模板本身只需把实参与相应的标签一起转发出去：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">advanceIterImpl</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span>
+<span class="w">                  </span><span class="k">typename</span>
+<span class="w">                    </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">iterator_category</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 20.2　为什么不能省去 typename</p>
+<p>这里写成 <code>typename std::iterator_traits&lt;Iterator&gt;::iterator_category()</code>：<code>std::iterator_traits&lt;Iterator&gt;::iterator_category</code> 是依赖名（dependent name），而 <code>Iterator</code> 是模板形参，编译器在解析模板定义时无从判定这个名字究竟指类型还是别的成员，因此必须由 <code>typename</code> 明确声明它是类型；一旦省略，编译器会按非类型的名字去处理它，从而报错。</p>
+</div>
+<p>萃取类（trait class）<code>std::iterator_traits</code> 通过其成员类型 <code>iterator_category</code> 给出迭代器的类别。迭代器类别就是前面提到的那些 <code>_tag</code> 类型之一，用于指明该类型是哪一种迭代器。在 C++ 标准库内部，可用的标签定义如下，这里用继承关系来体现「某标签所描述的类别派生自另一标签的类别」：<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">input_iterator_tag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">output_iterator_tag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">forward_iterator_tag</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">input_iterator_tag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">bidirectional_iterator_tag</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">forward_iterator_tag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">random_access_iterator_tag</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">bidirectional_iterator_tag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>有效运用标签分派的关键，在于各个标签之间的关系。我们的两个 <code>advanceIterImpl()</code> 变体分别以 <code>std::input_iterator_tag</code> 与 <code>std::random_access_iterator_tag</code> 打标签；由于 <code>std::random_access_iterator_tag</code> 继承自 <code>std::input_iterator_tag</code>，每当以随机访问迭代器（random access iterator）调用 <code>advanceIterImpl()</code> 时，普通的函数重载就会优先选择更特化的算法变体（即使用 <code>std::random_access_iterator_tag</code> 的那个）。因此，标签分派依赖的是：由单一的、主函数模板委托给一组 <code>_impl</code> 变体，这些变体的标签方式使得普通的函数重载会选出适用于给定模板实参的最特化算法。</p>
+<p>当算法所用的属性具有自然的层次结构，并且已经有一套提供这些标签值的萃取时，标签分派用起来很合适。当算法特化取决于临时拼凑出来的类型属性时——例如类型 <code>T</code> 是否具有平凡的拷贝赋值运算符（trivial copy assignment operator）——用起来就不那么方便了。为此，我们需要一种更强大的技术。</p>
+<h2 id="203-启用禁用函数模板">20.3 启用/禁用函数模板<a class="headerlink" href="#203-启用禁用函数模板" title="Permanent link">&para;</a></h2>
+<p>算法特化所做的事情，是提供若干不同的函数模板，再依据模板实参的属性在它们之间做出选择。遗憾的是，无论是函数模板的偏序（见 16.2.2 节，原书第 330 页），还是重载解析（见附录 C），都不足以表达更高级形式的算法特化。</p>
+<p>C++ 标准库为此提供的一个辅助工具是 <code>std::enable_if</code>，6.3 节（原书第 98 页）已经介绍过它。本节讨论如何通过引入一个对应的别名模板（alias template）来实现这个辅助工具；为避免与标准库中的名字冲突，我们把它称作 <code>EnableIf</code>。</p>
+<p>与 <code>std::enable_if</code> 一样，别名模板 <code>EnableIf</code> 可用于在特定条件下启用（或禁用）某个特定的函数模板。例如，<code>advanceIter()</code> 算法的随机访问版本可以这样实现：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">IsRandomAccessIterator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">   </span><span class="n">IsConvertible</span><span class="o">&lt;</span>
+<span class="w">     </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">iterator_category</span><span class="p">,</span>
+<span class="w">     </span><span class="n">std</span><span class="o">::</span><span class="n">random_access_iterator_tag</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;</span>
+<span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">  </span><span class="c1">// 常数时间</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里的 <code>EnableIf</code> 特化用于：仅当迭代器确实是随机访问迭代器时，才启用 <code>advanceIter()</code> 的这个变体。<code>EnableIf</code> 的两个实参，一个是布尔条件，表明该模板是否应被启用；另一个是条件为真时 <code>EnableIf</code> 展开所产生的类型。在上面的例子中，我们借助 19.5 节（原书第 428 页）与 19.7.3 节（原书第 447 页）介绍的类型萃取 <code>IsConvertible</code> 作为条件，定义了类型萃取 <code>IsRandomAccessIterator</code>。于是，只有替换 <code>Iterator</code> 的那个具体类型可用作随机访问迭代器时（也就是说，它与一个可转换为 <code>std::random_access_iterator_tag</code> 的标签相关联），这版 <code>advanceIter()</code> 实现才会被纳入考虑。</p>
+<p><code>EnableIf</code> 的实现相当简单：</p>
+<p><em>typeoverload/enableif.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">EnableIfT</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">EnableIfT</span><span class="o">&lt;</span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">Cond</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">EnableIf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">EnableIfT</span><span class="o">&lt;</span><span class="n">Cond</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>EnableIf</code> 展开为一个类型，因此被实现为别名模板。我们本想用偏特化（见第 16 章）来实现它，但别名模板不能被偏特化。所幸我们可以引入一个辅助类模板 <code>EnableIfT</code> 来完成真正的工作，再让别名模板 <code>EnableIf</code> 简单地从该辅助模板中选取结果类型：<code>EnableIf</code> 自身不做任何判定，它只负责把 <code>EnableIfT</code> 算出的结果类型取出来。当条件为 <code>true</code> 时，<code>EnableIfT&lt;...&gt;::Type</code>（因而 <code>EnableIf&lt;...&gt;</code>）就求值为第二个模板实参 <code>T</code>。当条件为 <code>false</code> 时，<code>EnableIf</code> 不产生合法的类型，因为 <code>EnableIfT</code> 的主类模板没有名为 <code>Type</code> 的成员。通常这会是一个错误，但在「替换失败并非错误」（substitution failure is not an error，SFINAE；见 15.7 节，原书第 284 页）的语境中——例如函数模板的返回类型——它的效果是使模板实参推导失败，从而把该函数模板从候选中剔除。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>对 <code>advanceIter()</code> 而言，使用 <code>EnableIf</code> 意味着：当 <code>Iterator</code> 实参是随机访问迭代器时，该函数模板可用（并且返回类型为 <code>void</code>）；当 <code>Iterator</code> 实参不是随机访问迭代器时，它就被从候选中剔除。我们可以把 <code>EnableIf</code> 看作一种给模板加「守卫」（guard）的手段：防止模板被那些不满足模板实现要求的模板实参所实例化——因为这个 <code>advanceIter()</code> 只能用随机访问迭代器实例化，它所需要的操作只有随机访问迭代器才提供。如此使用 <code>EnableIf</code> 并非万无一失——用户可以「声称」某个类型是随机访问迭代器，却不提供必要的操作——但它有助于更早地诊断常见错误。</p>
+<p>至此我们已经弄清，如何为适用的那些类型显式「激活」更特化的模板。然而仅有这一点还不够：我们还必须「停用」不那么特化的模板，因为编译器无从对二者「排序」，只要两个版本都适用，它就会报二义性错误。所幸做到这一点并不难：我们只需在较不特化的模板上套用同样的 <code>EnableIf</code> 模式，只是把条件表达式取反。这样做就能保证：对任何具体的 <code>Iterator</code> 类型，两个模板之中恰好有一个会被激活，而不会出现两个同时生效的局面。于是，针对不是随机访问迭代器的迭代器，我们的 <code>advanceIter()</code> 版本就变成下面这样：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;!</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;</span>
+<span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// 线性时间</span>
+<span class="w">    </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="2031-提供多个特化">20.3.1 提供多个特化<a class="headerlink" href="#2031-提供多个特化" title="Permanent link">&para;</a></h3>
+<p>前面的模式可以推广到需要两个以上备选实现的情形：我们给每个备选实现都配上 <code>EnableIf</code> 构造，并让这些条件对某一组具体的模板实参而言彼此互斥。这些条件通常会用到各种可经由萃取表达出来的属性。</p>
+<p>例如，考虑为 <code>advanceIter()</code> 算法引入第三个变体：这一次我们希望允许通过指定负的距离来「向后」移动。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 对输入迭代器而言这显然是非法的，对随机访问迭代器而言则显然是合法的。不过标准库还包含<strong>双向迭代器</strong>（bidirectional iterator）这一迭代器类别，它允许向后移动，却不要求随机访问。实现这一情形需要稍微精巧一些的逻辑：每个函数模板都必须使用带某个条件的 <code>EnableIf</code>，而该条件须与代表该算法其他变体的所有函数模板的条件互斥。这样就得到下面这组条件：</p>
+<ul>
+<li>随机访问迭代器：随机访问情形（常数时间，可前进或后退）</li>
+<li>双向迭代器且不是随机访问：双向情形（线性时间，可前进或后退）</li>
+<li>输入迭代器且不是双向：一般情形（线性时间，仅前进）</li>
+</ul>
+<p>下面这组函数模板实现了这一点：</p>
+<p><em>typeoverload/advance2.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iterator&gt;</span>
+
+<span class="c1">// 随机访问迭代器的实现：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;</span>
+<span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">  </span><span class="c1">// 常数时间</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">IsBidirectionalIterator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">   </span><span class="n">IsConvertible</span><span class="o">&lt;</span>
+<span class="w">     </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">iterator_category</span><span class="p">,</span>
+<span class="w">     </span><span class="n">std</span><span class="o">::</span><span class="n">bidirectional_iterator_tag</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="c1">// 双向迭代器的实现：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsBidirectionalIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">         </span><span class="o">!</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;</span>
+<span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 线性时间</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">--</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 线性时间</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 其他所有迭代器的实现：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;!</span><span class="n">IsBidirectionalIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;</span>
+<span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="s">"advanceIter(): invalid iterator category for negative n"</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 线性时间</span>
+<span class="w">    </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>通过让每个函数模板的 <code>EnableIf</code> 条件与所有其他函数模板的 <code>EnableIf</code> 条件互斥，我们确保：对给定的一组实参，至多只有一个函数模板能通过模板实参推导。</p>
+<p>我们的例子暴露出用 <code>EnableIf</code> 做算法特化的一个缺点：每引入算法的一个新变体，都必须重新审视所有变体的条件，以确保它们彼此互斥。相比之下，用标签分派（20.2 节，原书第 467 页）引入双向迭代器变体，只需增加一个以标签 <code>std::bidirectional_iterator_tag</code> 为形参的 <code>advanceIterImpl()</code> 重载。</p>
+<p>两种技术——标签分派与 <code>EnableIf</code>——在不同语境下各有用武之地：一般而言，标签分派支持基于层次化标签的简单分派，而 <code>EnableIf</code> 支持基于由类型萃取判定的任意属性集合的更高级分派。</p>
+<h3 id="2032-enableif-放在哪里">20.3.2 <code>EnableIf</code> 放在哪里<a class="headerlink" href="#2032-enableif-放在哪里" title="Permanent link">&para;</a></h3>
+<p><code>EnableIf</code> 通常用在函数模板的返回类型中。然而，这种做法对构造函数模板和转换函数模板都不适用，因为二者都没有指定的返回类型。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> 此外，使用 <code>EnableIf</code> 会让返回类型非常难以阅读。在这种情况下，我们可以改为把 <code>EnableIf</code> 嵌入一个带默认值的模板实参中，如下所示：</p>
+<p><em>typeoverload/container1.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iterator&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"enableif.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"isconvertible.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">IsInputIterator</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">IsConvertible</span><span class="o">&lt;</span>
+<span class="w">      </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">iterator_category</span><span class="p">,</span>
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">input_iterator_tag</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Container</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="c1">// 由输入迭代器序列构造：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span>
+<span class="w">           </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsInputIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;&gt;</span>
+<span class="w">  </span><span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 只要值类型可以转换，就转换为一个容器：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsConvertible</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;&gt;&gt;</span>
+<span class="w">  </span><span class="k">operator</span><span class="w"> </span><span class="n">Container</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>然而这里有个问题。如果我们再想增加一个重载（例如，针对随机访问迭代器的更高效的 <code>Container</code> 构造函数版本），就会导致错误：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 由输入迭代器序列构造：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsInputIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">                             </span><span class="o">!</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;&gt;</span>
+<span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;&gt;</span>
+<span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span><span class="w">  </span><span class="c1">// 错误：构造函数模板的重复声明</span>
+</code></pre></div>
+<p>问题在于：这两个构造函数模板除了默认模板实参之外完全相同，而在判断两个模板是否等价时，默认模板实参是不被考虑的。</p>
+<p>我们可以再增加一个带默认值的模板形参来缓解这个问题，使两个构造函数模板拥有不同的模板形参个数：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 由输入迭代器序列构造：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsInputIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">                             </span><span class="o">!</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;&gt;</span>
+<span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w">  </span><span class="c1">// 额外的哑形参，使两个构造函数都能被启用</span>
+<span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span><span class="w">  </span><span class="c1">// 现在可以了</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 20.3　哑形参为什么管用</p>
+<p>判断两个模板是否「等价」（即是否为同一个模板的重复声明）时，比较的是模板形参列表、形参类型与返回类型等构成签名（signature）的信息，而默认模板实参不参与比较。所以那两个只差默认模板实参的构造函数模板会被视为同一个模板的两次声明；给其中一个再加一个带默认值的形参 <code>typename = int</code>，两者的形参个数不同，签名随之不同，重载才得以成立。这个新增的形参并无任何语义作用，它纯粹是为了让两个构造函数模板能够共存。</p>
+</div>
+<h3 id="2033-编译期-if">20.3.3 编译期 if<a class="headerlink" href="#2033-编译期-if" title="Permanent link">&para;</a></h3>
+<p>这里值得指出，C++17 的 constexpr if 特性（见 8.5 节，原书第 134 页）在许多情况下免去了对 <code>EnableIf</code> 的需要。例如在 C++17 中，我们可以把 <code>advanceIter()</code> 的例子改写成：</p>
+<p><em>typeoverload/advance3.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Distance</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">advanceIter</span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="p">(</span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 随机访问迭代器的实现：</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 常数时间</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="p">(</span><span class="n">IsBidirectionalIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 双向迭代器的实现：</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">--</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// n 为正时线性时间</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="o">--</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// n 为负时线性时间</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 其他所有至少是输入迭代器的迭代器的实现：</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">throw</span><span class="w"> </span><span class="s">"advanceIter(): invalid iterator category for negative n"</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// 仅 n 为正时线性时间</span>
+<span class="w">      </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">      </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这样清楚多了。更特化的代码路径（例如针对随机访问迭代器的那一支）只会对能够支持它们的类型实例化。因此，只要位于恰当地加了守卫的 <code>if constexpr</code> 体内，代码中出现并非所有迭代器都具备的操作（如 <code>+=</code>）就是安全的。</p>
+<p>不过，这样做也有缺点。以这种方式使用 constexpr if，只有在该泛型组件的差异能够完全在函数模板体内表达时才可行。在下列情形中我们仍然需要 <code>EnableIf</code>：</p>
+<ul>
+<li>涉及不同的「接口」</li>
+<li>需要不同的类定义</li>
+<li>对某些模板实参列表而言，不应存在任何合法的实例化</li>
+</ul>
+<p>人们很自然会想到用下面这个模式来处理最后那种情形：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">condition</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 在此做点什么……</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 对 f() 而言 T 并不合适：</span>
+<span class="w">    </span><span class="k">static_assert</span><span class="p">(</span><span class="n">condition</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="s">"can't call f() for such a T"</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这样做并不可取，因为它与 SFINAE 配合得不好：函数 <code>f&lt;T&gt;()</code> 不会被从候选列表中剔除，因而可能妨碍另一种重载解析结果。反之，若改用 <code>EnableIf</code>，当替换 <code>EnableIf&lt;...&gt;</code> 失败时，<code>f&lt;T&gt;()</code> 会被整个剔除。</p>
+<h3 id="2034-概念">20.3.4 概念<a class="headerlink" href="#2034-概念" title="Permanent link">&para;</a></h3>
+<p>到目前为止介绍的技术都能用，但往往有些笨拙，可能消耗相当多的编译器资源，并且在出错时可能导致难以消化的诊断信息。因此，许多泛型库作者都在期待一个能更直接地取得同样效果的语言特性。为此，一项称为<strong>概念</strong>（concept）的特性很可能将加入语言；见 6.5 节（原书第 103 页）、18.4 节（原书第 377 页）以及附录 E。</p>
+<p>例如，我们预计重载的 <code>Container</code> 构造函数会简单地写成这样：</p>
+<p><em>typeoverload/container4.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Container</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="c1">// 由输入迭代器序列构造：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">IsInputIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 由随机访问迭代器序列构造：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">IsRandomAccessIterator</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="n">Container</span><span class="p">(</span><span class="n">Iterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Iterator</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 只要值类型可以转换，就转换为一个容器：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">IsConvertible</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="k">operator</span><span class="w"> </span><span class="n">Container</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>requires 子句</strong>（requires clause；见 E.1 节，原书第 740 页）描述模板的要求。如果其中有任何要求未得到满足，该模板就不被视为候选。因此，它是对 <code>EnableIf</code> 所表达思想的更直接的表达，并且由语言本身提供支持。</p>
+<p>与 <code>EnableIf</code> 相比，requires 子句还有额外的好处。<strong>约束包含</strong>（constraint subsumption；E.3.1 节，原书第 744 页）为那些仅在 requires 子句上有所不同的模板提供了一种排序，从而免去了标签分派的需要。此外，requires 子句还可以附加在非模板上。例如，仅当类型 <code>T</code> 可以用 <code>&lt;</code> 比较时，才提供成员函数 <code>sort()</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Container</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="k">requires</span><span class="w"> </span><span class="n">HasLess</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">sort</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 20.4　概念的落地</p>
+<p>本书写作时（2017 年），概念仍处于提案阶段，所以原文说它「很可能将加入语言」。概念（constraints 与 concepts）最终随 C++20 进入标准：约束既可以写成 requires 子句，也可以写成具名概念，20.3.2 与 20.3.3 中需要 <code>EnableIf</code> 的那些场合，多半可以直接改写成概念约束。附录 E 讨论的正是这套机制。</p>
+</div>
+<h2 id="204-类特化">20.4 类特化<a class="headerlink" href="#204-类特化" title="Permanent link">&para;</a></h2>
+<p>类模板偏特化（class template partial specialization）可用于为某个类模板针对特定的模板实参提供另一套替代的、更加特化的实现：一旦模板实参落在该偏特化所描述的模式之内，就采用这份实现，而不用主模板给出的通用实现。这与我们用重载来处理函数模板的做法颇为相似。而且，与重载的函数模板一样，依据模板实参的属性来区分这些偏特化也可能是很有意义的。考虑一个泛型 <code>Dictionary</code> 类模板，它以键类型与值类型作为模板形参。只要键类型提供一个相等运算符，就可以实现一个简单（但低效）的 <code>Dictionary</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dictionary</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Key</span><span class="w"> </span><span class="k">const</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="c1">// 对数据做下标访问：</span>
+<span class="w">  </span><span class="n">Value</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="p">[](</span><span class="n">Key</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 查找具有该键的元素：</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">element</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">element</span><span class="p">.</span><span class="n">first</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">element</span><span class="p">.</span><span class="n">second</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 没有具有该键的元素；添加一个</span>
+<span class="w">    </span><span class="n">data</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">Key</span><span class="w"> </span><span class="k">const</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">()));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">back</span><span class="p">().</span><span class="n">second</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>如果键类型支持 <code>&lt;</code> 运算符，我们就可以把数据存放在按键有序的结构里，从而基于标准库的 <code>map</code> 容器提供一个更高效的实现。同样，如果键类型支持散列（hashing）运算，我们还可以基于标准库的 <code>unordered_map</code> 提供效率更高的实现——它按键的散列值组织数据，通常不必逐个比较。</p>
+<h3 id="2041-启用禁用类模板">20.4.1 启用/禁用类模板<a class="headerlink" href="#2041-启用禁用类模板" title="Permanent link">&para;</a></h3>
+<p>启用/禁用类模板的不同实现，靠的是使用类模板的「被启用/被禁用」的偏特化：条件满足时该偏特化参与匹配并被选中，条件不满足时它被悄悄排除在外，实现也就随之「关闭」。要把 <code>EnableIf</code> 用于类模板偏特化，我们首先要给 <code>Dictionary</code> 引入一个无名的、带默认实参的模板形参：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Value</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dictionary</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">...</span><span class="w"> </span><span class="c1">// 向量实现同上</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这个新增的模板形参充当 <code>EnableIf</code> 的锚点（anchor）：它平时默默取默认值，只负责占住第三个位置，好让 <code>EnableIf</code> 有一个可以落脚的地方。有了它，<code>EnableIf</code> 现在就能嵌入 <code>Dictionary</code> 的 <code>map</code> 版偏特化的模板实参列表之中：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dictionary</span><span class="o">&lt;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">HasLess</span><span class="o">&lt;</span><span class="n">Key</span><span class="o">&gt;&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="n">map</span><span class="o">&lt;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">Value</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="p">[](</span><span class="n">Key</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">];</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>与重载函数模板的情形不同，我们不需要对主模板施加任何禁用条件，因为只要偏特化匹配得上，它就优先于主模板被选中——主模板天生是「后备」的那一个。不过，当我们再为支持散列运算的键添加一个实现时，情形就不同了：此时主模板之外已经有了两个偏特化，我们必须确保各偏特化上的条件互斥（mutually exclusive），否则同一次实例化会同时落进两个偏特化：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Value</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dictionary</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">...</span><span class="w"> </span><span class="c1">// 向量实现同上</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dictionary</span><span class="o">&lt;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">HasLess</span><span class="o">&lt;</span><span class="n">Key</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">HasHash</span><span class="o">&lt;</span><span class="n">Key</span><span class="o">&gt;&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="p">...</span><span class="w"> </span><span class="c1">// map 实现同上</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Key</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dictionary</span><span class="o">&lt;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">HasHash</span><span class="o">&lt;</span><span class="n">Key</span><span class="o">&gt;&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="o">&gt;</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">Value</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="p">[](</span><span class="n">Key</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">key</span><span class="p">];</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 20.5　锚点形参为什么默认是 <code>void</code></p>
+<p>第三个模板形参写成 <code>typename = void</code>，它平时默认就取 <code>void</code>。偏特化的实参列表写作 <code>Dictionary&lt;Key, Value, EnableIf&lt;HasLess&lt;Key&gt;&gt;&gt;</code>，只有当 <code>EnableIf&lt;HasLess&lt;Key&gt;&gt;</code> 恰好展开为 <code>void</code> 时，这组实参与该偏特化才匹配得上：若 <code>HasLess&lt;Key&gt;</code> 为假，<code>EnableIfT&lt;false, void&gt;</code> 没有名为 <code>Type</code> 的成员，替换失败，该偏特化在实参推导中被静默丢弃（这正是 SFINAE 的作用，见 15.7 节，原书第 284 页），于是调用回落到主模板那条「向量」实现。也正因如此，两个带 <code>EnableIf</code> 的偏特化必须互斥：倘若某个 <code>Key</code> 同时满足 <code>HasLess</code> 与 <code>HasHash</code>，两个偏特化的实参列表都退化为 <code>Dictionary&lt;Key, Value, void&gt;</code>，彼此没有谁更特化，编译器只能报二义性错误。</p>
+</div>
+<h3 id="2042-类模板的标签分派">20.4.2 类模板的标签分派<a class="headerlink" href="#2042-类模板的标签分派" title="Permanent link">&para;</a></h3>
+<p>标签分派同样可以用来在类模板偏特化之间做选择。为说明这一点，我们定义一个函数对象类型 <code>Advance&lt;Iterator&gt;</code>，它类似于前几节用过的 <code>advanceIter()</code> 算法，负责把迭代器向前推进若干步。我们既提供通用实现（针对输入迭代器），也提供针对双向迭代器与随机访问迭代器的特化实现，并依靠一个辅助萃取 <code>BestMatchInSet</code>（见下文）为迭代器的类别标签挑出最佳匹配。这里的思路是：让「选哪个偏特化」这件事由某个标签类型来决定，而该标签类型正是针对具体迭代器算出来的：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 主模板（有意不给出定义）：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">Tag</span><span class="w"> </span><span class="o">=</span>
+<span class="w">             </span><span class="n">BestMatchInSet</span><span class="o">&lt;</span>
+<span class="w">                 </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;</span>
+<span class="w">                            </span><span class="o">::</span><span class="n">iterator_category</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">std</span><span class="o">::</span><span class="n">input_iterator_tag</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">std</span><span class="o">::</span><span class="n">bidirectional_iterator_tag</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">std</span><span class="o">::</span><span class="n">random_access_iterator_tag</span><span class="o">&gt;&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Advance</span><span class="p">;</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 输入迭代器的通用、线性时间实现：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Advance</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">input_iterator_tag</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">DifferenceType</span><span class="w"> </span><span class="o">=</span>
+<span class="w">          </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">difference_type</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">operator</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">DifferenceType</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">      </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 双向迭代器的线性时间算法：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Advance</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">bidirectional_iterator_tag</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">DifferenceType</span><span class="w"> </span><span class="o">=</span>
+<span class="w">          </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">difference_type</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">operator</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">DifferenceType</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">++</span><span class="n">x</span><span class="p">;</span>
+<span class="w">        </span><span class="o">--</span><span class="n">n</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">--</span><span class="n">x</span><span class="p">;</span>
+<span class="w">        </span><span class="o">++</span><span class="n">n</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 针对随机访问迭代器的常数时间算法：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Iterator</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Advance</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">random_access_iterator_tag</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">DifferenceType</span><span class="w"> </span><span class="o">=</span>
+<span class="w">          </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">iterator_traits</span><span class="o">&lt;</span><span class="n">Iterator</span><span class="o">&gt;::</span><span class="n">difference_type</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">operator</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="n">Iterator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">DifferenceType</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这种写法与函数模板的标签分派十分相似，区别只在于被分派的对象从函数换成了类模板的偏特化。然而，难点在于编写萃取 <code>BestMatchInSet</code>：它的意图是针对给定的迭代器，判定（在输入迭代器标签、双向迭代器标签与随机访问迭代器标签之中）哪一个标签与它匹配得最紧密。本质上，这个萃取想要告诉我们的是：给定该迭代器类别标签的一个值，下面这些重载中会被选中的是哪一个，并报告它的形参类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">input_iterator_tag</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">bidirectional_iterator_tag</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">random_access_iterator_tag</span><span class="p">);</span>
+</code></pre></div>
+<p>模拟重载解析最简便的方式，就是真的去用重载解析——构造一组同名的 <code>match()</code> 函数，让编译器替我们挑，再把挑中的那个函数的返回类型取出来，如下所示：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 为 Types... 中的类型构造一组 match() 重载：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Types</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MatchOverloads</span><span class="p">;</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 基础情形：没有任何匹配：</span>
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MatchOverloads</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">match</span><span class="p">(...);</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 递归情形：引入一个新的 match() 重载：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Rest</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MatchOverloads</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">Rest</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">MatchOverloads</span><span class="o">&lt;</span><span class="n">Rest</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="n">T1</span><span class="w"> </span><span class="nf">match</span><span class="p">(</span><span class="n">T1</span><span class="p">);</span><span class="w">                     </span><span class="c1">// 为 T1 引入一个重载</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">MatchOverloads</span><span class="o">&lt;</span><span class="n">Rest</span><span class="p">...</span><span class="o">&gt;::</span><span class="n">match</span><span class="p">;</span><span class="w">    </span><span class="c1">// 汇集基类中的各个重载</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 在 Types... 中为 T 寻找最佳匹配：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Types</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">BestMatchInSetT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">MatchOverloads</span><span class="o">&lt;</span><span class="n">Types</span><span class="p">...</span><span class="o">&gt;::</span><span class="n">match</span><span class="p">(</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">()));</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Types</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">BestMatchInSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">BestMatchInSetT</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Types</span><span class="p">...</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>MatchOverloads</code> 模板借助递归继承，为输入类型集合 <code>Types</code> 中的每一个类型各声明一个 <code>match()</code> 函数。递归的 <code>MatchOverloads</code> 偏特化的每一次实例化，都为列表中的下一个类型引入一个新的 <code>match()</code> 函数；随后它用一个 using 声明把基类中定义的 <code>match()</code> 函数引进来，而基类处理的是列表中剩余的那些类型。如此递归下去，结果就是与给定类型集合相对应的一整套 <code>match()</code> 重载，其中每一个都返回自己的形参类型。接着，<code>BestMatchInSetT</code> 模板把一个 <code>T</code> 对象传给这组重载的 <code>match()</code> 函数，并给出被选中（最佳）的那个 <code>match()</code> 函数的返回类型。<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> 如果这些函数一个都不匹配，则由返回 <code>void</code> 的基础情形（它用省略号捕获任意实参）表明失败。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> 概括而言，<code>BestMatchInSetT</code> 把函数重载的结果转成一个萃取，从而使「用标签分派在类模板偏特化之间做选择」变得相对容易。</p>
+<div class="admonition note">
+<p class="admonition-title">注 20.6　<code>using</code> 声明为何不可省</p>
+<p><code>MatchOverloads&lt;T1, Rest...&gt;</code> 里新声明的 <code>static T1 match(T1)</code> 会遮蔽（hide）从基类继承来的同名 <code>match()</code>，名字查找一旦在派生类中命中就不再向外查找，于是基类那一串重载将全部不可见。<code>using MatchOverloads&lt;Rest...&gt;::match;</code> 正是把基类的 <code>match()</code> 引入当前作用域，使各层声明共同构成一组重载；没有它，<code>MatchOverloads</code> 对于实参类型永远只会看到最外层的那一个 <code>match()</code>。另外，<code>decltype</code> 的操作数是未求值操作数，因此 <code>declval&lt;T&gt;()</code> 只用来构造「假想的调用」，并不需要 <code>T</code> 真的可默认构造。</p>
+</div>
+<h2 id="205-实例化安全的模板">20.5 实例化安全的模板<a class="headerlink" href="#205-实例化安全的模板" title="Permanent link">&para;</a></h2>
+<p><code>EnableIf</code> 技术的精髓在于：只有在模板实参满足某些特定条件时，才启用某个特定的模板或偏特化；条件不满足，该模板或偏特化就根本不会进入候选之列。例如，<code>advanceIter()</code> 算法最高效的那份实现会检查迭代器实参的类别能否转换为 <code>std::random_access_iterator_tag</code>：这一条件一旦成立，就意味着标准库为随机访问迭代器提供的各种操作对该算法都是可用的。</p>
+<p>如果我们把这个想法推到极致，把模板对其模板实参执行的每一个操作都编码进 <code>EnableIf</code> 的条件里，会怎样呢？这样得到的模板，其实例化永远不会失败：不提供所需操作的模板实参会（经由 <code>EnableIf</code>）导致推导失败——也就是说，编译器在模板实参推导阶段就把这个候选排除在外——而不会让实例化继续下去。我们把这类模板称为「<strong>实例化安全</strong>（instantiation-safe）的模板」，本节就勾勒这类模板的实现。</p>
+<p>我们从一个非常基本的模板 <code>min()</code> 开始，它计算两个值中的较小者。通常我们会把它写成这样：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>该模板要求类型 <code>T</code> 具有一个 <code>&lt;</code> 运算符，它能比较两个 <code>T</code> 值（具体说来，是两个 <code>T</code> 的 <code>const</code> 左值），并且能把比较结果隐式转换为 <code>bool</code>，供 <code>if</code> 语句使用。换言之，<code>&lt;</code> 的返回值必须能隐式转换到 <code>bool</code>，否则 <code>min()</code> 的实例化就会在函数体内部失败。用来检测 <code>&lt;</code> 运算符并算出其结果的类型萃取，与 19.4.4 节（原书第 424 页）讨论过的、对 SFINAE 友好的 <code>PlusResultT</code> 萃取相仿；这里为方便起见，给出的是 <code>LessResultT</code> 萃取：</p>
+<p><em>typeoverload/lessresult.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span><span class="w">        </span><span class="c1">// 为了使用 declval()</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span><span class="w">    </span><span class="c1">// 为了使用 true_type 与 false_type</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">HasLess</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Identity</span><span class="p">;</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">true_type</span>
+<span class="w">    </span><span class="n">test</span><span class="p">(</span><span class="n">Identity</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U1</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U2</span><span class="o">&gt;</span><span class="p">())</span><span class="o">&gt;*</span><span class="p">);</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">false_type</span>
+<span class="w">    </span><span class="n">test</span><span class="p">(...);</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">test</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="o">&gt;</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">))</span><span class="o">::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">HasLess</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LessResultImpl</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">T1</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">T2</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LessResultImpl</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LessResultT</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">LessResultImpl</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="p">,</span><span class="w"> </span><span class="n">HasLess</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">LessResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LessResultT</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>然后把这个萃取与 <code>IsConvertible</code> 萃取组合起来，就能让 <code>min()</code> 成为实例化安全的。<code>LessResult&lt;T const&amp;, T const&amp;&gt;</code> 给出的是 <code>x &lt; y</code> 这个表达式的结果类型，而 <code>IsConvertible</code> 判断某个类型能否隐式转换为另一类型；两者合起来，<code>EnableIf</code> 的条件恰好就是「比较的结果能否隐式转换为 <code>bool</code>」：</p>
+<p><em>typeoverload/min2.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"isconvertible.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lessresult.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsConvertible</span><span class="o">&lt;</span><span class="n">LessResult</span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span>
+<span class="n">min</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>用各种具有不同 <code>&lt;</code> 运算符（或者干脆没有该运算符）的类型去调用这个 <code>min()</code> 函数，会很有启发，如下例所示。这些类型覆盖了 <code>&lt;</code> 按 <code>const</code> 引用、按值、按非 <code>const</code> 引用接受实参，返回值可隐式转换为 <code>bool</code> 或仅可显式转换为 <code>bool</code>，以及干脆没有 <code>&lt;</code> 运算符等各种情形：</p>
+<p><em>typeoverload/min.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"min.hpp"</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">X1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">bool</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">X1</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">X1</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">X2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">bool</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="p">(</span><span class="n">X2</span><span class="p">,</span><span class="w"> </span><span class="n">X2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">X3</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">bool</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="p">(</span><span class="n">X3</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">X3</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">X4</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">BoolConvertible</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">          </span><span class="c1">// 隐式转换为 bool</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">X5</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="n">BoolConvertible</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">X5</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">X5</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">BoolConvertible</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">NotBoolConvertible</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// 不能转换为 bool</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">X6</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="n">NotBoolConvertible</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">X6</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">X6</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">NotBoolConvertible</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">BoolLike</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="c1">// 显式转换为 bool</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">X7</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+<span class="n">BoolLike</span><span class="w"> </span><span class="k">operator</span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">X7</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">X7</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">BoolLike</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X1</span><span class="p">(),</span><span class="w"> </span><span class="n">X1</span><span class="p">());</span><span class="w"> </span><span class="c1">// X1 可以传给 min()</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X2</span><span class="p">(),</span><span class="w"> </span><span class="n">X2</span><span class="p">());</span><span class="w"> </span><span class="c1">// X2 可以传给 min()</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X3</span><span class="p">(),</span><span class="w"> </span><span class="n">X3</span><span class="p">());</span><span class="w"> </span><span class="c1">// 错误：X3 不能传给 min()</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X4</span><span class="p">(),</span><span class="w"> </span><span class="n">X4</span><span class="p">());</span><span class="w"> </span><span class="c1">// 错误：X4 不能传给 min()</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X5</span><span class="p">(),</span><span class="w"> </span><span class="n">X5</span><span class="p">());</span><span class="w"> </span><span class="c1">// X5 可以传给 min()</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X6</span><span class="p">(),</span><span class="w"> </span><span class="n">X6</span><span class="p">());</span><span class="w"> </span><span class="c1">// 错误：X6 不能传给 min()</span>
+<span class="w">  </span><span class="n">min</span><span class="p">(</span><span class="n">X7</span><span class="p">(),</span><span class="w"> </span><span class="n">X7</span><span class="p">());</span><span class="w"> </span><span class="c1">// 意外错误：X7 不能传给 min()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>编译这个程序时请留意：虽然其中有四处 <code>min()</code> 调用报错——分别针对 <code>X3</code>、<code>X4</code>、<code>X6</code> 与 <code>X7</code>——但错误并不来自 <code>min()</code> 的函数体；而若换用非实例化安全的版本，错误恰恰会从函数体里冒出来。这些报错抱怨的是找不到合适的 <code>min()</code> 函数，因为唯一的候选已被 SFINAE 剔除——也就是说，错误出在重载解析阶段，而不是实例化阶段。Clang 给出的诊断如下：</p>
+<div class="language-text highlight"><pre><span></span><code>min.cpp:41:3: error: no matching function for call to 'min'
+  min(X3(), X3()); // 错误：X3 不能传给 min
+  ^~~
+./min.hpp:8:1: note: candidate template ignored: substitution failure
+      [with T = X3]: no type named 'Type' in
+      'LessResultT&lt;const X3 &amp;, const X3 &amp;&gt;'
+min(T const&amp; x, T const&amp; y)
+</code></pre></div>
+<p>于是，<code>EnableIf</code> 只对那些满足该模板要求的模板实参（<code>X1</code>、<code>X2</code> 与 <code>X5</code>）放行实例化，因此我们永远不会从 <code>min()</code> 的函数体里得到错误。此外，假如我们还有别的 <code>min()</code> 重载可能适用于这些类型，重载解析本可以选中其中之一，而不是以失败告终。</p>
+<div class="admonition note">
+<p class="admonition-title">注 20.7　为什么这里只是「替换失败」而非错误</p>
+<p><code>LessResultT&lt;X3 const&amp;, X3 const&amp;&gt;</code> 选中的是 <code>LessResultImpl&lt;..., false&gt;</code> 那个偏特化，其中没有 <code>Type</code> 成员，于是 <code>typename LessResultT&lt;...&gt;::Type</code> 构成一个无效类型。关键在于：这一替换发生在函数模板 <code>min()</code> 声明中 <code>EnableIf</code> 的模板实参位置上，属于替换的立即上下文（见 15.7.1 节）；按 SFINAE 原则，这种失败只会把该候选从重载集合中剔除，并不会形成硬错误。反过来说，若非实例化安全的版本在 <code>min()</code> 的函数体里才出现 <code>y &lt; x</code>，失败点就落在函数体内部，不再受 SFINAE 保护，只能报硬错误。</p>
+</div>
+<p>例子中的最后一个类型 <code>X7</code>，揭示了实现实例化安全模板时的一些微妙之处。具体而言，若把 <code>X7</code> 传给非实例化安全的 <code>min()</code>，实例化会成功；然而实例化安全的 <code>min()</code> 会拒绝它，因为 <code>BoolLike</code> 的 <code>operator bool</code> 声明为 <code>explicit</code>，并不构成隐式转换。这里的区别格外微妙：到 <code>bool</code> 的显式转换（explicit conversion）在某些语境中可以被隐式地使用，这些语境包括控制流语句（<code>if</code>、<code>while</code>、<code>for</code> 与 <code>do</code>）的布尔条件、内建的 <code>!</code>、<code>&amp;&amp;</code> 与 <code>||</code> 运算符，以及三元运算符 <code>?:</code>。在这些语境中，我们说该值被<strong>语境转换</strong>（contextual conversion）为 <code>bool</code>。<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<p>然而，我们坚持要求存在一个一般的、隐式的到 <code>bool</code> 的转换，其后果是：我们这个实例化安全的模板被<strong>过约束</strong>（overconstrained）了。也就是说，它（在 <code>EnableIf</code> 中）明文规定的要求，比它实际的要求（即模板要正确实例化所真正需要的东西）更强。反过来说，如果我们把到 <code>bool</code> 的转换这一要求彻底忘掉，我们的 <code>min()</code> 模板就会<strong>约束不足</strong>（underconstrained）：它会放行某些可能导致实例化失败的模板实参（例如 <code>X6</code>），从而失去实例化安全这一保障。</p>
+<p>要修正这个实例化安全的 <code>min()</code>，我们需要一个萃取，用来判断类型 <code>T</code> 能否语境转换为 <code>bool</code>。控制流语句对此帮不上忙，因为语句不可能出现在 SFINAE 语境之中；逻辑运算同样帮不上忙，因为它们可以为任意类型重载。幸运的是，三元运算符 <code>?:</code> 是一个表达式，而且不可重载，因此可以借它来测试某个类型能否语境转换为 <code>bool</code>。具体做法是让 <code>decltype(declval&lt;U&gt;() ? 0 : 1)</code> 出现在替换语境中：只要它能成功构成一个类型，就说明 <code>U</code> 能语境转换为 <code>bool</code>；否则替换即告失败。</p>
+<p><em>typeoverload/iscontextualbool.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span><span class="w">        </span><span class="c1">// 为了使用 declval()</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span><span class="w">    </span><span class="c1">// 为了使用 true_type 与 false_type</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IsContextualBoolT</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Identity</span><span class="p">;</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">true_type</span>
+<span class="w">    </span><span class="n">test</span><span class="p">(</span><span class="n">Identity</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U</span><span class="o">&gt;</span><span class="p">()</span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">&gt;*</span><span class="p">);</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">false_type</span>
+<span class="w">    </span><span class="n">test</span><span class="p">(...);</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">test</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">))</span><span class="o">::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">IsContextualBool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsContextualBoolT</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span>
+</code></pre></div>
+<p>有了这个新萃取，我们就能给出一个实例化安全的 <code>min()</code>，让它在 <code>EnableIf</code> 中规定的要求恰好是正确的：</p>
+<p><em>typeoverload/min3.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"iscontextualbool.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"lessresult.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">EnableIf</span><span class="o">&lt;</span><span class="n">IsContextualBool</span><span class="o">&lt;</span><span class="n">LessResult</span><span class="o">&lt;</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;&gt;</span><span class="p">,</span>
+<span class="w">         </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span>
+<span class="n">min</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里用来让 <code>min()</code> 变得实例化安全的技术，可以推广到为不那么平凡的模板描述要求：把各种要求的检查组合成描述某类类型的萃取——例如一个描述前向迭代器（forward iterator）的萃取——，再把这些萃取组合进 <code>EnableIf</code> 之中。这样做有两方面好处：一是重载行为更好——不满足要求的模板根本不会参与重载解析；二是消除了编译器在打印嵌套模板实例化深处的错误时往往会产生的那种“错误长篇小说”（error novel）。另一方面，这样得到的错误信息往往不够具体，说不清究竟哪一个操作失败了。此外，正如我们在小小的 <code>min()</code> 示例中所展示的，准确地确定并编码出模板的确切要求，可能是一项艰巨的任务。我们将在 28.2 节（原书第 654 页）探讨利用这些萃取的调试技术。</p>
+<h2 id="206-标准库中的做法">20.6 标准库中的做法<a class="headerlink" href="#206-标准库中的做法" title="Permanent link">&para;</a></h2>
+<p>C++ 标准库为输入、输出、前向、双向与随机访问迭代器分别提供了迭代器标签（iterator tag），我们在本章的讲述中已经用到了它们。这些迭代器标签既是标准迭代器萃取（<code>std::iterator_traits</code>）的一部分，也是加在迭代器之上的要求的一部分，因此可以放心地把它们用于标签分派。</p>
+<p>C++11 标准库的 <code>std::enable_if</code> 类模板提供的行为，与这里给出的 <code>EnableIfT</code> 类模板相同；唯一的差别是：标准所用的成员类型名是小写的 <code>type</code>，而不是我们所用的大写 <code>Type</code>。</p>
+<div class="admonition note">
+<p class="admonition-title">注 20.8　<code>EnableIf</code> 与 <code>std::enable_if</code> 的对应关系</p>
+<p>本书把 <code>EnableIf</code> 用作一个别名模板，其行为与标准库的 <code>std::enable_if</code> 一致：条件为真时给出某个类型（默认为 <code>void</code>），条件为假时不给出任何类型，从而使替换失败、该候选被剔除。注意成员名的拼写差异：<code>EnableIfT&lt;...&gt;::Type</code> 对应 <code>std::enable_if&lt;...&gt;::type</code>。C++14 起标准库还提供了别名模板 <code>std::enable_if_t&lt;...&gt;</code>，其作用相当于 <code>typename std::enable_if&lt;...&gt;::type</code>。</p>
+</div>
+<p>C++ 标准库在若干地方用到了算法特化。例如，<code>std::advance()</code> 与 <code>std::distance()</code> 都根据其迭代器实参的迭代器类别而有多份变体。大多数标准库实现倾向于使用标签分派；不过近些年来，有些实现已改用 <code>std::enable_if</code> 来实现这种算法特化。此外，不少 C++ 标准库实现还在内部使用这些技术，为各种标准算法实现算法特化。例如，当迭代器指向连续内存、并且其值类型具有平凡的拷贝赋值运算符时，<code>std::copy()</code> 可以被特化成调用 <code>std::memcpy()</code> 或 <code>std::memmove()</code>；类似地，<code>std::fill()</code> 可以被优化为调用 <code>std::memset()</code>；而对于已知具有平凡析构函数（trivial destructor）的类型，各种算法可以避免调用析构函数。这些算法特化并不像 <code>std::advance()</code> 与 <code>std::distance()</code> 的情形那样由 C++ 标准强制要求，但实现者出于效率上的考虑选择提供它们。</p>
+<p>正如 8.4 节（原书第 131 页）所介绍的，C++ 标准库还在其要求中强烈暗示：必须使用 <code>std::enable_if&lt;&gt;</code> 或类似的基于 SFINAE 的技术。例如，<code>std::vector</code> 有一个构造函数模板，允许从一段迭代器序列构造出一个 vector：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">InputIterator</span><span class="o">&gt;</span>
+<span class="n">vector</span><span class="p">(</span><span class="n">InputIterator</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">InputIterator</span><span class="w"> </span><span class="n">second</span><span class="p">,</span>
+<span class="w">       </span><span class="n">allocator_type</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">alloc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">allocator_type</span><span class="p">());</span>
+</code></pre></div>
+<p>其要求是：“如果用某个不满足输入迭代器条件的类型 <code>InputIterator</code> 调用该构造函数，那么该构造函数不得参与重载解析”（见 [C++11] 的 §23.2.3 第 14 段）。这样的措辞足够含糊，从而允许实现采用当时最高效的技术；但在它被加入标准之时，人们所设想的正是使用 <code>std::enable_if&lt;&gt;</code>。</p>
+<h2 id="207-后记">20.7 后记<a class="headerlink" href="#207-后记" title="Permanent link">&para;</a></h2>
+<p>标签分派在 C++ 中早已为人所知：STL 最初的实现就使用了它（见 [StepanovLeeSTL]），而且它常常与萃取一起使用。SFINAE 与 <code>EnableIf</code> 的运用则要新得多：本书第一版（见 [VandevoordeJosuttisTemplates1st]）引入了 SFINAE 这一术语，并演示了如何用它来检测某个成员类型是否存在（举例来说）。</p>
+<p>“enable if”这一技术与术语，最早由 Jaakko Järvi、Jeremiah Willcock、Howard Hinnant 与 Andrew Lumsdaine 在 [OverloadingProperties] 中发表；该文描述了 <code>EnableIf</code> 模板、如何用 <code>EnableIf</code>（与 <code>DisableIf</code>）配对来实现函数重载，以及如何把 <code>EnableIf</code> 用于类模板偏特化。自此以后，<code>EnableIf</code> 及类似技术在高级模板库（包括 C++ 标准库）的实现中变得无处不在。而且，正是这些技术的流行促成了 C++11 中扩展的 SFINAE 行为（见 15.7 节，原书第 284 页）。Peter Dimov 最先注意到：函数模板的默认模板实参（C++11 的另一项特性）使我们可以在构造函数模板中使用 <code>EnableIf</code>，而无须额外引入一个函数形参。</p>
+<p>概念（concept）这一语言特性（见附录 E）预计会出现在 C++17 之后的下一个 C++ 标准（即后来的 C++20）中。人们预期，它将使许多涉及 <code>EnableIf</code> 的技术基本过时。与此同时，C++17 的 constexpr if 语句（见 8.5 节，原书第 134 页，以及 20.3.3 节，原书第 474 页）也在逐渐削弱它们在现代模板库中无处不在的地位。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>具体到 <code>swap()</code>，一个更好的选择是在主模板中使用 <code>std::move()</code> 来避免拷贝。不过，这里给出的替代方案适用面更广。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>此处的类别反映的是概念（concept），而概念的继承称为<strong>细化</strong>（refinement）。概念与细化详见附录 E。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p><code>EnableIf</code> 也可以放在带默认值的模板形参中，与放在返回类型中相比有一些优点。关于 <code>EnableIf</code> 放置位置的讨论见 20.3.2 节（原书第 472 页）。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>通常，算法特化只用来带来效率上的收益，无论是在计算时间方面还是资源占用方面。不过有些算法的特化还提供更多的功能，例如（在此例中）在序列中向后移动的能力。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>转换函数模板确实有返回类型——即它转换到的那个类型——但该类型中的模板形参必须是可推导的（见第 15 章），转换函数模板才能正确行事。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>在 C++17 中，可以用基类列表中的包展开以及在 using 声明中做包展开的方式消除这层递归（见 4.4.5 节，原书第 65 页）。我们在 26.4 节（原书第 611 页）演示这一技术。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>稍好一点的做法是在失败时不产生任何结果，从而使这个萃取对 SFINAE 友好（见 19.4.4 节，原书第 424 页）。此外，健壮的实现还会把返回类型包裹在诸如 <code>Identity</code> 之类的东西里，因为有些类型——例如数组类型与函数类型——可以作为形参类型，却不能作为返回类型。为简洁与可读起见，我们省略了这些改进。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>C++11 引入了语境转换为 <code>bool</code> 的概念，同时引入了显式转换运算符（explicit conversion operator）。两者合起来，取代了“安全 <code>bool</code>”（safe <code>bool</code>）惯用法（[KarlssonSafeBool]）的各种用法；该惯用法通常涉及一个（隐式的）用户定义转换（user-defined conversion），转换到指向数据成员的指针（pointer-to-data member）。之所以用指向数据成员的指针，是因为它可以被当作 <code>bool</code> 值对待，却不带其他不需要的转换——例如在算术运算中 <code>bool</code> 被提升为 <code>int</code>。举例来说，<code>BoolConvertible() + 5</code> 是一段（不幸）良构的代码。&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch19/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 19 章　实现 traits">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 19 章　实现 traits
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch21/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 21 章　模板与继承">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 21 章　模板与继承
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

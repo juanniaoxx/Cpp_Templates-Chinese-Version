@@ -1,0 +1,2804 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch05/">
+      
+      
+        <link rel="prev" href="../ch04/">
+      
+      
+        <link rel="next" href="../ch06/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 5 章 棘手的细节 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第5章-棘手的细节" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 5 章　棘手的细节
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-关键字-typename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 关键字 typename
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-零初始化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 零初始化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-使用-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 使用 this-&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-原始数组与字符串字面量的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 原始数组与字符串字面量的模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-成员模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 成员模板
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 成员模板">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-template-结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 .template 结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-泛型-lambda-与成员模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 泛型 lambda 与成员模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-变量模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 变量模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-模板模板形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 模板模板形参
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-关键字-typename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 关键字 typename
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-零初始化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 零初始化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-使用-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 使用 this-&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-原始数组与字符串字面量的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 原始数组与字符串字面量的模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-成员模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 成员模板
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 成员模板">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-template-结构" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 .template 结构
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-泛型-lambda-与成员模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 泛型 lambda 与成员模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-变量模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 变量模板
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-模板模板形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 模板模板形参
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第5章-棘手的细节">第 5 章　棘手的细节<a class="headerlink" href="#第5章-棘手的细节" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 5 · Tricky Basics</div>
+
+<div class="chap-meta"><span>约 6557 字</span><span>阅读约 15 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 5 章 Tricky Basics（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章收集了模板日常使用中若干容易出错的细节：</p>
+<ol>
+<li><strong>typename</strong>：5.1 说明为什么依赖名是类型时必须写 typename。</li>
+<li><strong>零初始化</strong>：5.2 讨论模板中值初始化的行为。</li>
+<li><strong>this-&gt;</strong>：5.3 说明依赖基类成员为何要加 this-&gt; 或限定名。</li>
+<li><strong>数组与字符串字面量</strong>：5.4 介绍接受原始数组与字符串字面量的模板写法。</li>
+<li><strong>成员模板</strong>：5.5 讨论成员模板、.template 构造与泛型 lambda。</li>
+<li><strong>其余细节</strong>：5.6–5.7 涵盖变量模板、模板模板参数、包展开等。</li>
+</ol>
+</div>
+<p>本章讨论与模板实际使用有关的若干进一步的基础问题：<code>typename</code> 关键字的另一种用法、把成员函数和嵌套类定义为模板、模板模板参数、零初始化，以及把字符串字面量用作函数模板实参的一些细节。这些问题有时颇为棘手，但每一位日常写代码的程序员都应当有所耳闻。</p>
+<h2 id="51-关键字-typename">5.1 关键字 typename<a class="headerlink" href="#51-关键字-typename" title="Permanent link">&para;</a></h2>
+<p>关键字 <code>typename</code> 是在 C++ 标准化过程中引入的，用来澄清模板内部的某个标识符表示的是一个类型。考虑下面的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">::</span><span class="n">SubType</span><span class="o">*</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这里的第二个 <code>typename</code> 用来澄清 <code>SubType</code> 是类 <code>T</code> 内部定义的一个类型。因此，<code>ptr</code> 是指向类型 <code>T::SubType</code> 的指针。</p>
+<p>如果没有 <code>typename</code>，<code>SubType</code> 就会被当作一个非类型成员（例如静态数据成员或枚举常量）。于是，表达式 <code>T::SubType* ptr</code> 就会被解释为“类 <code>T</code> 的静态成员 <code>SubType</code> 与 <code>ptr</code> 相乘”的表达式——这并不算错误，因为对 <code>MyClass&lt;&gt;</code> 的某些实例化来说，这段代码可能是合法的。</p>
+<p>一般而言，只要某个名字依赖于模板形参，而该名字本身表示一个类型，就必须使用 <code>typename</code>。这一点在第 13.3.2 节（原书第 228 页）有详细讨论。</p>
+<p><code>typename</code> 的一个应用场景，是在泛型代码中声明标准容器的迭代器：</p>
+<p><em>basics/printcoll.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="c1">// 打印 STL 容器的元素</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">printcoll</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">coll</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">::</span><span class="n">const_iterator</span><span class="w"> </span><span class="n">pos</span><span class="p">;</span><span class="w">  </span><span class="c1">// 用于遍历 coll 的迭代器</span>
+<span class="w">    </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">::</span><span class="n">const_iterator</span><span class="w"> </span><span class="nf">end</span><span class="p">(</span><span class="n">coll</span><span class="p">.</span><span class="n">end</span><span class="p">());</span><span class="w">  </span><span class="c1">// 结束位置</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">pos</span><span class="o">=</span><span class="n">coll</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span><span class="w"> </span><span class="n">pos</span><span class="o">!=</span><span class="n">end</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">pos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">pos</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">' '</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在这个函数模板中，调用形参是类型为 <code>T</code> 的标准容器。为了遍历容器中的所有元素，这里用到了容器的迭代器类型，而每个标准容器类都在内部把该类型声明为 <code>const_iterator</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">stlcontainer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">iterator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w">        </span><span class="c1">// 用于读/写访问的迭代器</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">const_iterator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...;</span><span class="w">  </span><span class="c1">// 用于读访问的迭代器</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>因此，要访问模板类型 <code>T</code> 中的类型 <code>const_iterator</code>，就必须在它前面加上 <code>typename</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">::</span><span class="n">const_iterator</span><span class="w"> </span><span class="n">pos</span><span class="p">;</span>
+</code></pre></div>
+<p>关于 C++17 之前为何需要 <code>typename</code>，详见第 13.3.2 节（原书第 228 页）。注意，C++20 很可能会在许多常见情形下去掉对 <code>typename</code> 的需求（详见第 17.1 节，原书第 354 页）。</p>
+<h2 id="52-零初始化">5.2 零初始化<a class="headerlink" href="#52-零初始化" title="Permanent link">&para;</a></h2>
+<p>对于 <code>int</code>、<code>double</code> 或指针类型这样的基本类型（fundamental type），并不存在能用一个合适的默认值完成初始化的默认构造函数。相反，任何未初始化的局部变量都具有未定义的值：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">     </span><span class="c1">// x 的值未定义</span>
+<span class="w">    </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">ptr</span><span class="p">;</span><span class="w">  </span><span class="c1">// ptr 指向任意位置（而不是不指向任何位置）</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>现在，如果你编写模板，并希望模板类型的变量被某个默认值初始化，就会遇到这样的问题：对内建类型（built-in type）来说，简单的定义并不会完成这件事：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">  </span><span class="c1">// 如果 T 是内建类型，则 x 的值未定义</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>出于这个原因，可以为内建类型显式调用默认构造函数，从而把它们初始化为零（对 <code>bool</code> 则是 <code>false</code>，对指针则是 <code>nullptr</code>）。因此，只要写成下面这样，即使面对内建类型也能确保得到正确的初始化：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">{};</span><span class="w">  </span><span class="c1">// 如果 T 是内建类型，则 x 为零（或 false）</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这种初始化方式称为<strong>值初始化</strong>（value initialization），意思是：要么调用所提供的构造函数，要么对对象做零初始化。即使该构造函数是 <code>explicit</code> 的，这种做法也依然有效。</p>
+<p>在 C++11 之前，用来确保正确初始化的语法是</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="p">();</span><span class="w">  </span><span class="c1">// 如果 T 是内建类型，则 x 为零（或 false）</span>
+</code></pre></div>
+<p>在 C++17 之前，这一机制（目前仍然受支持）只在为复制初始化选中的构造函数不是 <code>explicit</code> 时才有效。到了 C++17，强制复制省略（mandatory copy elision）消除了这一限制，两种语法都可以工作；不过在没有可用默认构造函数时，花括号初始化写法可以使用初始化列表构造函数<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。</p>
+<p>为了确保类模板中类型被参数化的某个成员能得到初始化，可以定义一个默认构造函数，用花括号初始化器来初始化该成员：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">MyClass</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="p">{}</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 即使 T 是内建类型，也能保证 x 被初始化</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>C++11 之前的语法</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">MyClass</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 即使 T 是内建类型，也能保证 x 被初始化</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>同样仍然有效。</p>
+<p>从 C++11 起，还可以为非静态成员提供默认初始化，因此下面这种写法也是可以的：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">{};</span><span class="w">  </span><span class="c1">// 除非另有指定，否则对 x 做零初始化</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>不过要注意，默认实参不能使用这种语法。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">{})</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 错误</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>我们必须改为这样写：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="p">{})</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 正确（C++11 之前必须写成 T()）</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 5.1　值初始化与零初始化</p>
+<p>值初始化与零初始化并不等同。对类类型而言，<code>T x{}</code> 调用的是默认构造函数；如果该构造函数没有初始化某些成员，这些成员的值仍然是不确定的。零初始化只发生在类类型本身（或其基类、成员）没有用户提供的构造函数，因而由编译器隐式进行零初始化的时候。</p>
+</div>
+<h2 id="53-使用-this">5.3 使用 this-&gt;<a class="headerlink" href="#53-使用-this" title="Permanent link">&para;</a></h2>
+<p>对于带有依赖于模板形参的基类的类模板，单独使用名字 <code>x</code> 并不总是等价于 <code>this-&gt;x</code>，即使成员 <code>x</code> 是继承而来的。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">bar</span><span class="p">();</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Base</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">bar</span><span class="p">();</span><span class="w">  </span><span class="c1">// 调用外部的 bar()，或者报错</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>在这个例子中，为了解析 <code>foo()</code> 内部的符号 <code>bar</code>，<code>Base</code> 中定义的 <code>bar()</code> 从来不会被考虑。因此，要么出现错误，要么调用了另一个 <code>bar()</code>（例如全局的 <code>bar()</code>）。</p>
+<p>我们会在第 13.4.2 节（原书第 237 页）详细讨论这个问题。目前，作为一条经验法则，我们建议：凡是声明在某种程度上依赖于模板形参的基类中的符号，都一律用 <code>this-&gt;</code> 或 <code>Base&lt;T&gt;::</code> 加以限定。</p>
+<h2 id="54-原始数组与字符串字面量的模板">5.4 原始数组与字符串字面量的模板<a class="headerlink" href="#54-原始数组与字符串字面量的模板" title="Permanent link">&para;</a></h2>
+<p>在把原始数组（raw array）或字符串字面量（string literal）传给模板时，需要多加小心。首先，如果模板形参声明为引用，实参不会发生退化（decay）。也就是说，传入的 <code>"hello"</code> 这个实参具有 <code>char const[6]</code> 类型。如果要传入长度不同的原始数组或字符串实参，这就会成为问题，因为它们的类型不同。只有当实参按值传递时，类型才会退化，字符串字面量因此被转换成 <code>char const*</code> 类型。第 7 章会详细讨论这一点。</p>
+<p>注意，你也可以提供专门处理原始数组或字符串字面量的模板。例如：</p>
+<p><em>basics/lessarray.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">M</span><span class="o">&gt;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">less</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">)[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">T</span><span class="p">(</span><span class="o">&amp;</span><span class="n">b</span><span class="p">)[</span><span class="n">M</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">N</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;</span><span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">M</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里，在调用</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">};</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">less</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</code></pre></div>
+<p>时，<code>less&lt;&gt;()</code> 会以 <code>T</code> 为 <code>int</code>、<code>N</code> 为 <code>3</code>、<code>M</code> 为 <code>5</code> 进行实例化。</p>
+<p>你也可以把这个模板用于字符串字面量：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">less</span><span class="p">(</span><span class="s">"ab"</span><span class="p">,</span><span class="s">"abc"</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</code></pre></div>
+<p>在这种情况下，<code>less&lt;&gt;()</code> 会以 <code>T</code> 为 <code>char const</code>、<code>N</code> 为 <code>3</code>、<code>M</code> 为 <code>4</code> 进行实例化。</p>
+<p>如果只想为字符串字面量（以及其他 <code>char</code> 数组）提供函数模板，可以这样做：</p>
+<p><em>basics/lessstring.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">M</span><span class="o">&gt;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">less</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">)[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="p">(</span><span class="o">&amp;</span><span class="n">b</span><span class="p">)[</span><span class="n">M</span><span class="p">])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">N</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;</span><span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">&lt;</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">M</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>注意，对于边界未知的数组，你可以（有时也必须）进行重载或偏特化。下面的程序演示了针对数组的各种可能的重载：</p>
+<p><em>basics/arrays.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MyClass</span><span class="p">;</span><span class="w">             </span><span class="c1">// 主模板</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">SZ</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MyClass</span><span class="o">&lt;</span><span class="n">T</span><span class="p">[</span><span class="n">SZ</span><span class="p">]</span><span class="o">&gt;</span><span class="w">       </span><span class="c1">// 对已知边界数组的偏特化</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"print() for T["</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SZ</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"]</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">SZ</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MyClass</span><span class="o">&lt;</span><span class="n">T</span><span class="p">(</span><span class="o">&amp;</span><span class="p">)[</span><span class="n">SZ</span><span class="p">]</span><span class="o">&gt;</span><span class="w">    </span><span class="c1">// 对已知边界数组引用的偏特化</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"print() for T(&amp;)["</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SZ</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"]</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MyClass</span><span class="o">&lt;</span><span class="n">T</span><span class="p">[]</span><span class="o">&gt;</span><span class="w">         </span><span class="c1">// 对未知边界数组的偏特化</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"print() for T[]</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MyClass</span><span class="o">&lt;</span><span class="n">T</span><span class="p">(</span><span class="o">&amp;</span><span class="p">)[]</span><span class="o">&gt;</span><span class="w">      </span><span class="c1">// 对未知边界数组引用的偏特化</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"print() for T(&amp;)[]</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MyClass</span><span class="o">&lt;</span><span class="n">T</span><span class="o">*&gt;</span><span class="w">          </span><span class="c1">// 对指针的偏特化</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"print() for T*</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这里的类模板 <code>MyClass&lt;&gt;</code> 针对多种类型做了特化：已知边界与未知边界的数组、指向已知边界与未知边界数组的引用，以及指针。每种情况都不同，并且在使用数组时都可能出现：</p>
+<p><em>basics/arrays.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"arrays.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T3</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a1</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a2</span><span class="p">[],</span><span class="w">    </span><span class="c1">// 按语言规则是指针</span>
+<span class="w">         </span><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">a3</span><span class="p">)[</span><span class="mi">42</span><span class="p">],</span><span class="w">          </span><span class="c1">// 指向已知边界数组的引用</span>
+<span class="w">         </span><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">x0</span><span class="p">)[],</span><span class="w">            </span><span class="c1">// 指向未知边界数组的引用</span>
+<span class="w">         </span><span class="n">T1</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w">                  </span><span class="c1">// 按值传递会发生退化</span>
+<span class="w">         </span><span class="n">T2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">T3</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x3</span><span class="p">)</span><span class="w">        </span><span class="c1">// 按引用传递</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">a1</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T*&gt;</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">a2</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T*&gt;</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">a3</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T(&amp;)[SZ]&gt;</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T(&amp;)[]&gt;</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">x1</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T*&gt;</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">x2</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T(&amp;)[]&gt;</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">x3</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">     </span><span class="c1">// 使用 MyClass&lt;T(&amp;)[]&gt;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">42</span><span class="p">];</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">      </span><span class="c1">// 使用 MyClass&lt;T[SZ]&gt;</span>
+
+<span class="w">  </span><span class="k">extern</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">[];</span><span class="w">                     </span><span class="c1">// 前置声明数组</span>
+<span class="w">  </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">print</span><span class="p">();</span><span class="w">      </span><span class="c1">// 使用 MyClass&lt;T[]&gt;</span>
+
+<span class="w">  </span><span class="n">foo</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">};</span><span class="w">                 </span><span class="c1">// 定义前面前置声明的数组</span>
+</code></pre></div>
+<p>注意，按语言规则，声明为数组（无论是否带长度）的调用形参实际上具有指针类型。还要注意，未知边界数组的模板可以用于不完整类型（incomplete type），例如</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">extern</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">[];</span>
+</code></pre></div>
+<p>而当它以引用方式传递时，就变成 <code>int(&amp;)[]</code>，这同样可以用作模板形参。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>关于在泛型代码中使用不同数组类型的另一个例子，参见第 19.3.1 节（原书第 401 页）。</p>
+<h2 id="55-成员模板">5.5 成员模板<a class="headerlink" href="#55-成员模板" title="Permanent link">&para;</a></h2>
+<p>类的成员也可以是模板，也就是<strong>成员模板</strong>（member template）：嵌套类（nested class）和成员函数都可以是模板。这一能力的应用与优势同样可以用 <code>Stack&lt;&gt;</code> 类模板来演示。通常，只有当两个栈具有相同类型时才能互相赋值，而这意味着两者的元素类型也相同。然而，即使已经为元素类型定义了隐式类型转换，也无法把一个元素类型不同的栈赋给另一个栈：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">intStack1</span><span class="p">,</span><span class="w"> </span><span class="n">intStack2</span><span class="p">;</span><span class="w">  </span><span class="c1">// int 的栈</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">floatStack</span><span class="p">;</span><span class="w">          </span><span class="c1">// float 的栈</span>
+<span class="p">...</span>
+<span class="n">intStack1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intStack2</span><span class="p">;</span><span class="w">            </span><span class="c1">// 正确：两个栈类型相同</span>
+<span class="n">floatStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intStack1</span><span class="p">;</span><span class="w">           </span><span class="c1">// 错误：两个栈类型不同</span>
+</code></pre></div>
+<p>默认的赋值运算符要求赋值号两侧的对象具有相同类型；若两个栈的元素类型不同，就不满足这一要求。</p>
+<p>不过，如果把赋值运算符定义成模板，就可以让元素之间存在合适类型转换的栈互相赋值。为此，必须按如下方式声明 <code>Stack&lt;&gt;</code>：</p>
+<p><em>basics/stack5decl.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span><span class="w">       </span><span class="c1">// 元素</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">push</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">       </span><span class="c1">// 压入元素</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pop</span><span class="p">();</span><span class="w">                </span><span class="c1">// 弹出元素</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// 返回栈顶元素</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">empty</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 返回栈是否为空</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 赋值元素类型为 T2 的栈</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Stack</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这里做了两处改动：1. 增加了一个赋值运算符的声明，用于元素类型为另一类型 <code>T2</code> 的栈。2. 栈现在使用 <code>std::deque&lt;&gt;</code> 作为存放元素的内部容器。这同样是新的赋值运算符实现所带来的结果。</p>
+<p>新的赋值运算符的实现如下所示：<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p><em>basics/stack5assign.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">op2</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tmp</span><span class="p">(</span><span class="n">op2</span><span class="p">);</span><span class="w">              </span><span class="c1">// 创建被赋值栈的副本</span>
+
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span><span class="w">                   </span><span class="c1">// 删除已有元素</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">tmp</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">// 复制所有元素</span>
+<span class="w">        </span><span class="n">elems</span><span class="p">.</span><span class="n">push_front</span><span class="p">(</span><span class="n">tmp</span><span class="p">.</span><span class="n">top</span><span class="p">());</span>
+<span class="w">        </span><span class="n">tmp</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>先来看定义成员模板的语法。在模板形参为 <code>T</code> 的模板内部，又定义了一个以 <code>T2</code> 为模板形参的内层模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>在成员函数内部，你也许以为可以直接访问被赋值栈 <code>op2</code> 的所有必要数据。但这个栈的类型并不相同（若用两个不同的实参类型实例化同一个类模板，得到的就是两个不同的类类型），因此只能使用它的公有接口。由此可知，访问元素的唯一途径就是调用 <code>top()</code>。可是这样一来，每个元素都必须先成为栈顶元素。因此必须先复制一份 <code>op2</code>，再通过对这个副本调用 <code>pop()</code> 来取出元素。由于 <code>top()</code> 返回的是最后压入栈的元素，我们不妨改用一种支持在集合另一端插入元素的容器。基于这一原因，我们使用 <code>std::deque&lt;&gt;</code>，它提供 <code>push_front()</code>，可以把元素放到集合的另一端。</p>
+<p>为了能访问 <code>op2</code> 的所有成员，可以声明其他所有栈实例都是友元：</p>
+<p><em>basics/stack6decl.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span><span class="w">       </span><span class="c1">// 元素</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">push</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">       </span><span class="c1">// 压入元素</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pop</span><span class="p">();</span><span class="w">                </span><span class="c1">// 弹出元素</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// 返回栈顶元素</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">empty</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 返回栈是否为空</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 赋值元素类型为 T2 的栈</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Stack</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 为了能访问任意类型 T2 的 Stack&lt;T2&gt; 的私有成员：</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>如你所见，由于没有用到模板形参的名字，可以把它省略：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">;</span>
+</code></pre></div>
+<p>现在，就可以这样实现模板赋值运算符了：</p>
+<p><em>basics/stack6assign.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">op2</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span><span class="w">                        </span><span class="c1">// 删除已有元素</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">elems</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w">           </span><span class="c1">// 在开头插入</span>
+<span class="w">                 </span><span class="n">op2</span><span class="p">.</span><span class="n">elems</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w">       </span><span class="c1">// op2 的所有元素</span>
+<span class="w">                 </span><span class="n">op2</span><span class="p">.</span><span class="n">elems</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>无论采用哪种实现，有了这个成员模板，现在都可以把 <code>int</code> 的栈赋给 <code>float</code> 的栈：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">intStack</span><span class="p">;</span><span class="w">      </span><span class="c1">// int 的栈</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">floatStack</span><span class="p">;</span><span class="w">  </span><span class="c1">// float 的栈</span>
+<span class="p">...</span>
+<span class="n">floatStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">intStack</span><span class="p">;</span><span class="w">    </span><span class="c1">// 正确：两个栈类型不同，</span>
+<span class="w">                          </span><span class="c1">// 但 int 可以转换为 float</span>
+</code></pre></div>
+<p>当然，这次赋值不会改变栈及其元素的类型。赋值之后，<code>floatStack</code> 的元素仍然是 <code>float</code>，因此 <code>top()</code> 仍然返回 <code>float</code>。</p>
+<p>这个函数看起来会让类型检查失效，以致可以把元素类型任意的栈赋给另一个栈，但事实并非如此。必要的类型检查发生在（源栈副本的）元素被移入目标栈的时候：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">elems</span><span class="p">.</span><span class="n">push_front</span><span class="p">(</span><span class="n">tmp</span><span class="p">.</span><span class="n">top</span><span class="p">());</span>
+</code></pre></div>
+<p>例如，若把一个字符串栈赋给 <code>float</code> 的栈，编译这一行就会产生错误信息，指出 <code>tmp.top()</code> 返回的 string 不能作为实参传给 <code>elems.push_front()</code>（不同编译器的信息各不相同，但大意如此）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Stack</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">stringStack</span><span class="p">;</span><span class="w">  </span><span class="c1">// string 的栈</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">floatStack</span><span class="p">;</span><span class="w">         </span><span class="c1">// float 的栈</span>
+<span class="p">...</span>
+<span class="n">floatStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stringStack</span><span class="p">;</span><span class="w">        </span><span class="c1">// 错误：std::string 不能转换为 float</span>
+</code></pre></div>
+<p>同样，也可以修改实现，把内部容器的类型参数化：</p>
+<p><em>basics/stack7decl.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Cont</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span><span class="w">                </span><span class="c1">// 元素</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">push</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">       </span><span class="c1">// 压入元素</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pop</span><span class="p">();</span><span class="w">                </span><span class="c1">// 弹出元素</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// 返回栈顶元素</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">empty</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 返回栈是否为空</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 赋值元素类型为 T2 的栈</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Cont2</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Stack</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="p">,</span><span class="n">Cont2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 为了能访问任意类型 T2 的 Stack&lt;T2&gt; 的私有成员：</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>此时模板赋值运算符的实现如下：</p>
+<p><em>basics/stack7assign.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Cont</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Cont2</span><span class="o">&gt;</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;&amp;</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="p">,</span><span class="n">Cont2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">op2</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span><span class="w">                        </span><span class="c1">// 删除已有元素</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">elems</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w">           </span><span class="c1">// 在开头插入</span>
+<span class="w">                 </span><span class="n">op2</span><span class="p">.</span><span class="n">elems</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w">       </span><span class="c1">// op2 的所有元素</span>
+<span class="w">                 </span><span class="n">op2</span><span class="p">.</span><span class="n">elems</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>记住，对于类模板，只有那些被调用的成员函数才会被实例化。因此，只要不去赋值元素类型不同的栈，甚至可以用 vector 作为内部容器：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 使用 vector 作为内部容器的 int 栈</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">;</span>
+<span class="p">...</span>
+<span class="n">vStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span>
+<span class="n">vStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">.</span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</code></pre></div>
+<p>由于用不到赋值运算符模板，就不会出现缺少成员函数 <code>push_front()</code> 的错误信息，程序一切正常。</p>
+<p>最后一个示例的完整实现，参见 <code>basics</code> 子目录下所有以 stack7 开头的文件。</p>
+<p><strong>成员函数模板的特化</strong></p>
+<p>成员函数模板也可以被偏特化或完全特化。例如，对于下面这个类：</p>
+<p><em>basics/boolstring.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">BoolString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">BoolString</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+<span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// 获取值（转换为 T）</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>可以按如下方式为该成员函数模板提供一个完全特化：</p>
+<p><em>basics/boolstringgetbool.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// BoolString::getValue&lt;&gt;() 针对 bool 的完全特化</span>
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">BoolString</span><span class="o">::</span><span class="n">get</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"true"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"1"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"on"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>注意，这些特化既不需要、也无法声明；你只能定义它们。由于这是完全特化，且位于头文件中，必须用 <code>inline</code> 声明，以避免该定义被不同翻译单元包含时产生错误。</p>
+<p>可以像下面这样使用这个类及其完全特化：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">boolalpha</span><span class="p">;</span>
+<span class="n">BoolString</span><span class="w"> </span><span class="n">s1</span><span class="p">(</span><span class="s">"hello"</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">        </span><span class="c1">// 打印 hello</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">get</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">  </span><span class="c1">// 打印 false</span>
+<span class="n">BoolString</span><span class="w"> </span><span class="n">s2</span><span class="p">(</span><span class="s">"on"</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="n">get</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">  </span><span class="c1">// 打印 true</span>
+</code></pre></div>
+<p><strong>特殊的成员函数模板</strong></p>
+<p>凡是特殊成员函数（special member function）允许复制或移动对象的地方，都可以使用模板成员函数。与上面定义的赋值运算符类似，它们也可以是构造函数。不过要注意，模板构造函数或模板赋值运算符不会取代预定义的构造函数或赋值运算符。成员模板不算作负责复制或移动对象的特殊成员函数。在本例中，对同类型栈的赋值仍然会调用默认的赋值运算符。</p>
+<p>这种效果既可能是有益的，也可能带来麻烦：</p>
+<ul>
+<li>有可能出现模板构造函数或模板赋值运算符比预定义的复制/移动构造函数或赋值运算符匹配得更好的情况，尽管提供模板版本只是为了用其他类型进行初始化。详见 6.2 节（原书第 95 页）。</li>
+<li>要把复制/移动构造函数“模板化”（例如为了约束其是否存在）并不容易。详见 6.4 节（原书第 102 页）。</li>
+</ul>
+<h3 id="551-template-结构">5.5.1 <code>.template</code> 结构<a class="headerlink" href="#551-template-结构" title="Permanent link">&para;</a></h3>
+<p>有时，在调用成员模板时必须显式限定模板实参。这时就要使用 <code>template</code> 关键字，以确保 <code>&lt;</code> 是模板实参列表的开头。考虑下面这个使用标准库 <code>bitset</code> 类型的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">printBitset</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">bitset</span><span class="o">&lt;</span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">bs</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">bs</span><span class="p">.</span><span class="k">template</span><span class="w"> </span><span class="n">to_string</span><span class="o">&lt;</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">char_traits</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">std</span><span class="o">::</span><span class="n">allocator</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;&gt;</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>对 bitset <code>bs</code>，我们调用成员函数模板 <code>to_string()</code>，同时显式指定了字符串类型的细节。如果不额外写上 <code>.template</code>，编译器就不知道紧随其后的记号 <code>&lt;</code> 并不是小于号，而是模板实参列表的开头。注意，只有当句点之前的构造依赖于模板形参时才会出现这个问题。在我们的例子中，形参 <code>bs</code> 依赖于模板形参 <code>N</code>。</p>
+<p><code>.template</code> 写法（以及 <code>-&gt;template</code>、<code>::template</code> 等类似写法）只应在模板内部使用，并且只有当它跟在依赖于模板形参的构造之后时才使用。详见 13.3.3 节（原书第 230 页）。</p>
+<div class="admonition note">
+<p class="admonition-title">注 5.2　<code>.template</code> 不是模板定义</p>
+<p>这里的 <code>template</code> 关键字只是一个消歧义标记，用来告诉编译器紧随其后的 <code>&lt;</code> 应被解析为模板实参列表的开头，它并不引入新的模板定义。只有当句点之前的名字依赖于模板形参时才需要它；例如对具体类型 <code>std::bitset&lt;16&gt;</code> 的对象调用时，直接写 <code>bs.to_string&lt;char,...&gt;()</code> 不会有歧义。</p>
+</div>
+<h3 id="552-泛型-lambda-与成员模板">5.5.2 泛型 lambda 与成员模板<a class="headerlink" href="#552-泛型-lambda-与成员模板" title="Permanent link">&para;</a></h3>
+<p>注意，C++14 引入的泛型 lambda（generic lambda）是成员模板的简写形式。下面这个简单的 lambda 计算两个任意类型实参的“和”：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>它等价于下面这个类的一个默认构造对象的简写：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">SomeCompilerSpecificName</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">SomeCompilerSpecificName</span><span class="p">();</span><span class="w">  </span><span class="c1">// 构造函数只能由编译器调用</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="k">operator</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>详见 15.10.6 节（原书第 309 页）。</p>
+<h2 id="56-变量模板">5.6 变量模板<a class="headerlink" href="#56-变量模板" title="Permanent link">&para;</a></h2>
+<p>自 C++14 起，变量也可以按特定类型参数化。这样的东西称为<strong>变量模板</strong>（variable template）。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>例如，可以用下面的代码定义 π 的值，同时不限定该值的类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">pi</span><span class="p">{</span><span class="mf">3.1415926535897932385</span><span class="p">};</span>
+</code></pre></div>
+<p>注意，与所有模板一样，这个声明不能出现在函数内部或块作用域中。</p>
+<p>要使用变量模板，必须指定其类型。例如，下面的代码在 <code>pi&lt;&gt;</code> 被声明的作用域中使用两个不同的变量：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pi</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pi</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</code></pre></div>
+<p>也可以声明在不同翻译单元中使用的变量模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// header.hpp:</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">val</span><span class="p">{};</span><span class="w">   </span><span class="c1">// 零初始化的值</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 翻译单元 1:</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"header.hpp"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">val</span><span class="o">&lt;</span><span class="kt">long</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="w">  </span><span class="n">print</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 翻译单元 2:</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"header.hpp"</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">val</span><span class="o">&lt;</span><span class="kt">long</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">   </span><span class="c1">// 正确：打印 42</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>变量模板也可以有默认模板实参：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="p">{</span><span class="mf">3.1415926535897932385</span><span class="p">};</span>
+</code></pre></div>
+<p>可以使用默认类型，也可以使用任何其他类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pi</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">       </span><span class="c1">// 输出一个 long double</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pi</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">  </span><span class="c1">// 输出一个 float</span>
+</code></pre></div>
+<p>不过要注意，尖括号必须始终写出。只写 <code>pi</code> 是错误的：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pi</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">   </span><span class="c1">// 错误</span>
+</code></pre></div>
+<p>变量模板也可以用非类型模板参数进行参数化，而这些非类型模板参数还可以用来参数化初始化器。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;array&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arr</span><span class="p">{};</span><span class="w">   </span><span class="c1">// 含有 N 个元素的数组，零初始化</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">auto</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="w"> </span><span class="n">dval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w">   </span><span class="c1">// dval 的类型取决于传入的值</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">dval</span><span class="o">&lt;</span><span class="sc">'c'</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">  </span><span class="c1">// N 的值为 'c'，类型为 char</span>
+<span class="w">  </span><span class="n">arr</span><span class="o">&lt;</span><span class="mi">10</span><span class="o">&gt;</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 设置全局 arr 的第一个元素</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">&lt;</span><span class="n">arr</span><span class="o">&lt;</span><span class="mi">10</span><span class="o">&gt;</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 使用 arr 中设置的值</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">arr</span><span class="o">&lt;</span><span class="mi">10</span><span class="o">&gt;</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>再次注意，即使对 <code>arr</code> 的初始化与遍历发生在不同的翻译单元中，使用的仍然是全局作用域中同一个 <code>std::array&lt;int,10&gt;</code> 变量 <code>arr</code>。</p>
+<p><strong>数据成员的变量模板</strong></p>
+<p>变量模板的一个有用应用，是定义表示类模板成员的变量。例如，如果类模板定义如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyClass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这样就可以为 <code>MyClass&lt;&gt;</code> 的不同特化定义不同的值，于是你可以定义</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">myMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">;</span>
+</code></pre></div>
+<p>这样，应用程序员只需写</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">myMax</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>而不必写</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MyClass</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;::</span><span class="n">max</span><span class="p">;</span>
+</code></pre></div>
+<p>这意味着，对于下面这样的标准库类：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">numeric_limits</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<span class="w">      </span><span class="p">...</span>
+<span class="w">      </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">is_signed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">      </span><span class="p">...</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>可以定义</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isSigned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">numeric_limits</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">is_signed</span><span class="p">;</span>
+</code></pre></div>
+<p>这样就能写 <code>isSigned&lt;char&gt;</code>，而不必写 <code>std::numeric_limits&lt;char&gt;::is_signed</code>。</p>
+<p><strong>类型萃取的 <code>_v</code> 后缀</strong>（Type Traits Suffix <code>_v</code>）</p>
+<p>从 C++17 起，标准库运用变量模板这项技术，为所有产生（布尔）值的类型萃取定义了快捷方式。例如，为了能够写 <code>std::is_const_v&lt;T&gt;</code>（自 C++17 起），而不是 <code>std::is_const&lt;T&gt;::value</code>（自 C++11 起），标准库定义了：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">is_const_v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">is_const</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="57-模板模板形参">5.7 模板模板形参<a class="headerlink" href="#57-模板模板形参" title="Permanent link">&para;</a></h2>
+<p>允许模板形参本身就是一个类模板，有时是很有用的。我们仍然可以用栈（stack）类模板作为例子。</p>
+<p>如果想让栈使用不同的内部容器，应用程序员就必须把元素类型指定两次。也就是说，为了指定内部容器的类型，你不得不再次把容器的类型和它的元素类型都传进来：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">;</span><span class="w">   </span><span class="c1">// 使用 vector 的整数栈</span>
+</code></pre></div>
+<p>借助<strong>模板模板形参</strong>（template template parameter），就可以在声明 <code>Stack</code> 类模板时只指定容器的类型，而不必重复指定其元素类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">;</span><span class="w">        </span><span class="c1">// 使用 vector 的整数栈</span>
+</code></pre></div>
+<p>为此，必须把第二个模板形参声明为模板模板形参。原则上，写法如下<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>：</p>
+<p><em>basics/stack8decl.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Cont</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span><span class="w">             </span><span class="c1">// 元素</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">push</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">       </span><span class="c1">// 压入元素</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pop</span><span class="p">();</span><span class="w">                </span><span class="c1">// 弹出元素</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// 返回栈顶元素</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">empty</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 返回栈是否为空</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>区别在于，第二个模板形参被声明为一个类模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span>
+</code></pre></div>
+<p>默认值从 <code>std::deque&lt;T&gt;</code> 变成了 <code>std::deque</code>。这个形参必须是一个类模板，并且它会针对作为第一个模板实参传入的类型进行实例化：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Cont</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span>
+</code></pre></div>
+<p>用第一个模板形参来实例化第二个模板形参，是这一示例特有的做法。一般而言，在类模板内部，你可以用任意类型来实例化一个模板模板形参。</p>
+<p>和通常一样，声明模板形参时可以用关键字 <code>class</code> 来代替 <code>typename</code>。在 C++11 之前，<code>Cont</code> 只能由某个类模板的名字来替换：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Elem</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// 可以</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>从 C++11 起，我们还可以用一个别名模板的名字来替换 <code>Cont</code>，但直到 C++17 才做了相应的修改，允许用关键字 <code>typename</code> 而不是 <code>class</code> 来声明模板模板形参：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="o">&gt;</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// C++17 之前会报错</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这两种写法含义完全相同：用 <code>class</code> 而不是 <code>typename</code>，并不妨碍我们把一个别名模板指定为与 <code>Cont</code> 形参相对应的实参。</p>
+<p>由于模板模板形参自身的模板形参并未被使用，习惯上会省略它的名字（除非它能提供有用的说明）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>成员函数也必须做相应的修改。也就是说，必须把第二个模板形参写成模板模板形参。成员函数的实现同样如此。例如，成员函数 <code>push()</code> 的实现如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;::</span><span class="n">push</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">elem</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">elem</span><span class="p">);</span><span class="w">     </span><span class="c1">// 追加传入 elem 的副本</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>注意，模板模板形参是类模板或别名模板的占位符，而函数模板和变量模板没有与之对应的占位符。</p>
+<p><strong>模板模板实参的匹配</strong>（Template Template Argument Matching）</p>
+<p>如果你尝试使用新版本的 <code>Stack</code>，可能会得到一条错误信息，说默认值 <code>std::deque</code> 与模板模板形参 <code>Cont</code> 不兼容。问题在于，C++17 之前，<strong>模板模板实参</strong>（template template argument）必须是一个模板，其形参要与它所替换的模板模板形参的形参完全匹配；只有一些与可变参数模板（variadic template）相关的例外（见第 12.3.4 节，原书第 197 页）。当时也不考虑模板模板实参的默认模板实参，因此不能靠省略那些带有默认值的实参来达成匹配（在 C++17 中，默认实参会被考虑）。</p>
+<p>本例在 C++17 之前的问题在于，标准库的 <code>std::deque</code> 模板不止一个形参：第二个形参（用来描述分配器，allocator）带有默认值，但在 C++17 之前，把 <code>std::deque</code> 与 <code>Cont</code> 形参匹配时并不考虑这一点。</p>
+<p>不过有一个变通办法。我们可以重写类的声明，让 <code>Cont</code> 形参期望的是带两个模板形参的容器：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="p">,</span>
+<span class="w">                  </span><span class="k">typename</span><span class="w"> </span><span class="nc">Alloc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">allocator</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;&gt;</span>
+<span class="w">          </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Cont</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span><span class="w">             </span><span class="c1">// 元素</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>同样地，由于 <code>Alloc</code> 没有被用到，我们也可以省略它的名字。</p>
+<p>我们的 <code>Stack</code> 模板的最终版本（其中包含用于给元素类型不同的栈赋值的成员模板）现在如下所示：</p>
+<p><em>basics/stack9.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;deque&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cassert&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem</span><span class="p">,</span>
+<span class="w">                  </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">allocator</span><span class="o">&lt;</span><span class="n">Elem</span><span class="o">&gt;&gt;</span>
+<span class="w">          </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Cont</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">elems</span><span class="p">;</span><span class="w">             </span><span class="c1">// 元素</span>
+
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">push</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">       </span><span class="c1">// 压入元素</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">pop</span><span class="p">();</span><span class="w">                </span><span class="c1">// 弹出元素</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// 返回栈顶元素</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">empty</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 返回栈是否为空</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 赋值一个元素类型为 T2 的栈</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span>
+<span class="w">             </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Elem2</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">typename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">allocator</span><span class="o">&lt;</span><span class="n">Elem2</span><span class="o">&gt;</span>
+<span class="w">                     </span><span class="o">&gt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Cont2</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="p">,</span><span class="n">Cont2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 为了访问元素类型为 T2 的任意 Stack 的私有成员：</span>
+<span class="w">    </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="o">&gt;</span><span class="k">class</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;::</span><span class="n">push</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">elem</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">elem</span><span class="p">);</span><span class="w">     </span><span class="c1">// 追加传入 elem 的副本</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;::</span><span class="n">pop</span><span class="w"> </span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">());</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span><span class="w">          </span><span class="c1">// 移除最后一个元素</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;::</span><span class="n">top</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">elems</span><span class="p">.</span><span class="n">empty</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">elems</span><span class="p">.</span><span class="n">back</span><span class="p">();</span><span class="w">       </span><span class="c1">// 返回最后一个元素的副本</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Cont2</span><span class="o">&gt;</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;&amp;</span>
+<span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="n">Cont</span><span class="o">&gt;::</span><span class="k">operator</span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T2</span><span class="p">,</span><span class="n">Cont2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">op2</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">clear</span><span class="p">();</span><span class="w">                        </span><span class="c1">// 移除已有元素</span>
+<span class="w">    </span><span class="n">elems</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">elems</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w">           </span><span class="c1">// 在开头插入</span>
+<span class="w">                 </span><span class="n">op2</span><span class="p">.</span><span class="n">elems</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w">       </span><span class="c1">// op2 的所有元素</span>
+<span class="w">                 </span><span class="n">op2</span><span class="p">.</span><span class="n">elems</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>再次注意，为了能够访问 <code>op2</code> 的所有成员，我们声明所有其他的栈实例都是友元（其中省略了模板形参的名字）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="o">&gt;</span><span class="k">class</span><span class="o">&gt;</span>
+<span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Stack</span><span class="p">;</span>
+</code></pre></div>
+<p>不过，并非所有标准容器模板都能用作 <code>Cont</code> 形参。例如 <code>std::array</code> 就不行，因为它包含一个表示数组长度的非类型模板形参，而在我们的模板模板形参声明中没有与之匹配的形参。</p>
+<p>下面的程序用到了这个最终版本的全部特性：</p>
+<p><em>basics/stack9test.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"stack9.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w">   </span><span class="n">iStack</span><span class="p">;</span><span class="w">     </span><span class="c1">// 整数栈</span>
+<span class="w">  </span><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">fStack</span><span class="p">;</span><span class="w">     </span><span class="c1">// 浮点数栈</span>
+
+<span class="w">  </span><span class="c1">// 操作整数栈</span>
+<span class="w">  </span><span class="n">iStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">  </span><span class="n">iStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"iStack.top(): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">iStack</span><span class="p">.</span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 操作浮点数栈：</span>
+<span class="w">  </span><span class="n">fStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mf">3.3</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"fStack.top(): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">fStack</span><span class="p">.</span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 赋值一个不同类型的栈，并再次操作</span>
+<span class="w">  </span><span class="n">fStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iStack</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mf">4.4</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"fStack.top(): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">fStack</span><span class="p">.</span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 使用 vector 作为内部容器的 double 栈</span>
+<span class="w">  </span><span class="n">Stack</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">;</span>
+<span class="w">  </span><span class="n">vStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mf">5.5</span><span class="p">);</span>
+<span class="w">  </span><span class="n">vStack</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mf">6.6</span><span class="p">);</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"vStack.top(): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">.</span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">vStack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fStack</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"vStack: "</span><span class="p">;</span>
+<span class="w">  </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="w"> </span><span class="n">vStack</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">vStack</span><span class="p">.</span><span class="n">top</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">' '</span><span class="p">;</span>
+<span class="w">    </span><span class="n">vStack</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>该程序的输出如下：</p>
+<div class="language-text highlight"><pre><span></span><code>iStack.top(): 2
+fStack.top(): 3.3
+fStack.top(): 4.4
+vStack.top(): 6.6
+vStack: 4.4 2 1
+</code></pre></div>
+<p>关于模板模板形参的更多讨论和示例，参见第 12.2.3 节（原书第 187 页）、第 12.3.4 节（原书第 197 页）和第 19.2.2 节（原书第 398 页）。</p>
+<h2 id="58-小结">5.8 小结<a class="headerlink" href="#58-小结" title="Permanent link">&para;</a></h2>
+<ul>
+<li>要访问依赖于模板形参的类型名，必须在该名字前面加上 <code>typename</code> 加以限定。</li>
+<li>要访问依赖于模板形参的基类的成员，必须通过 <code>this-&gt;</code> 或该基类的类名加以限定。</li>
+<li>嵌套类（nested class）和成员函数也可以作为模板。一种应用场景是：实现带有内部类型转换的泛型操作。</li>
+<li>构造函数或赋值运算符的模板版本，并不会取代预定义的构造函数或赋值运算符。</li>
+<li>通过使用花括号初始化或显式调用默认构造函数，可以确保模板的变量和成员即使以内部类型（built-in type）实例化时也能用默认值完成初始化。</li>
+<li>可以为原始数组（raw array）提供特定的模板，这同样也适用于字符串字面量。</li>
+<li>传递原始数组或字符串字面量时，当且仅当形参不是引用，实参才会在实参推导期间发生退化（decay，即执行数组到指针的转换）。</li>
+<li>可以定义变量模板（自 C++14 起）。</li>
+<li>也可以把类模板用作模板形参，即模板模板形参。</li>
+<li>模板模板实参通常必须与其形参完全匹配。</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>即这样一个构造函数：它的某个形参类型为 <code>std::initializer_list&lt;X&gt;</code>，其中 <code>X</code> 是某种类型。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>类型为 <code>X (&amp;)[]</code>（其中 <code>X</code> 是任意类型）的形参直到 C++17 才通过 Core issue 393 的解决方案成为合法的。不过，许多编译器在该语言的更早版本中就已经接受这种形参了。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>这是一个用于演示模板特性的基本实现。像恰当异常处理这类问题，这里肯定没有涉及。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>是的，我们用非常相似的术语来表示完全不同的东西：变量模板（variable template）是“作为模板的变量”（这里的 variable 是名词）；可变参数模板（variadic template）则是“针对可变数目的模板形参的模板”（这里的 variadic 是形容词）。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>在 C++17 之前，这一版本存在一个问题，我们稍后就说明。不过它只影响默认值 <code>std::deque</code>。因此，我们可以先用这个默认值来说明模板模板形参的一般特性，然后再讨论在 C++17 之前该如何处理它。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch04/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 4 章　可变参数模板">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 4 章　可变参数模板
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch06/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 6 章　移动语义与 enable_if&lt;&gt;">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 6 章　移动语义与 enable_if<>
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

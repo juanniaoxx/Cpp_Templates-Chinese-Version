@@ -1,0 +1,2903 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch24/">
+      
+      
+        <link rel="prev" href="../ch23/">
+      
+      
+        <link rel="next" href="../ch25/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 24 章 类型列表 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第24章-类型列表" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 24 章　类型列表
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#241-类型列表剖析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.1 类型列表剖析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#242-类型列表算法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2 类型列表算法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24.2 类型列表算法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2421-索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.1 索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2422-寻找最佳匹配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.2 寻找最佳匹配
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2423-向类型列表追加元素" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.3 向类型列表追加元素
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2424-反转类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.4 反转类型列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2425-变换类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.5 变换类型列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2426-累积类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.6 累积类型列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2427-插入排序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.7 插入排序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#243-非类型类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3 非类型类型列表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24.3 非类型类型列表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2431-可推导的非类型形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3.1 可推导的非类型形参
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#244-用包展开优化算法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.4 用包展开优化算法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#245-cons-风格的类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.5 Cons 风格的类型列表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#246-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.6 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#241-类型列表剖析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.1 类型列表剖析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#242-类型列表算法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2 类型列表算法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24.2 类型列表算法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2421-索引" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.1 索引
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2422-寻找最佳匹配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.2 寻找最佳匹配
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2423-向类型列表追加元素" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.3 向类型列表追加元素
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2424-反转类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.4 反转类型列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2425-变换类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.5 变换类型列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2426-累积类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.6 累积类型列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2427-插入排序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.2.7 插入排序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#243-非类型类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3 非类型类型列表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="24.3 非类型类型列表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2431-可推导的非类型形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.3.1 可推导的非类型形参
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#244-用包展开优化算法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.4 用包展开优化算法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#245-cons-风格的类型列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.5 Cons 风格的类型列表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#246-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        24.6 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第24章-类型列表">第 24 章　类型列表<a class="headerlink" href="#第24章-类型列表" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 24 · Typelists</div>
+
+<div class="chap-meta"><span>约 7443 字</span><span>阅读约 17 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 24 章 Typelists（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章实现一个类型列表（typelist）库，是元编程的经典练习：</p>
+<ol>
+<li><strong>typelist 剖析</strong>：24.1 说明如何用可变参数模板表示类型列表。</li>
+<li><strong>typelist 算法</strong>：24.2 依次实现索引、最佳匹配、追加、反转、变换、累积与插入排序。</li>
+<li><strong>非类型 typelist</strong>：24.3 讨论存放非类型值的列表与可推导的非类型形参。</li>
+<li><strong>包展开优化</strong>：24.4 用包展开改进算法。</li>
+<li><strong>cons 风格</strong>：24.5 介绍 Lisp 风格的 cons 列表。</li>
+</ol>
+</div>
+<p>高效的编程通常要用到各种各样的数据结构，元编程也不例外。对<strong>类型元编程</strong>（type metaprogramming）来说，中心的数据结构就是<strong>类型列表</strong>（typelist）——正如这个名字所暗示的，它是一个装着一串类型的列表。模板元程序能够对这类类型列表进行操作，对它们加以变换，最终产生出可执行程序的一部分。本章讨论使用类型列表的各种技术。由于涉及类型列表的大多数操作都要用到模板元编程，我们建议读者先熟悉第 23 章所讨论的元编程。</p>
+<h2 id="241-类型列表剖析">24.1 类型列表剖析<a class="headerlink" href="#241-类型列表剖析" title="Permanent link">&para;</a></h2>
+<p>类型列表本身是一个类型，它表示一串类型，并且可以由模板元程序来操作。它提供通常与列表联系在一起的那些操作：遍历列表中的元素（也就是类型）、添加元素，或者删除元素。不过，类型列表与 <code>std::list</code> 之类的大多数运行期数据结构有一处不同：它不允许<strong>修改</strong>（mutation）。例如，向 <code>std::list</code> 添加一个元素会改变该列表本身，而程序中任何其他能访问该列表的部分都能观察到这一改变。另一方面，向类型列表添加元素并不改变原来的类型列表：往一个已存在的类型列表中添加元素，只是创建出一个新的类型列表，原来那个并没有被改动。熟悉 Scheme、ML 与 Haskell 等函数式编程语言的读者，多半能看出这样一点：在 C++ 中与类型列表打交道，同在这些语言中与列表打交道，两者是平行的。</p>
+<p>类型列表通常实现为一个类模板特化，该特化把类型列表的内容——也就是它所包含的类型以及这些类型的顺序——编码在自己的模板实参之中。类型列表最直接的实现，是把这些元素编码在一个参数包（parameter pack）里：</p>
+<p><em>typelist/typelist.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Typelist</span>
+<span class="p">{</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>Typelist</code> 的元素直接写成它的模板实参。空的类型列表写作 <code>Typelist&lt;&gt;</code>，只含 <code>int</code> 的类型列表写作 <code>Typelist&lt;int&gt;</code>，依此类推。下面是一个包含所有有符号整数类型的类型列表：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">SignedIntegralTypes</span><span class="w"> </span><span class="o">=</span>
+<span class="w">           </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">signed</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>要操作这个类型列表，通常得把它拆成若干部分，一般的做法是把列表中的第一个元素（<strong>头部</strong>（head））与列表中其余的元素（<strong>尾部</strong>（tail））分离开。例如，元函数（metafunction）<code>Front</code> 从类型列表中取出第一个元素：</p>
+<p><em>typelist/typelistfront.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FrontT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Head</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Tail</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FrontT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">Tail</span><span class="p">...</span><span class="o">&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Head</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">FrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>因此，<code>FrontT&lt;SignedIntegralTypes&gt;::Type</code>（更简洁的写法是 <code>Front&lt;SignedIntegralTypes&gt;</code>）会得到 <code>signed char</code>。类似地，元函数 <code>PopFront</code> 去掉类型列表的第一个元素。它的实现把类型列表的元素拆成头部与尾部，然后用尾部中的元素构成一个新的 <code>Typelist</code> 特化。</p>
+<p><em>typelist/typelistpopfront.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PopFrontT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Head</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Tail</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PopFrontT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">Tail</span><span class="p">...</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Tail</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PopFront</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PopFrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>PopFront&lt;SignedIntegralTypes&gt;</code> 产生的类型列表是：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>我们也可以把元素插到类型列表的前端：把现有的全部元素捕获到一个模板参数包（template parameter pack）中，再创建一个包含所有这些元素的新 <code>Typelist</code> 特化：</p>
+<p><em>typelist/typelistpushfront.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushFrontT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushFrontT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Elements</span><span class="p">...</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">NewElement</span><span class="p">,</span><span class="w"> </span><span class="n">Elements</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PushFront</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PushFrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>正如人们所料，</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">SignedIntegralTypes</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>得到的是：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="kt">signed</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</code></pre></div>
+<h2 id="242-类型列表算法">24.2 类型列表算法<a class="headerlink" href="#242-类型列表算法" title="Permanent link">&para;</a></h2>
+<p>类型列表的三个基本操作 <code>Front</code>、<code>PopFront</code> 与 <code>PushFront</code> 可以组合起来，构造出更有意思的类型列表操作。例如，把 <code>PushFront</code> 作用于 <code>PopFront</code> 的结果，就能替换掉类型列表中的第一个元素：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">SignedIntegralTypes</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>等价于 <code>Typelist&lt;bool, short, int, long, long long&gt;</code>。</p>
+<p>再往前一步，我们还可以把查找、变换、反转之类的算法实现为作用于类型列表的模板元函数。</p>
+<h3 id="2421-索引">24.2.1 索引<a class="headerlink" href="#2421-索引" title="Permanent link">&para;</a></h3>
+<p>对类型列表最基本的操作之一，是从列表中取出某个特定的元素。24.1 节已经展示了如何实现一个取出第一个元素的操作。这里我们把该操作推广成取出第 <code>N</code> 个元素。例如，要取出给定类型列表中索引为 2 的那个类型，可以这样写：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">TL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NthElement</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>这样 <code>TL</code> 就成了 <code>long</code> 的别名。<code>NthElement</code> 操作由一个递归的元程序实现：该元程序沿类型列表一路走过，直到找到所需的那个元素为止：</p>
+<p><em>typelist/nthelement.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NthElementT</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">NthElementT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">NthElementT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">FrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">NthElement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NthElementT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>先来看基础情形（basis case），它由 <code>N</code> 为 0 的那个偏特化承担。这个特化通过给出列表前端的元素来终止我们的递归。具体做法是以 public 方式继承 <code>FrontT&lt;List&gt;</code>，而 <code>FrontT&lt;List&gt;</code>（间接地）提供了类型别名 <code>Type</code>；这个 <code>Type</code> 既是本列表的前端元素，因而也就是 <code>NthElement</code> 元函数的结果——这里用的是元函数转发（metafunction forwarding，19.3.2 节（原书第 404 页）讨论过）。</p>
+<p>递归情形（recursive case）同时也是该模板的主定义（primary definition），它负责沿类型列表往下走。由于偏特化保证 <code>N</code> &gt; 0，递归情形会从列表中删掉前端元素，再向剩下的列表索取第（<code>N</code> − 1）个元素。在我们的例子里，</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">NthElementT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>继承自</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">NthElementT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>而后者又继承自</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">NthElementT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">long</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>至此命中基础情形，从 <code>FrontT&lt;Typelist&lt;long&gt;&gt;</code> 的继承通过嵌套类型 <code>Type</code> 给出了结果。</p>
+<h3 id="2422-寻找最佳匹配">24.2.2 寻找最佳匹配<a class="headerlink" href="#2422-寻找最佳匹配" title="Permanent link">&para;</a></h3>
+<p>许多类型列表算法需要在类型列表内部查找数据。例如，人们可能想找出类型列表中最大的那个类型（比如为了给列表中的任意一个类型都分配足够的存储空间）。这同样可以借助一个递归的模板元程序来完成：</p>
+<p><em>typelist/largesttype.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeT</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">First</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">Type</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IfThenElse</span><span class="o">&lt;</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">First</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Rest</span><span class="p">)),</span><span class="w"> </span><span class="n">First</span><span class="p">,</span><span class="w"> </span><span class="n">Rest</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">char</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">LargestType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>LargestType</code> 算法返回类型列表中第一个尺寸最大的类型。例如，给定类型列表 <code>Typelist&lt;bool, int, long, short&gt;</code>，该算法会返回其中第一个与 <code>long</code> 尺寸相同的类型；这个类型究竟是 <code>int</code> 还是 <code>long</code>，则多半取决于你使用的平台。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p><code>LargestTypeT</code> 的主模板同时充当该算法的递归情形。这个模板采用了常见的“首元素/其余元素”惯用法（first/rest idiom），该惯用法包含三个步骤。第一步，它只依据第一个元素（在这里就是列表的前端元素）算出一个部分结果，并把它放进 <code>First</code>。接着，它递归地算出列表中其余元素的结果，并把这个结果放进 <code>Rest</code>。例如，对类型列表 <code>Typelist&lt;bool, int, long, short&gt;</code> 作第一层递归时，<code>First</code> 是 <code>bool</code>，而 <code>Rest</code> 是把该算法施加于 <code>Typelist&lt;int, long, short&gt;</code> 所得的结果。最后，第三步把 <code>First</code> 与 <code>Rest</code> 两个结果合并起来，得到解答。这里，<code>IfThenElse</code> 在列表的第一个元素（<code>First</code>）与目前为止的最佳候选（<code>Rest</code>）二者之中挑出较大者，并返回胜出的那一个。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> <code>&gt;=</code> 用于在两者一样大时打破平局，让列表中靠前的元素胜出。</p>
+<p>列表为空时，递归便终止。默认情况下，我们用一个哨兵类型（sentinel type）<code>char</code> 来初始化该算法，因为任何类型的尺寸都不小于 <code>char</code>。</p>
+<p>注意，基础情形显式地提到了空类型列表 <code>Typelist&lt;&gt;</code>。这多少有些不幸，因为它使得其他形式的类型列表无法使用；后面的小节还会回到这个话题（包括 24.3 节（原书第 566 页）、24.5 节（原书第 571 页）以及第 25 章）。为了解决这个问题，我们引入一个 <code>IsEmpty</code> 元函数，由它判定给定的类型列表是否不含任何元素：</p>
+<p><em>typelist/typelistisempty.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IsEmpty</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IsEmpty</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>借助 <code>IsEmpty</code>，我们可以把 <code>LargestType</code> 实现成下面这样，使它同样适用于任何实现了 <code>Front</code>、<code>PopFront</code> 与 <code>IsEmpty</code> 的类型列表：</p>
+<p><em>typelist/genericlargesttype.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Contender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">Type</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IfThenElse</span><span class="o">&lt;</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Contender</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Best</span><span class="p">)),</span>
+<span class="w">                          </span><span class="n">Contender</span><span class="p">,</span><span class="w"> </span><span class="n">Best</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">char</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">LargestType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LargestTypeT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>LargestTypeT</code> 的第二个模板形参 <code>Empty</code> 带有默认值，它检查列表是否为空。若列表非空，递归情形（它把该实参固定为 <code>false</code>）便继续探查这个列表；否则，基础情形（它把该实参固定为 <code>true</code>）终止递归，并给出初始结果（<code>char</code>）。</p>
+<h3 id="2423-向类型列表追加元素">24.2.3 向类型列表追加元素<a class="headerlink" href="#2423-向类型列表追加元素" title="Permanent link">&para;</a></h3>
+<p>基本操作（primitive operation）<code>PushFront</code> 让我们能把一个新元素加到类型列表的前端，从而产生一个新的类型列表。假定我们反过来想把新元素加到列表的末尾——就像我们经常对 <code>std::list</code>、<code>std::vector</code> 这类运行期容器所做的那样。对我们的 <code>Typelist</code> 模板来说，这个操作只需对 24.1 节（原书第 549 页）的 <code>PushFront</code> 实现稍作改动，就能得到 <code>PushBack</code>：</p>
+<p><em>typelist/typelistpushback.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushBackT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushBackT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Elements</span><span class="p">...</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Elements</span><span class="p">...,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PushBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PushBackT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>不过，与 <code>LargestType</code> 算法一样，我们也可以为 <code>PushBack</code> 实现一个通用算法，只用到 <code>Front</code>、<code>PushFront</code>、<code>PopFront</code> 与 <code>IsEmpty</code> 这几个基本操作：<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p><em>typelist/genericpushback.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushBackRecT</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushBackRecT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">NewTail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PushBackRecT</span><span class="o">&lt;</span><span class="n">Tail</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">NewTail</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushBackRecT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 通用的尾部追加操作：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushBackT</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">PushBackRecT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">NewElement</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PushBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PushBackT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">NewElement</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>PushBackRecT</code> 模板负责管理递归。在基础情形中，我们用 <code>PushFront</code> 把 <code>NewElement</code> 加到空列表上，因为对空列表而言 <code>PushFront</code> 与 <code>PushBack</code> 等价。递归情形则要有趣得多：它把列表拆成第一个元素（<code>Head</code>）和一个包含其余元素的<strong>类型列表</strong>（typelist，即 <code>Tail</code>）。新元素随后被递归地追加到 <code>Tail</code> 上，得到 <code>NewTail</code>。接着我们再次使用 <code>PushFront</code>，把 <code>Head</code> 加到列表 <code>NewTail</code> 的前端，构成最终的列表。</p>
+<p>下面用一个简单的例子展开这层递归：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">PushBackRecT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>在最外层这一步，<code>Head</code> 是 <code>short</code>，<code>Tail</code> 是 <code>Typelist&lt;int&gt;</code>。我们递归到</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">PushBackRecT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>这里 <code>Head</code> 是 <code>int</code>，<code>Tail</code> 是 <code>Typelist&lt;&gt;</code>。</p>
+<p>我们再次递归，计算</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">PushBackRecT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>这一步触发基础情形，返回 <code>PushFront&lt;Typelist&lt;&gt;, long&gt;</code>，它本身求值为 <code>Typelist&lt;long&gt;</code>。随后递归开始回溯，把先前的 <code>Head</code> 压到列表前端：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">PushFront</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">long</span><span class="o">&gt;&gt;</span>
+</code></pre></div>
+<p>由此得到 <code>Typelist&lt;int, long&gt;</code>。递归再次回溯，把最外层的 <code>Head</code>（<code>short</code>）压到这个列表上：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">PushFront</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;&gt;</span>
+</code></pre></div>
+<p>由此得到最终结果：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>通用的 <code>PushBackRecT</code> 实现适用于任何形式的类型列表。与本节此前给出的那些算法一样，它的求值需要线性数量的模板实例化：对于长度为 N 的类型列表，<code>PushBackRecT</code> 与 <code>PushFrontT</code> 各有 N + 1 次实例化，<code>FrontT</code> 与 <code>PopFrontT</code> 则各有 N 次实例化。统计模板实例化的次数，可以粗略估计某个元程序所需的编译时间，因为模板实例化本身对编译器而言就是一个相当繁重的过程。</p>
+<p>对于大型模板元程序来说，编译时间可能成为一个问题，因此设法减少这些算法所执行的模板实例化次数是合理的。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 事实上，我们最初那个 <code>PushBack</code> 实现——对 <code>Typelist</code> 采用偏特化——只需要常数次模板实例化，因而（在编译期）远比通用版本高效。而且，由于它是作为 <code>PushBackT</code> 的偏特化描述的，当对 <code>Typelist</code> 实例执行 <code>PushBack</code> 时，这个高效实现会自动被选中，从而把<strong>算法特化</strong>（algorithm specialization，见 20.1 节，原书第 465 页）这一概念带进模板元编程。该节讨论的许多技术都可以套用到模板元程序上，以减少算法所执行的模板实例化次数。</p>
+<h3 id="2424-反转类型列表">24.2.4 反转类型列表<a class="headerlink" href="#2424-反转类型列表" title="Permanent link">&para;</a></h3>
+<p>当类型列表的各个元素之间存在某种次序关系时，如果在应用某些算法时能够把列表中元素的次序反转过来，那将很方便。例如，24.1 节（原书第 549 页）引入的 <code>SignedIntegralTypes</code> 类型列表是按整数秩递增排列的。不过，把这个列表反转过来，得到按秩递减排列的类型列表 <code>Typelist&lt;long long, long, int, short, signed char&gt;</code>，可能更有用。<code>Reverse</code> 算法实现的就是这个元函数：</p>
+<p><em>typelist/typelistreverse.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReverseT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Reverse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">ReverseT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReverseT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">PushBackT</span><span class="o">&lt;</span><span class="n">Reverse</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReverseT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这个元函数递归的基础情形，是空类型列表上的<strong>恒等函数</strong>（identity function）。递归情形把列表拆成第一个元素和列表中的其余元素。例如，给定类型列表 <code>Typelist&lt;short, int, long&gt;</code>，递归步骤把第一个元素（<code>short</code>）与其余元素（<code>Typelist&lt;int, long&gt;</code>）分开。随后它递归地反转由其余元素构成的列表（得到 <code>Typelist&lt;long, int&gt;</code>），最后用 <code>PushBackT</code> 把第一个元素追加到这个反转后的列表上（得到 <code>Typelist&lt;long, int, short&gt;</code>）。</p>
+<p><code>Reverse</code> 算法使我们能够为类型列表实现 <code>PopBackT</code> 操作，从类型列表中删除最后一个元素：</p>
+<p><em>typelist/typelistpopback.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PopBackT</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Reverse</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">Reverse</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PopBack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PopBackT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>该算法先反转列表，从反转后的列表里删除第一个元素（使用 <code>PopFront</code>），然后再把所得列表反转一次。</p>
+<h3 id="2425-变换类型列表">24.2.5 变换类型列表<a class="headerlink" href="#2425-变换类型列表" title="Permanent link">&para;</a></h3>
+<p>我们此前的类型列表算法已经能让我们从类型列表中提取任意元素、在列表中查找、构造新列表以及反转列表。不过，我们还没有对类型列表内部的元素做过任何操作。例如，我们可能想以某种方式「变换」类型列表中的所有类型，<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> 比如借助 <code>AddConst</code> 元函数把每个类型变成它带 <code>const</code> 限定的变体：</p>
+<p><em>typelist/addconst.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">AddConstT</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">AddConst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">AddConstT</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>为此，我们将实现一个 <code>Transform</code> 算法，它接受一个类型列表和一个元函数，产生另一个类型列表，其中含有把该元函数应用于每个类型所得的结果。例如，类型</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Transform</span><span class="o">&lt;</span><span class="n">SignedIntegralTypes</span><span class="p">,</span><span class="w"> </span><span class="n">AddConstT</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>将是一个类型列表，内含 <code>signed char const</code>、<code>short const</code>、<code>int const</code>、<code>long const</code> 与 <code>long long const</code>。该元函数通过模板模板形参提供，它把一个输入类型映射为一个输出类型。<code>Transform</code> 算法本身正如我们所料，是一个递归算法：</p>
+<p><em>typelist/transform.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MetaFun</span><span class="p">,</span>
+<span class="w">         </span><span class="kt">bool</span><span class="w"> </span><span class="n">Empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformT</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MetaFun</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">MetaFun</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">PushFrontT</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">TransformT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">MetaFun</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">,</span>
+<span class="w">                     </span><span class="k">typename</span><span class="w"> </span><span class="nc">MetaFun</span><span class="o">&lt;</span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">Type</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MetaFun</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">MetaFun</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MetaFun</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Transform</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">TransformT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">MetaFun</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>这里的递归情形虽然在语法上显得笨重，逻辑却很直白。变换的结果，就是把类型列表中第一个元素变换后的结果（<code>PushFront</code> 的第二个实参），加到「递归变换列表中其余元素所得序列」的开头（<code>PushFront</code> 的第一个实参）。</p>
+<p>另请参见原书第 569 页的 24.4 节，那里展示了如何开发一个更高效的 <code>Transform</code> 实现。</p>
+<h3 id="2426-累积类型列表">24.2.6 累积类型列表<a class="headerlink" href="#2426-累积类型列表" title="Permanent link">&para;</a></h3>
+<p><code>Transform</code> 是一个逐个变换序列中元素的有用算法。它常常与 <code>Accumulate</code> 配合使用，后者把一个序列的所有元素合并成单个结果值。<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> <code>Accumulate</code> 算法接受一个类型列表 T（其元素为 T1、T2、…、TN）、一个初始类型 I，以及一个接受两个类型并返回一个类型的元函数 F。它返回 F(F(F(...F(I, T1), T2), ..., TN−1), TN)，其中在第 i 步，F 被应用于前 i − 1 步的结果与 Ti。</p>
+<p>取决于类型列表、F 的选择以及初始类型，我们可以用 <code>Accumulate</code> 产生许多不同的结果。例如，若 F 选出两个类型中较大的那一个，<code>Accumulate</code> 的行为就与 <code>LargestType</code> 算法相同。另一方面，若 F 接受一个类型列表和一个类型，并把该类型压到类型列表的尾部，<code>Accumulate</code> 的行为就与 <code>Reverse</code> 算法相同。</p>
+<p><code>Accumulate</code> 的实现遵循我们惯用的递归元程序分解套路：</p>
+<p><em>typelist/accumulate.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">X</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">I</span><span class="p">,</span>
+<span class="w">         </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AccumulateT</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">X</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">I</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AccumulateT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">AccumulateT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">,</span>
+<span class="w">                      </span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="o">&lt;</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">Type</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">X</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">I</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AccumulateT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">I</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">X</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Y</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">I</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Accumulate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">AccumulateT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="p">,</span><span class="w"> </span><span class="n">I</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>这里，初始类型 <code>I</code> 同时被用作<strong>累加器</strong>（accumulator），保存当前的结果。因此，当递归走到类型列表末尾时，基础情形就返回这个结果。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> 在递归情形中，算法把 <code>F</code> 应用于上一层的结果（<code>I</code>）与列表的第一个元素，并把应用 <code>F</code> 所得的结果作为「对其余元素继续累积」的初始类型传递下去。</p>
+<p>有了 <code>Accumulate</code>，我们就可以用 <code>PushFrontT</code> 作为元函数 <code>F</code>、用空类型列表（<code>Typelist&lt;&gt;</code>）作为初始类型 <code>I</code> 来反转一个类型列表：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Accumulate</span><span class="o">&lt;</span><span class="n">SignedIntegralTypes</span><span class="p">,</span><span class="w"> </span><span class="n">PushFrontT</span><span class="p">,</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;&gt;&gt;</span><span class="p">;</span>
+<span class="w">               </span><span class="c1">// 产生 TypeList&lt;long long, long, int, short, signed char&gt;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 24.1　TypeList 还是 Typelist</p>
+<p>原书正文与其余代码把这个模板写作 <code>Typelist</code>，而上面这行注释里出现了 <code>TypeList</code>（大写的 L）。译文照原样保留该注释，未作统一。</p>
+</div>
+<p>实现基于 <code>Accumulate</code> 的 <code>LargestType</code> 版本 <code>LargestTypeAcc</code>，需要多费一点功夫，因为我们需要一个返回两个类型中较大者的元函数：</p>
+<p><em>typelist/largesttypeacc0.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargerTypeT</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IfThenElseT</span><span class="o">&lt;</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">U</span><span class="p">),</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Typelist</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeAccT</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">AccumulateT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">LargerTypeT</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Typelist</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">LargestTypeAcc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LargestTypeAccT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>注意，这种写法的 <code>LargestType</code> 要求类型列表非空，因为它把列表的第一个元素当作初始类型。我们可以显式处理空列表的情形：要么返回某个<strong>哨兵类型</strong>（sentinel type，<code>char</code> 或 <code>void</code>），要么让算法本身对 SFINAE 友好，如 19.4.4 节（原书第 424 页）所讨论的那样：</p>
+<p><em>typelist/largesttypeacc.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargerTypeT</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IfThenElseT</span><span class="o">&lt;</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">U</span><span class="p">),</span><span class="w"> </span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Typelist</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeAccT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Typelist</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeAccT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">AccumulateT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">LargerTypeT</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Typelist</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LargestTypeAccT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Typelist</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">LargestTypeAcc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">LargestTypeAccT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p><code>Accumulate</code> 是一个强大的类型列表算法，因为它让我们能够表达许多不同的操作，因此可以视为类型列表操作的基础算法之一。</p>
+<h3 id="2427-插入排序">24.2.7 插入排序<a class="headerlink" href="#2427-插入排序" title="Permanent link">&para;</a></h3>
+<p>作为最后一个类型列表算法，我们将实现一个<strong>插入排序</strong>（insertion sort）。与其他算法一样，递归步骤把列表拆成第一个元素（头部）与其余元素（尾部）。随后对尾部递归排序，再把头部插入到有序列表中正确的位置上。这个算法的外壳表示为一个类型列表算法：</p>
+<p><em>typelist/insertionsort.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="p">,</span>
+<span class="w">         </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertionSortT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">InsertionSort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">InsertionSortT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+
+<span class="c1">// 递归情形（把第一个元素插入有序列表）：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertionSortT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">InsertSortedT</span><span class="o">&lt;</span><span class="n">InsertionSort</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形（空列表是有序的）：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertionSortT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>Compare</code> 形参是用来给类型列表中的元素定序的比较操作。它接受两个类型，并通过其 <code>value</code> 成员求值为一个布尔值。基础情形——空类型列表——是平凡的。</p>
+<p>插入排序的核心是 <code>InsertSortedT</code> 元函数，它把一个元素插入到已经有序的列表中，插入点是能保持列表有序的第一个位置：</p>
+<p><em>typelist/insertsorted.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"identity.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="p">,</span>
+<span class="w">         </span><span class="kt">bool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEmpty</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertSortedT</span><span class="p">;</span>
+
+<span class="c1">// 递归情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertSortedT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// 计算所得列表的尾部：</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">NewTail</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">typename</span><span class="w"> </span><span class="nc">IfThenElse</span><span class="o">&lt;</span><span class="n">Compare</span><span class="o">&lt;</span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">IdentityT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">InsertSortedT</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="o">&gt;</span>
+<span class="w">        </span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+<span class="w">  </span><span class="c1">// 计算所得列表的头部：</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">NewHead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IfThenElse</span><span class="o">&lt;</span><span class="n">Compare</span><span class="o">&lt;</span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">Element</span><span class="p">,</span>
+<span class="w">                             </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">NewTail</span><span class="p">,</span><span class="w"> </span><span class="n">NewHead</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 基础情形：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertSortedT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">PushFrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">InsertSorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">InsertSortedT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>基础情形同样平凡，因为单元素列表总是有序的。递归情形则依据待插入元素应当放到列表开头还是列表中更靠后的位置而有所不同。若待插入的元素排在列表的第一个元素（该列表已经有序）之前，结果就是用 <code>PushFront</code> 把该元素前插到列表上。否则，我们把列表拆成头部和尾部，递归地把该元素插入到尾部中，再把头部前插到「把该元素插入尾部所得结果」之前。</p>
+<div class="admonition note">
+<p class="admonition-title">注 24.2　基础情形与单元素列表</p>
+<p>原文说「单元素列表总是有序的」，这是在解释：把一个元素插入空列表，结果必然是只含一个元素的列表，而这样的列表必定有序。<code>InsertSortedT</code> 的基础情形本身匹配的仍然是空列表。</p>
+</div>
+<p>这个实现里包含一项编译期优化，用来避免实例化那些不会被用到的类型，这一技术见 19.7.1 节（原书第 440 页）。下面这个实现从技术上讲也是正确的：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="p">,</span>
+<span class="w">         </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Compare</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsertSortedT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IfThenElseT</span><span class="o">&lt;</span><span class="n">Compare</span><span class="o">&lt;</span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;::</span><span class="n">value</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                      </span><span class="n">PushFront</span><span class="o">&lt;</span><span class="n">InsertSorted</span><span class="o">&lt;</span><span class="n">PopFront</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                                             </span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">Compare</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                                </span><span class="n">Front</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;&gt;&gt;</span>
+<span class="p">{</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>然而，递归情形若这样写，就会不必要地低效，因为它在 <code>IfThenElseT</code> 的两个分支中都会对模板实参求值，尽管只有一个分支会被用到。在我们的例子里，then 分支中的 <code>PushFront</code> 通常相当廉价，而 else 分支中的递归 <code>InsertSorted</code> 调用则不然。</p>
+<p>在我们优化后的实现中，第一个 <code>IfThenElse</code> 计算出所得列表的尾部 <code>NewTail</code>。传给 <code>IfThenElse</code> 的第二、第三个实参都是元函数，由它们各自计算该分支的结果。第二个实参（「then」分支）使用 <code>IdentityT</code>（见 19.7.1 节，原书第 440 页）产生未经修改的 <code>List</code>。第三个实参（「else」分支）使用 <code>InsertSortedT</code> 计算把该元素插入到有序列表更靠后位置的结果。在最顶层，<code>IdentityT</code> 与 <code>InsertSortedT</code> 只有一个会被实例化，因此只多做极少量的工作（最坏情况下是那个 <code>PopFront</code>）。随后第二个 <code>IfThenElse</code> 计算出所得列表的头部；这里两个分支会被立即求值，因为假定它们都是廉价的。最终的列表由算出的 <code>NewHead</code> 与 <code>NewTail</code> 构造而成。这种写法具有一个可贵的性质：把一个元素插入有序列表所需的实例化次数，与它在所得列表中的位置成正比。这体现为插入排序一个层次更高的性质：对一个已经有序的列表排序，所需的实例化次数与列表长度成线性关系。（对于按逆序排列的输入，插入排序的实例化次数仍是平方级的。）</p>
+<p>下面的程序演示了用插入排序按类型大小对一组类型排序。比较操作使用 <code>sizeof</code> 运算符并比较其结果：</p>
+<p><em>typelist/insertionsorttest.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">SmallerThanT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">U</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">testInsertionSort</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Types</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">ST</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InsertionSort</span><span class="o">&lt;</span><span class="n">Types</span><span class="p">,</span><span class="w"> </span><span class="n">SmallerThanT</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">is_same</span><span class="o">&lt;</span><span class="n">ST</span><span class="p">,</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;&gt;::</span><span class="n">value</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="243-非类型类型列表">24.3 非类型类型列表<a class="headerlink" href="#243-非类型类型列表" title="Permanent link">&para;</a></h2>
+<p>类型列表让我们能够用一整套丰富的算法与操作来描述和操纵一串类型。在某些场合，处理一串编译期值也同样有用，例如多维数组的各个维度的边界，或者指向另一个类型列表的下标。</p>
+<p>产生「编译期值的类型列表」有好几种办法。一种简单的做法是定义一个 <code>CTValue</code> 类模板（名字取自 compile-time value，意为编译期值），由它表示类型列表中某个特定类型的一个值：<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<p><em>typelist/ctvalue.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Value</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">CTValue</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Value</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>借助 <code>CTValue</code> 模板，现在就可以表示一个类型列表，其中装着前几个质数的整数值：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Primes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">CTValue</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>有了这种表示方式，我们就可以对一个值的类型列表做数值计算，例如计算这些质数的乘积。</p>
+<p>首先，<code>MultiplyT</code> 模板接受两个类型相同的编译期值，把这两个输入值相乘，产生一个同类型的新编译期值：</p>
+<p><em>typelist/multiply.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MultiplyT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Value1</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Value2</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MultiplyT</span><span class="o">&lt;</span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Value1</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Value2</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Value1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Value2</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Multiply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">MultiplyT</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>随后，借助 <code>MultiplyT</code>，下面这个表达式给出所有质数的乘积：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Accumulate</span><span class="o">&lt;</span><span class="n">Primes</span><span class="p">,</span><span class="w"> </span><span class="n">MultiplyT</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;&gt;::</span><span class="n">value</span>
+</code></pre></div>
+<p>遗憾的是，这样使用 <code>Typelist</code> 与 <code>CTValue</code> 相当啰嗦，尤其是所有值都同属一个类型的情形。针对这种特定情形，我们可以引入一个别名模板 <code>CTTypelist</code> 来做优化，它提供的是一份同质的值列表，其描述形式是一个由 <code>CTValue</code> 构成的 <code>Typelist</code>：</p>
+<p><em>typelist/cttypelist.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Values</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">CTTypelist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="o">&gt;</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>现在，用 <code>CTTypelist</code> 就可以把 <code>Primes</code> 写成下面这个等价（但简洁得多）的定义：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Primes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CTTypelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">11</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>这种做法唯一的不便之处在于：别名模板终归只是别名，所以错误信息最终可能打印出底层的、由 <code>CTValue</code> 构成的 <code>Typelist</code>，使这些信息比我们希望的要冗长。为解决这个问题，我们可以另造一个全新的类型列表类 <code>Valuelist</code>，让它直接存放这些值：</p>
+<p><em>typelist/valuelist.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Values</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Valuelist</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Values</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">IsEmpty</span><span class="o">&lt;</span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">...</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">...(</span><span class="n">Values</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Tail</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">FrontT</span><span class="o">&lt;</span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">Tail</span><span class="p">...</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Head</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Head</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Tail</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PopFrontT</span><span class="o">&lt;</span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Head</span><span class="p">,</span><span class="w"> </span><span class="n">Tail</span><span class="p">...</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Tail</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Values</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">New</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PushFrontT</span><span class="o">&lt;</span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">...</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">New</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">New</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="p">...</span><span class="w"> </span><span class="n">Values</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">New</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PushBackT</span><span class="o">&lt;</span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">...</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">New</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Values</span><span class="p">...,</span><span class="w"> </span><span class="n">New</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>通过提供 <code>IsEmpty</code>、<code>FrontT</code>、<code>PopFrontT</code> 与 <code>PushFrontT</code>，我们已使 <code>Valuelist</code> 成为一个合格的类型列表，可以与本章定义的那些算法配合使用。这里还把 <code>PushBackT</code> 作为一项<strong>算法特化</strong>（algorithm specialization）提供出来，以降低该操作在编译期的开销。例如，<code>Valuelist</code> 可以和前面定义的 <code>InsertionSort</code> 算法一起使用：</p>
+<p><em>typelist/valuelisttest.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">GreaterThanT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">First</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Second</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">GreaterThanT</span><span class="o">&lt;</span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">First</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">Second</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">First</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Second</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">valuelisttest</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Integers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">SortedIntegers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InsertionSort</span><span class="o">&lt;</span><span class="n">Integers</span><span class="p">,</span><span class="w"> </span><span class="n">GreaterThanT</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">static_assert</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_same_v</span><span class="o">&lt;</span><span class="n">SortedIntegers</span><span class="p">,</span>
+<span class="w">                               </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">                </span><span class="s">"insertion sort failed"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>注意，你还可以借助字面量运算符（literal operator）来初始化 <code>CTValue</code>，例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="n">_c</span><span class="p">;</span><span class="w">   </span><span class="c1">// 把 a 初始化为 CTValue&lt;int,42&gt;</span>
+</code></pre></div>
+<p>细节请参见 25.6 节（原书第 599 页）。</p>
+<h3 id="2431-可推导的非类型形参">24.3.1 可推导的非类型形参<a class="headerlink" href="#2431-可推导的非类型形参" title="Permanent link">&para;</a></h3>
+<p>在 C++17 中，可以用单个<strong>可推导的非类型形参</strong>（deducible nontype parameter，写作 <code>auto</code>）来改进 <code>CTValue</code>：</p>
+<p><em>typelist/ctvalue17.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">auto</span><span class="w"> </span><span class="n">Value</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">CTValue</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Value</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这样就不必在每次使用 <code>CTValue</code> 时都指明类型，用起来更方便：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Primes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">CTValue</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="mi">5</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="mi">7</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">CTValue</span><span class="o">&lt;</span><span class="mi">11</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>对 C++17 的 <code>Valuelist</code> 也可以照此办理，但结果未必更好。正如 15.10.1 节（原书第 296 页）所指出的，类型由推导得出的非类型参数包允许各个实参的类型互不相同：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">auto</span><span class="p">...</span><span class="w"> </span><span class="n">Values</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Valuelist</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">MyValueList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>这样一份<strong>异构</strong>（heterogeneous）的值列表或许有用，但它与我们先前那个要求所有元素都同属一个类型的 <code>Valuelist</code> 并不相同。虽然可以设法要求所有元素的类型一致（15.10.1 节（原书第 296 页）也讨论过这一点），但空的 <code>Valuelist&lt;&gt;</code> 必然没有任何已知的元素类型。</p>
+<h2 id="244-用包展开优化算法">24.4 用包展开优化算法<a class="headerlink" href="#244-用包展开优化算法" title="Permanent link">&para;</a></h2>
+<p><strong>包展开</strong>（pack expansion，12.4.1 节（原书第 201 页）有深入讨论）是一种有用的机制，可以把「遍历类型列表」这项工作转交给编译器去做。24.2.5 节（原书第 559 页）开发的 <code>Transform</code> 算法正好适合用包展开来实现，因为它对列表中的每个元素施加的是同一个操作。这样一来，就可以为 <code>Typelist</code> 的 <code>Transform</code> 提供一个算法特化（这里是通过偏特化实现的）：</p>
+<p><em>typelist/variadictransform.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Elements</span><span class="p">,</span><span class="w"> </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MetaFun</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformT</span><span class="o">&lt;</span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">Elements</span><span class="p">...</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">MetaFun</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">MetaFun</span><span class="o">&lt;</span><span class="n">Elements</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这个实现把类型列表的元素捕获到一个参数包 <code>Elements</code> 中，然后用模式 <code>typename MetaFun&lt;Elements&gt;::Type</code> 做一次包展开，把元函数施加到 <code>Elements</code> 中的每个类型上，再由这些结果构成一个类型列表。可以说这个实现更简单，因为它不需要递归，而且使用语言特性的方式相当直白。此外，它所需的模板实例化次数也更少，因为 <code>Transform</code> 模板只需要实例化一次。该算法仍然需要线性数量的 <code>MetaFun</code> 实例化，不过这些实例化是本算法所固有的。</p>
+<p>其他算法也会间接地从包展开的使用中受益。例如，24.2.4 节（原书第 557 页）描述的 <code>Reverse</code> 算法需要线性数量的 <code>PushBack</code> 实例化。若采用 24.2.3 节（原书第 555 页）所描述的、针对 <code>Typelist</code> 的包展开版 <code>PushBack</code>（它只需一次实例化），<code>Reverse</code> 就是线性的。然而，同一节里还给出了 <code>Reverse</code> 更通用的递归实现，该实现本身的实例化次数就是线性的，于是 <code>Reverse</code> 变成了平方级的！</p>
+<p>包展开还可以用来按给定的一列下标挑选元素，产生一个新的类型列表。元函数 <code>Select</code> 接受一个类型列表，以及一个装着指向该类型列表之下标的 <code>Valuelist</code>，然后产生一个新的类型列表，其中含有 <code>Valuelist</code> 所指定的那些元素：</p>
+<p><em>typelist/select.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Types</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Indices</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SelectT</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Types</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="p">...</span><span class="w"> </span><span class="n">Indices</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SelectT</span><span class="o">&lt;</span><span class="n">Types</span><span class="p">,</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="p">,</span><span class="w"> </span><span class="n">Indices</span><span class="p">...</span><span class="o">&gt;&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="n">NthElement</span><span class="o">&lt;</span><span class="n">Types</span><span class="p">,</span><span class="w"> </span><span class="n">Indices</span><span class="o">&gt;</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Types</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Indices</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Select</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">SelectT</span><span class="o">&lt;</span><span class="n">Types</span><span class="p">,</span><span class="w"> </span><span class="n">Indices</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>这些下标被捕获到参数包 <code>Indices</code> 中，再把该参数包展开，产生一串 <code>NthElement</code> 类型，用来对给定的类型列表做下标访问，并把结果收进一个新的 <code>Typelist</code>。下面这个例子演示如何用 <code>Select</code> 反转一个类型列表：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">SignedIntegralTypes</span><span class="w"> </span><span class="o">=</span>
+<span class="w">   </span><span class="n">Typelist</span><span class="o">&lt;</span><span class="kt">signed</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="k">using</span><span class="w"> </span><span class="n">ReversedSignedIntegralTypes</span><span class="w"> </span><span class="o">=</span>
+<span class="w">  </span><span class="n">Select</span><span class="o">&lt;</span><span class="n">SignedIntegralTypes</span><span class="p">,</span><span class="w"> </span><span class="n">Valuelist</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="c1">// 产生 Typelist&lt;long long, long, int, short, signed char&gt;</span>
+</code></pre></div>
+<p>一个装着指向另一个列表之下标的非类型类型列表，通常称为<strong>索引列表</strong>（index list），也称索引序列（index sequence），它可以让人们简化甚至完全消除递归计算。索引列表在 25.3.4 节（原书第 585 页）有详细描述。</p>
+<h2 id="245-cons-风格的类型列表">24.5 Cons 风格的类型列表<a class="headerlink" href="#245-cons-风格的类型列表" title="Permanent link">&para;</a></h2>
+<p>在<strong>可变参数模板</strong>（variadic template）引入之前，类型列表通常用一种递归的数据结构来表达，其原型是 LISP 的 <code>cons</code> 单元。每个 <code>cons</code> 单元含有一个值（列表的头部）和一个嵌套的列表，后者要么是另一个 <code>cons</code> 单元，要么是空列表 <code>nil</code>。这一想法可以直接用 C++ 表达出来：</p>
+<p><em>typelist/cons.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Nil</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">HeadT</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">TailT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Nil</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Cons</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HeadT</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TailT</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>空类型列表写作 <code>Nil</code>，而只含 <code>int</code> 的单元素列表写作 <code>Cons&lt;int, Nil&gt;</code>，或者更简洁地写作 <code>Cons&lt;int&gt;</code>。更长的列表则要靠嵌套：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">TwoShort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">short</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>任意长的类型列表都可以通过深层的递归嵌套构造出来，不过手工书写这样长的列表会变得相当笨拙：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">SignedIntegralTypes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">signed</span><span class="w"> </span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span>
+<span class="w">                              </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="n">Nil</span><span class="o">&gt;&gt;&gt;&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>在 Cons 风格的列表里取出第一个元素，只需直接引用列表的头部：</p>
+<p><em>typelist/consfront.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FrontT</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">::</span><span class="n">Head</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">Front</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">FrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>向列表前端添加元素，就是在现有列表外面再套一个 <code>Cons</code>：</p>
+<p><em>typelist/conspushfront.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PushFrontT</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="n">Element</span><span class="p">,</span><span class="w"> </span><span class="n">List</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">Element</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PushFront</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PushFrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="p">,</span><span class="w"> </span><span class="n">Element</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>最后，从递归的类型列表中删除第一个元素，就是取出该列表的尾部：</p>
+<p><em>typelist/conspopfront.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PopFrontT</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">::</span><span class="n">Tail</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">PopFront</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">PopFrontT</span><span class="o">&lt;</span><span class="n">List</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>再为 <code>Nil</code> 提供一个 <code>IsEmpty</code> 特化，核心的那组类型列表操作就齐全了：</p>
+<p><em>typelist/consisempty.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">List</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">IsEmpty</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">IsEmpty</span><span class="o">&lt;</span><span class="n">Nil</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>有了这些类型列表操作，现在就可以把 24.2.7 节（原书第 563 页）定义的 <code>InsertionSort</code> 算法用到 Cons 风格的列表上：</p>
+<div class="admonition note">
+<p class="admonition-title">注 24.3　<code>cons</code>、<code>car</code> 与 <code>cdr</code></p>
+<p>LISP 的 <code>cons</code> 单元有两个字段：<code>car</code> 指向头部，<code>cdr</code> 指向尾部（即其余元素构成的列表）。本书的 <code>Cons</code> 模板把这两个字段命名为 <code>Head</code> 与 <code>Tail</code>，语义与之一致；<code>Nil</code> 则对应 LISP 的空表。</p>
+</div>
+<p><em>typelist/conslisttest.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">SmallerThanT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">U</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">conslisttest</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">ConsList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;&gt;&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">SortedTypes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InsertionSort</span><span class="o">&lt;</span><span class="n">ConsList</span><span class="p">,</span><span class="w"> </span><span class="n">SmallerThanT</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Expected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">short</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Cons</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&gt;&gt;&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">is_same</span><span class="o">&lt;</span><span class="n">SortedTypes</span><span class="p">,</span><span class="w"> </span><span class="n">Expected</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>正如插入排序这个例子所示，Cons 风格的列表能够表达本章通篇介绍的可变参数类型列表所能表达的全部算法。事实上，前面描述的许多算法，其写法与操作 Cons 风格列表所用的写法如出一辙。不过，这类列表有几个缺点，使我们更愿意选用可变参数的版本：第一，嵌套使得长的 Cons 风格类型列表极难书写、也极难阅读，无论出现在源代码里还是编译器的诊断信息里都是如此。第二，若干算法（包括 <code>PushBack</code> 与 <code>Transform</code>）都可以为可变参数类型列表提供特化，从而给出更高效的实现（以实例化次数来衡量）。最后，用可变参数模板来实现类型列表，与第 25 章、第 26 章所讨论的用可变参数模板实现<strong>异构容器</strong>（heterogeneous container）的做法配合得很好。</p>
+<h2 id="246-后记">24.6 后记<a class="headerlink" href="#246-后记" title="Permanent link">&para;</a></h2>
+<p>类型列表似乎是在 1998 年第一份 C++ 标准发布之后不久涌现出来的。Krysztof Czarnecki 与 Ulrich Eisenecker 在 [CzarneckiEiseneckerGenProg] 中引入了一种受 LISP 启发的、由整数常量构成的 <code>Cons</code> 风格列表，不过他们并没有跨出走向通用类型列表的那一步。</p>
+<p>Alexandrescu 在他那本影响深远的著作《Modern C++ Design》（[AlexandrescuDesign]）中使类型列表广为人知。最重要的是，Alexandrescu 展示了类型列表在解决各种有趣的设计问题时的多面性——他把模板元编程与类型列表结合起来，并使这些技术为 C++ 程序员所易于掌握。</p>
+<p>Abrahams 与 Gurtovoy 在 [AbrahamsGurtovoyMeta] 中为元编程提供了亟需的结构，他们借用 C++ 标准库中人们熟悉的术语——序列、迭代器、算法以及（元）函数——来描述类型列表、类型列表算法及相关组件的抽象。与之配套的库 Boost.MPL（[BoostMPL]）被广泛用于操纵类型列表。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>甚至有些平台上 <code>bool</code> 与 <code>long</code> 一样大！&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>注意，类型列表中可能含有 <code>sizeof</code> 不适用的类型，例如 <code>void</code>。此时，在试图计算该类型列表中最大的类型时，编译器会报错。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>若想试验这个版本的算法，请注意需要去掉 <code>PushBack</code> 针对 <code>Typelist</code> 的那个偏特化，否则编译器会选用那个偏特化，而不会用通用版本。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>Abrahams 与 Gurtovoy（[AbrahamsGurtovoyMeta]）对模板元程序的编译时间做了深入得多的讨论，其中包含若干缩短编译时间的技术。这里我们只是浅尝辄止。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>在函数式语言社区，这一操作通常称为 <code>map</code>。不过我们采用 <code>transform</code> 一词，以更好地与 C++ 标准库自身的算法名称保持一致。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>在函数式语言社区，这一操作通常称为 <code>reduce</code>。不过我们采用 <code>accumulate</code> 一词，以更好地与 C++ 标准库自身的算法名称保持一致。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>这也保证了累积一个空列表的结果就是初始值。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>标准库定义了 <code>std::integral_constant</code> 模板，它是 <code>CTValue</code> 的功能更丰富的版本。&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch23/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 23 章　元编程">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 23 章　元编程
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch25/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 25 章　元组">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 25 章　元组
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

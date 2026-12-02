@@ -1,0 +1,2300 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch22/">
+      
+      
+        <link rel="prev" href="../ch21/">
+      
+      
+        <link rel="next" href="../ch23/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 22 章 桥接静态多态与动态多态 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第22章-桥接静态多态与动态多态" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 22 章　桥接静态多态与动态多态
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#221-函数对象函数指针与-stdfunction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.1 函数对象、函数指针与 std::function&lt;&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222-泛化函数指针" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.2 泛化函数指针
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#223-桥接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.3 桥接口
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#224-类型擦除" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.4 类型擦除
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#225-可选的桥接" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.5 可选的桥接
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#226-性能考量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.6 性能考量
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#227-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.7 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#221-函数对象函数指针与-stdfunction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.1 函数对象、函数指针与 std::function&lt;&gt;
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#222-泛化函数指针" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.2 泛化函数指针
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#223-桥接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.3 桥接口
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#224-类型擦除" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.4 类型擦除
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#225-可选的桥接" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.5 可选的桥接
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#226-性能考量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.6 性能考量
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#227-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        22.7 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第22章-桥接静态多态与动态多态">第 22 章　桥接静态多态与动态多态<a class="headerlink" href="#第22章-桥接静态多态与动态多态" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 22 · Bridging Static and Dynamic Polymorphism</div>
+
+<div class="chap-meta"><span>约 3692 字</span><span>阅读约 9 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 22 章 Bridging Static and Dynamic Polymorphism（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章讨论如何在静态多态与动态多态之间架桥：</p>
+<ol>
+<li><strong>函数对象、指针与 std::function</strong>：22.1 回顾三种可调用实体的表示方式。</li>
+<li><strong>广义函数指针</strong>：22.2 讨论用模板参数保存可调用对象的类型。</li>
+<li><strong>桥接接口</strong>：22.3 给出静态/动态多态之间的桥接接口设计。</li>
+<li><strong>类型擦除</strong>：22.4 说明如何把具体类型隐藏在统一接口之后。</li>
+<li><strong>可选的桥接与性能</strong>：22.5–22.6 讨论桥接的取舍与开销。</li>
+</ol>
+</div>
+<p>第 18 章讨论过 C++ 中<strong>静态多态</strong>（static polymorphism，借助模板实现）与<strong>动态多态</strong>（dynamic polymorphism，借助继承与虚函数实现）的本质。这两种多态都为编写程序提供了强大的抽象手段，但各自都有取舍：静态多态提供的性能与非多态代码相同，然而运行期可用的类型集合在编译期就已固定；另一方面，借助继承实现的动态多态让多态函数的单一版本可以作用于编译该函数时尚未知晓的类型，但它的灵活性较差，因为类型必须从共同的基类派生。</p>
+<p>本章介绍如何在 C++ 中为静态多态与动态多态搭桥（bridge），从而兼得两种模型各自的某些好处——这些好处正是 18.3 节（原书第 375 页）所讨论的：既有动态多态那种较小的可执行代码规模、以及（几乎）全在编译期预先确定下来的性质，又有静态多态的接口灵活性，例如让内建类型也能无缝地参与其中。作为示例，我们将构建标准库 <code>function&lt;&gt;</code> 模板的一个简化版本。</p>
+<h2 id="221-函数对象函数指针与-stdfunction">22.1 函数对象、函数指针与 <code>std::function&lt;&gt;</code><a class="headerlink" href="#221-函数对象函数指针与-stdfunction" title="Permanent link">&para;</a></h2>
+<p>函数对象的长处在于能为模板提供可定制的行为。举例来说，下面这个函数模板枚举从 0 到某个值的各个整数值，并把每个值交给给定的函数对象 <code>f</code>：</p>
+<p><em>bridge/forupto1.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">forUpTo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">F</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">  </span><span class="c1">// 对 i 调用传入的函数 f</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">printInt</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">' '</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">values</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 插入 0 到 4 的值：</span>
+<span class="w">  </span><span class="n">forUpTo</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">          </span><span class="p">[</span><span class="o">&amp;</span><span class="n">values</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">values</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">          </span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// 打印各元素：</span>
+<span class="w">  </span><span class="n">forUpTo</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">          </span><span class="n">printInt</span><span class="p">);</span><span class="w">    </span><span class="c1">// 打印 0 1 2 3 4</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>forUpTo()</code> 函数模板可以与任何函数对象配合使用，包括 lambda、函数指针，以及任何实现了合适的 <code>operator()</code> 的类、或者任何可转换为函数指针或函数引用的类；而每一次使用 <code>forUpTo()</code>，都很可能产生该函数模板的一个不同实例。我们示例中的函数模板相当小，但如果这个模板很大，这些实例化就有可能使代码规模膨胀。</p>
+<p>限制这种代码规模增长的一种办法，是把函数模板改写成不需要实例化的非模板（nontemplate）函数。举例来说，我们或许可以尝试借助函数指针来做到这一点：</p>
+<p><em>bridge/forupto2.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">forUpTo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">f</span><span class="p">)(</span><span class="kt">int</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">  </span><span class="c1">// 对 i 调用传入的函数 f</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>然而，这个实现传入 <code>printInt()</code> 时固然可用，传入上面那个 lambda 时却会产生错误：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">forUpTo</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">        </span><span class="n">printInt</span><span class="p">);</span><span class="w">    </span><span class="c1">// 可以：打印 0 1 2 3 4</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">forUpTo</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">        </span><span class="p">[</span><span class="o">&amp;</span><span class="n">values</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// 错误：lambda 不能转换为函数指针</span>
+<span class="w">          </span><span class="n">values</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">        </span><span class="p">});</span>
+</code></pre></div>
+<p>标准库的类模板 <code>std::function&lt;&gt;</code> 则允许把 <code>forUpTo()</code> 写成另一种形式：</p>
+<p><em>bridge/forupto3.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;functional&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">forUpTo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">  </span><span class="c1">// 对 i 调用传入的函数 f</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>std::function&lt;&gt;</code> 的模板实参是一个函数类型，它描述了这个函数对象将要接受的形参类型、以及它应当产生的返回类型；这与函数指针描述形参类型和结果类型的方式颇为相似。</p>
+<p>这种写法的 <code>forUpTo()</code> 具备静态多态的某些侧面——能够与<strong>无界</strong>（unbounded）的类型集合协同工作，其中既包括函数指针、lambda，也包括任意带有合适 <code>operator()</code> 的类——而它自身依然只是一个非模板函数，只有一份实现。它之所以能够如此，靠的是一种称为<strong>类型擦除</strong>（type erasure）的技术，而这项技术正是静态多态与动态多态之间的桥梁。</p>
+<h2 id="222-泛化函数指针">22.2 泛化函数指针<a class="headerlink" href="#222-泛化函数指针" title="Permanent link">&para;</a></h2>
+<p><code>std::function&lt;&gt;</code> 类型实际上是 C++ 函数指针的一种<strong>泛化</strong>（generalized）形式，它提供了相同的基本操作：</p>
+<ul>
+<li>可以用它来调用一个函数，而调用方对该函数本身一无所知。</li>
+<li>它可以被拷贝、移动和赋值。</li>
+<li>它可以用另一个（签名兼容的）函数来初始化或赋值。</li>
+<li>它具有一种「空」（null）状态，用以表明当前没有绑定任何函数。</li>
+</ul>
+<p>然而，与 C++ 函数指针不同的是，<code>std::function&lt;&gt;</code> 还能存放 lambda，或任何其他带有合适 <code>operator()</code> 的函数对象，而这些实体的类型可以互不相同。</p>
+<p>在本章余下的篇幅里，我们将构建自己的泛化函数指针类模板 <code>FunctionPtr</code>，让它提供同样这些核心操作与能力，并且可以代替 <code>std::function</code> 使用：</p>
+<p><em>bridge/forupto4.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"functionptr.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">forUpTo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w">  </span><span class="c1">// 对 i 调用传入的函数 f</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">printInt</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">' '</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">values</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 插入 0 到 4 的值：</span>
+<span class="w">  </span><span class="n">forUpTo</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">          </span><span class="p">[</span><span class="o">&amp;</span><span class="n">values</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">             </span><span class="n">values</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">          </span><span class="p">});</span>
+
+<span class="w">  </span><span class="c1">// 打印各元素：</span>
+<span class="w">  </span><span class="n">forUpTo</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span>
+<span class="w">          </span><span class="n">printInt</span><span class="p">);</span><span class="w">    </span><span class="c1">// 打印 0 1 2 3 4</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>FunctionPtr</code> 的接口相当直白：它提供构造、拷贝、移动与析构，提供从任意函数对象进行初始化与赋值，还提供对底层函数对象的调用。接口中最有意思的一点在于，它完全是在一个<strong>类模板偏特化</strong>（class template partial specialization）中描述的；这个偏特化负责把一个模板实参（一个函数类型）拆解成它的各个组成部分（结果类型与各实参类型）：</p>
+<p><em>bridge/functionptr.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 主模板：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Signature</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FunctionPtr</span><span class="p">;</span>
+
+<span class="c1">// 偏特化：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FunctionPtr</span><span class="o">&lt;</span><span class="n">R</span><span class="p">(</span><span class="n">Args</span><span class="p">...)</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="n">FunctorBridge</span><span class="o">&lt;</span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">Args</span><span class="p">...</span><span class="o">&gt;*</span><span class="w"> </span><span class="n">bridge</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="c1">// 构造函数：</span>
+<span class="w">  </span><span class="n">FunctionPtr</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bridge</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">FunctionPtr</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">);</span><span class="w">    </span><span class="c1">// 见 functionptr-cpinv.hpp</span>
+<span class="w">  </span><span class="n">FunctionPtr</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">(</span><span class="n">other</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">FunctionPtr</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bridge</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">bridge</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">other</span><span class="p">.</span><span class="n">bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// 从任意函数对象构造：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="p">(</span><span class="n">F</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">);</span><span class="w">  </span><span class="c1">// 见 functionptr-init.hpp</span>
+
+<span class="w">  </span><span class="c1">// 赋值运算符：</span>
+<span class="w">  </span><span class="n">FunctionPtr</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FunctionPtr</span><span class="w"> </span><span class="nf">tmp</span><span class="p">(</span><span class="n">other</span><span class="p">);</span>
+<span class="w">    </span><span class="n">swap</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">tmp</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">FunctionPtr</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">bridge</span><span class="p">;</span>
+<span class="w">    </span><span class="n">bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">bridge</span><span class="p">;</span>
+<span class="w">    </span><span class="n">other</span><span class="p">.</span><span class="n">bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// 从任意函数对象构造与赋值：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">F</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FunctionPtr</span><span class="w"> </span><span class="nf">tmp</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">F</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">));</span>
+<span class="w">    </span><span class="n">swap</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">tmp</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 析构函数：</span>
+<span class="w">  </span><span class="o">~</span><span class="n">FunctionPtr</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">bridge</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">friend</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">swap</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fp1</span><span class="p">,</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fp2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">fp1</span><span class="p">.</span><span class="n">bridge</span><span class="p">,</span><span class="w"> </span><span class="n">fp2</span><span class="p">.</span><span class="n">bridge</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">explicit</span><span class="w"> </span><span class="k">operator</span><span class="w"> </span><span class="kt">bool</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">bridge</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 调用：</span>
+<span class="w">  </span><span class="n">R</span><span class="w"> </span><span class="k">operator</span><span class="p">()(</span><span class="n">Args</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">         </span><span class="c1">// 见 functionptr-cpinv.hpp</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这份实现只包含一个<strong>非静态数据成员</strong>（nonstatic data member）<code>bridge</code>，它既负责存放所保存的函数对象，也负责对这个对象进行操作。该指针的所有权与 <code>FunctionPtr</code> 对象绑定在一起，因此这里给出的大部分实现不过是在管理这个指针。实现中有意思的部分都落在尚未给出定义的那几个函数里，它们将在随后各小节中介绍。</p>
+<div class="admonition note">
+<p class="admonition-title">注 22.1　<code>operator bool()</code> 的判断方向</p>
+<p>原书清单中的实现写作 <code>return bridge == nullptr;</code>，也就是说，当没有任何函数被绑定时，这个转换运算符反而返回 <code>true</code>。若按「已绑定则为真」的通常约定（<code>std::function</code> 自身即如此），这里应当写作 <code>bridge != nullptr</code>。译文按原书清单保留该写法，阅读时请以语义为准。</p>
+</div>
+<h2 id="223-桥接口">22.3 桥接口<a class="headerlink" href="#223-桥接口" title="Permanent link">&para;</a></h2>
+<p><code>FunctorBridge</code> 类模板负责底层函数对象的所有权与操作。它被实现为一个<strong>抽象基类</strong>（abstract base class），构成 <code>FunctionPtr</code> 动态多态的基础：</p>
+<p><em>bridge/functorbridge.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FunctorBridge</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">FunctorBridge</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">FunctorBridge</span><span class="o">*</span><span class="w"> </span><span class="n">clone</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="nf">invoke</span><span class="p">(</span><span class="n">Args</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>FunctorBridge</code> 通过虚函数提供了操作所存函数对象所需的几项基本操作：一个析构函数、一个用于完成拷贝的 <code>clone()</code> 操作、以及一个用于调用底层函数对象的 <code>invoke()</code> 操作。别忘了把 <code>clone()</code> 与 <code>invoke()</code> 定义为 const 成员函数。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>借助这些虚函数，我们就可以实现 <code>FunctionPtr</code> 的拷贝构造函数与<strong>函数调用运算符</strong>（function call operator）：</p>
+<p><em>bridge/functionptr-cpinv.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+<span class="n">FunctionPtr</span><span class="o">&lt;</span><span class="n">R</span><span class="p">(</span><span class="n">Args</span><span class="p">...)</span><span class="o">&gt;::</span><span class="n">FunctionPtr</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bridge</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">bridge</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">bridge</span><span class="o">-&gt;</span><span class="n">clone</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+<span class="n">R</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="o">&lt;</span><span class="n">R</span><span class="p">(</span><span class="n">Args</span><span class="p">...)</span><span class="o">&gt;::</span><span class="k">operator</span><span class="p">()(</span><span class="n">Args</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">bridge</span><span class="o">-&gt;</span><span class="n">invoke</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">Args</span><span class="o">&gt;</span><span class="p">(</span><span class="n">args</span><span class="p">)...);</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="224-类型擦除">22.4 类型擦除<a class="headerlink" href="#224-类型擦除" title="Permanent link">&para;</a></h2>
+<p><code>FunctorBridge</code> 的每个实例都是抽象类，因此它那些虚函数的实际实现须由派生类来提供。要支持潜在函数对象的全部范围——一个无界的集合——我们就需要无界多个派生类。幸运的是，只要让派生类以它所存放的函数对象的类型作为参数，这件事就能办到：</p>
+<p><em>bridge/specificfunctorbridge.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Functor</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SpecificFunctorBridge</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">FunctorBridge</span><span class="o">&lt;</span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">Args</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Functor</span><span class="w"> </span><span class="n">functor</span><span class="p">;</span>
+
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">FunctorFwd</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="n">SpecificFunctorBridge</span><span class="p">(</span><span class="n">FunctorFwd</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">functor</span><span class="p">)</span>
+<span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">functor</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">FunctorFwd</span><span class="o">&gt;</span><span class="p">(</span><span class="n">functor</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">virtual</span><span class="w"> </span><span class="n">SpecificFunctorBridge</span><span class="o">*</span><span class="w"> </span><span class="n">clone</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SpecificFunctorBridge</span><span class="p">(</span><span class="n">functor</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">virtual</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">invoke</span><span class="p">(</span><span class="n">Args</span><span class="p">...</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">functor</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">Args</span><span class="o">&gt;</span><span class="p">(</span><span class="n">args</span><span class="p">)...);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>SpecificFunctorBridge</code> 的每个实例都保存着函数对象的一个副本（其类型为 <code>Functor</code>），这个副本可以被调用、被拷贝（通过克隆该 <code>SpecificFunctorBridge</code>）、也可以被销毁（在析构函数中隐式完成）。每当用一个新函数对象初始化某个 <code>FunctionPtr</code> 时，就会创建一个 <code>SpecificFunctorBridge</code> 实例，这就补全了 <code>FunctionPtr</code> 的示例：</p>
+<p><em>bridge/functionptr-init.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Args</span><span class="o">&gt;</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">F</span><span class="o">&gt;</span>
+<span class="n">FunctionPtr</span><span class="o">&lt;</span><span class="n">R</span><span class="p">(</span><span class="n">Args</span><span class="p">...)</span><span class="o">&gt;::</span><span class="n">FunctionPtr</span><span class="p">(</span><span class="n">F</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">)</span>
+<span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bridge</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Functor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">decay_t</span><span class="o">&lt;</span><span class="n">F</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SpecificFunctorBridge</span><span class="o">&lt;</span><span class="n">Functor</span><span class="p">,</span><span class="w"> </span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">Args</span><span class="p">...</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="n">bridge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Bridge</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">F</span><span class="o">&gt;</span><span class="p">(</span><span class="n">f</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>注意：<code>FunctionPtr</code> 的构造函数本身虽然以函数对象类型 <code>F</code> 为模板形参，但该类型只有 <code>SpecificFunctorBridge</code> 的那个特定特化才知道（由类型别名 <code>Bridge</code> 指代）。一旦把新分配的 <code>Bridge</code> 实例赋给数据成员 <code>bridge</code>，关于具体类型 <code>F</code> 的那份额外信息，就因为从 <code>Bridge*</code> 到 <code>FunctorBridge&lt;R, Args...&gt;*</code> 的派生类到基类的转换而丢失了。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> 这种类型信息的丢失，正是「类型擦除」一词常被用来描述「在静态多态与动态多态之间架桥」这项技术的原因。</p>
+<p>这个实现有一处特别的地方：它用 <code>std::decay</code>（见 D.4 节，原书第 731 页）来产生 <code>Functor</code> 类型，从而让推导出的类型 <code>F</code> 适合存放——例如把对函数类型的引用变成函数指针类型，并去掉顶层的 <code>const</code>、<code>volatile</code> 以及引用。</p>
+<h2 id="225-可选的桥接">22.5 可选的桥接<a class="headerlink" href="#225-可选的桥接" title="Permanent link">&para;</a></h2>
+<p>我们的 <code>FunctionPtr</code> 模板几乎可以原样替代函数指针（drop-in replacement），调用方的代码无需改动。不过，函数指针还提供了一种操作，<code>FunctionPtr</code> 目前尚不支持：检验两个 <code>FunctionPtr</code> 对象是否会调用同一个函数。要加入这一操作，需要在 <code>FunctorBridge</code> 中增加一个 <code>equals</code> 操作：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">equals</span><span class="p">(</span><span class="n">FunctorBridge</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">fb</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<p>与此配套，还需要在 <code>SpecificFunctorBridge</code> 内给出实现，以便在两个存储的函数对象类型相同时比较它们：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">equals</span><span class="p">(</span><span class="n">FunctorBridge</span><span class="o">&lt;</span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">Args</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">fb</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">specFb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">dynamic_cast</span><span class="o">&lt;</span><span class="n">SpecificFunctorBridge</span><span class="w"> </span><span class="k">const</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">fb</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">functor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">specFb</span><span class="o">-&gt;</span><span class="n">functor</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// 类型不同的函数对象永不相等：</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>最后，我们为 <code>FunctionPtr</code> 实现 <code>operator==</code>：它先检查函数对象是否为空，再委托给 <code>FunctorBridge</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">friend</span><span class="w"> </span><span class="kt">bool</span>
+<span class="k">operator</span><span class="o">==</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">f1</span><span class="p">,</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">f2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">f1</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">f2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">!</span><span class="n">f1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">f2</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">f1</span><span class="p">.</span><span class="n">bridge</span><span class="o">-&gt;</span><span class="n">equals</span><span class="p">(</span><span class="n">f2</span><span class="p">.</span><span class="n">bridge</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">friend</span><span class="w"> </span><span class="kt">bool</span>
+<span class="k">operator</span><span class="o">!=</span><span class="p">(</span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">f1</span><span class="p">,</span><span class="w"> </span><span class="n">FunctionPtr</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">f2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="n">f1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">f2</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这个实现是正确的。然而，它有一个不幸的缺点：如果用不具备合适 <code>operator==</code> 的函数对象（lambda 即是一例）来赋值或初始化 <code>FunctionPtr</code>，程序将无法编译。这或许令人意外，因为 <code>FunctionPtr</code> 的 <code>operator==</code> 根本还没有被用到；而许多其他的类模板——例如 <code>std::vector</code>——只要自身的 <code>operator==</code> 未被使用，就可以用不具备 <code>operator==</code> 的类型来实例化。</p>
+<p><code>operator==</code> 的这个麻烦源自<strong>类型擦除</strong>（type erasure）：一旦 <code>FunctionPtr</code> 被赋值或初始化，我们实际上就丢失了函数对象的类型；因此必须在那次赋值或初始化完成之前，就把我们需要知道的关于该类型的一切信息都捕获下来。这些信息中包括构造出对该函数对象 <code>operator==</code> 的调用，因为我们无法确定它会在什么时候被用到。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>幸运的是，我们可以借助基于 SFINAE 的萃取（见 19.4 节，原书第 416 页），在调用 <code>operator==</code> 之前先查询它是否可用。为此需要一个相当精巧的萃取：</p>
+<p><em>bridge/isequalitycomparable.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span><span class="w">        </span><span class="c1">// 为了使用 declval()</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span><span class="w">    </span><span class="c1">// 为了使用 true_type 与 false_type</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IsEqualityComparable</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="c1">// 检测 == 与 ! == 的结果能否转换为 bool：</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">conv</span><span class="p">(</span><span class="kt">bool</span><span class="p">);</span><span class="w">  </span><span class="c1">// 用于检测能否转换为 bool</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="w">   </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">true_type</span><span class="w"> </span><span class="n">test</span><span class="p">(</span><span class="k">decltype</span><span class="p">(</span><span class="n">conv</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">==</span>
+<span class="w">                                            </span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">())),</span>
+<span class="w">                              </span><span class="k">decltype</span><span class="p">(</span><span class="n">conv</span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">()</span><span class="w"> </span><span class="o">==</span>
+<span class="w">                                              </span><span class="n">std</span><span class="o">::</span><span class="n">declval</span><span class="o">&lt;</span><span class="n">U</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;&gt;</span><span class="p">())))</span>
+<span class="w">                             </span><span class="p">);</span>
+<span class="w">  </span><span class="c1">// 兜底：</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="w">   </span><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">false_type</span><span class="w"> </span><span class="n">test</span><span class="p">(...);</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">test</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">,</span>
+<span class="w">                                                 </span><span class="nb">nullptr</span><span class="p">))</span><span class="o">::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>IsEqualityComparable</code> 萃取采用了 19.4.1 节（原书第 416 页）所介绍的表达式检测萃取（expression-testing traits）的典型形式：两个 <code>test()</code> 重载，其中一个用 <code>decltype</code> 包住待检测的表达式，另一个通过省略号接受任意实参。第一个 <code>test()</code> 函数尝试用 <code>==</code> 比较两个 <code>T const</code> 类型的对象，随后确保比较结果既能隐式转换为 <code>bool</code>（对应第一个形参），又能传给逻辑非运算符 <code>operator!</code>，且结果仍可转换为 <code>bool</code>。如果这两个运算都良构，那么两个形参类型就都会是 <code>void*</code>。</p>
+<div class="admonition note">
+<p class="admonition-title">注 22.2　<code>void*</code> 形参的用意</p>
+<p><code>conv()</code> 的形参类型是 <code>bool</code>，返回类型是 <code>void*</code>，因此只要实参能隐式转换为 <code>bool</code>，<code>decltype(conv(expr))</code> 就恒为 <code>void*</code>。<code>test()</code> 的两个形参都写作 <code>decltype(conv(...))</code>，所以第一个重载可行时，两个形参类型都是 <code>void*</code>，用 <code>test&lt;T&gt;(nullptr, nullptr)</code> 调用恰好匹配（<code>nullptr</code> 可转换为 <code>void*</code>，且优于省略号匹配）。若 <code>==</code> 与 <code>!</code> 之中任何一个不成立，这个重载便因替换失败而被剔除，编译器转而选择接受省略号的兜底版本，<code>value</code> 于是为 <code>false</code>。</p>
+</div>
+<p>借助 <code>IsEqualityComparable</code> 萃取，我们可以构造一个 <code>TryEquals</code> 类模板：当 <code>==</code> 可用时，它对给定类型调用 <code>==</code>；若不存在合适的 <code>==</code>，则抛出异常：</p>
+<p><em>bridge/tryequals.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;exception&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"isequalitycomparable.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span>
+<span class="w">         </span><span class="kt">bool</span><span class="w"> </span><span class="n">EqComparable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IsEqualityComparable</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">value</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">TryEquals</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">equals</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x2</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NotEqualityComparable</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">exception</span>
+<span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">TryEquals</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">equals</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">NotEqualityComparable</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>最后，在 <code>SpecificFunctorBridge</code> 的实现中使用 <code>TryEquals</code>，我们就能让 <code>FunctionPtr</code> 支持 <code>==</code>——只要存储的函数对象类型相同，并且该函数对象支持 <code>==</code>：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">equals</span><span class="p">(</span><span class="n">FunctorBridge</span><span class="o">&lt;</span><span class="n">R</span><span class="p">,</span><span class="w"> </span><span class="n">Args</span><span class="p">...</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">fb</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">specFb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">dynamic_cast</span><span class="o">&lt;</span><span class="n">SpecificFunctorBridge</span><span class="w"> </span><span class="k">const</span><span class="o">*&gt;</span><span class="p">(</span><span class="n">fb</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">TryEquals</span><span class="o">&lt;</span><span class="n">Functor</span><span class="o">&gt;::</span><span class="n">equals</span><span class="p">(</span><span class="n">functor</span><span class="p">,</span><span class="w"> </span><span class="n">specFb</span><span class="o">-&gt;</span><span class="n">functor</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// 类型不同的函数对象永不相等：</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 22.3　错误为何在初始化时就出现</p>
+<p>类型擦除丢掉的不仅是函数对象的类型，还有「今后可能对它施加哪些操作」这一信息。桥接类的虚函数表在 <code>SpecificFunctorBridge&lt;Functor, R, Args...&gt;</code> 被实例化时即已确定，<code>equals()</code> 的函数体也随之实例化（见脚注），而其中对 <code>TryEquals&lt;Functor&gt;::equals()</code> 的调用要求 <code>Functor</code> 支持 <code>==</code>。因此错误发生在构造 <code>FunctionPtr</code> 的那一刻，而非真正比较两个 <code>FunctionPtr</code> 的那一刻；这也正是必须赶在类型被擦除之前，先把「能否比较」问清楚的原因。</p>
+</div>
+<h2 id="226-性能考量">22.6 性能考量<a class="headerlink" href="#226-性能考量" title="Permanent link">&para;</a></h2>
+<p>类型擦除兼有静态多态（static polymorphism）与动态多态（dynamic polymorphism）各自的一部分优点，但并不具备全部优点。特别是，使用类型擦除所生成的代码，其性能更接近动态多态的情形，因为两者都通过虚函数进行动态分派（dynamic dispatch）。因此，静态多态的一些传统优势可能会丧失，例如编译器内联调用的能力。这种性能损失是否可察觉，取决于具体的应用；不过，只要考虑被调用函数所完成的工作量相对于一次虚函数调用的开销有多大，通常就容易判断：如果两者相当（例如只用 <code>FunctionPtr</code> 把两个整数相加），那么类型擦除的执行速度很可能远慢于静态多态的版本。反之，如果这次函数调用要完成大量工作——查询数据库、排序容器，或者更新用户界面——类型擦除的开销就不大可能被测出。</p>
+<h2 id="227-后记">22.7 后记<a class="headerlink" href="#227-后记" title="Permanent link">&para;</a></h2>
+<p>Kevlin Henney 通过引入 <code>any</code> 类型（[HenneyValuedConversions]）使类型擦除在 C++ 中流行起来，该类型后来成为一个广受欢迎的 Boost 库（[BoostAny]），并随着 C++17 成为 C++ 标准库的一部分。这项技术在 Boost.Function 库（[BoostFunction]）中得到了一些改进：该库施加了多种性能与代码体积方面的优化，最终成为 <code>std::function&lt;&gt;</code>。不过，这些早期的库每一个都只处理一组操作：<code>any</code> 是一个简单的值类型，只提供复制与类型转换操作；<code>function</code> 则在其上增加了调用能力。</p>
+<p>后来的工作，例如 Boost.TypeErasure 库（[BoostTypeErasure]）与 Adobe 的 Poly 库（[AdobePoly]），运用模板元编程技术，让用户能够构造一个类型擦除的值，并指定它具备哪些能力。例如，下面这个类型（用 Boost.TypeErasure 库构造）支持拷贝构造、类似 <code>typeid</code> 的操作，以及用于打印的输出流操作：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">AnyPrintable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">any</span><span class="o">&lt;</span><span class="n">mpl</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">copy_constructible</span><span class="o">&lt;&gt;</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">typeid_</span><span class="o">&lt;&gt;</span><span class="p">,</span>
+<span class="w">                                     </span><span class="n">ostreamable</span><span class="o">&lt;&gt;</span>
+<span class="w">                                    </span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>把 <code>invoke()</code> 声明为 const，是一道保险：它可以防止有人通过 const 的 <code>FunctionPtr</code> 对象去调用非 const 的 <code>operator()</code> 重载，因为那会违背程序员的预期。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>尽管（除其他手段之外）可以用 <code>dynamic_cast</code> 查询该类型，但 <code>FunctionPtr</code> 类把 <code>bridge</code> 指针设为私有，因此 <code>FunctionPtr</code> 的客户无从触及类型本身。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>从机制上说，对 <code>operator==</code> 的这次调用的代码之所以会被实例化，是因为类模板（本例中为 <code>SpecificFunctorBridge</code>）的所有虚函数，通常会在该模板自身被实例化时一并实例化。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch21/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 21 章　模板与继承">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 21 章　模板与继承
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch23/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 23 章　元编程">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 23 章　元编程
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

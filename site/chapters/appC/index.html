@@ -1,0 +1,2536 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/appC/">
+      
+      
+        <link rel="prev" href="../appB/">
+      
+      
+        <link rel="next" href="../appD/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>附录 C 重载解析 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#附录-c-重载解析" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              附录 C　重载解析
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#c1-重载解析何时启动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 重载解析何时启动？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-简化版的重载解析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 简化版的重载解析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C.2 简化版的重载解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c21-成员函数的隐含实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2.1 成员函数的隐含实参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c22-完善完美匹配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2.2 完善完美匹配
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-重载细节" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 重载细节
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C.3 重载细节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c31-优先选择非模板或更特化的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.1 优先选择非模板或更特化的模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c32-转换序列" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.2 转换序列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c33-指针转换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.3 指针转换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c34-初始化列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.4 初始化列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c35-仿函数与代理函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.5 仿函数与代理函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c36-其他重载语境" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.6 其他重载语境
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#c1-重载解析何时启动" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.1 重载解析何时启动？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c2-简化版的重载解析" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2 简化版的重载解析
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C.2 简化版的重载解析">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c21-成员函数的隐含实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2.1 成员函数的隐含实参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c22-完善完美匹配" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.2.2 完善完美匹配
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c3-重载细节" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3 重载细节
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C.3 重载细节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c31-优先选择非模板或更特化的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.1 优先选择非模板或更特化的模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c32-转换序列" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.2 转换序列
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c33-指针转换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.3 指针转换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c34-初始化列表" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.4 初始化列表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c35-仿函数与代理函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.5 仿函数与代理函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c36-其他重载语境" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C.3.6 其他重载语境
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="附录-c-重载解析">附录 C　重载解析<a class="headerlink" href="#附录-c-重载解析" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Appendix C · Overload Resolution</div>
+
+<div class="chap-meta"><span>约 6713 字</span><span>阅读约 16 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：附录 C Overload Resolution（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本附录导读</p>
+<p>本附录完整梳理重载解析的规则：</p>
+<ol>
+<li><strong>何时启动</strong>：C.1 说明重载解析在什么情况下发生。</li>
+<li><strong>简化规则</strong>：C.2 给出简化后的重载解析流程，并讨论成员函数的隐含实参（C.2.1）与如何细化完美匹配（C.2.2）。</li>
+<li><strong>重载细节</strong>：C.3 讨论优先选择非模板或更特化的模板、转换序列、指针转换、初始化列表、函数对象与代理函数，以及其他重载语境。</li>
+</ol>
+</div>
+<p>重载解析（overload resolution）是为给定的调用表达式挑选出所要调用的函数的过程。先看下面这个简单的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">display_num</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span><span class="w">     </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">display_num</span><span class="p">(</span><span class="kt">double</span><span class="p">);</span><span class="w">  </span><span class="c1">// #2</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">display_num</span><span class="p">(</span><span class="mi">399</span><span class="p">);</span><span class="w">   </span><span class="c1">// #1 比 #2 更匹配</span>
+<span class="w">    </span><span class="n">display_num</span><span class="p">(</span><span class="mf">3.99</span><span class="p">);</span><span class="w">  </span><span class="c1">// #2 比 #1 更匹配</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在这个例子里，函数名 <code>display_num()</code> 被称作<strong>重载</strong>（overloaded）的。因此，当该名字出现在某次调用中时，C++ 编译器必须借助额外信息来区分各个候选；这些信息多半就是调用实参的类型。在我们的例子里，用整数实参调用时调用 <code>int</code> 版本、提供浮点实参时调用 <code>double</code> 版本，从直觉上讲完全说得通。试图对这种直觉上的选择加以形式化、并为之建立模型的过程，就是重载解析过程。</p>
+<p>指导重载解析的那些规则，背后的总体思路相当简单，但其细节在 C++ 标准化过程中已变得相当复杂。这种复杂性主要源自一种愿望：支持现实中各式各样的例子——它们（对人来说）直觉上似乎有一个“显而易见的最佳匹配”，而一旦试图把这种直觉形式化，各种微妙之处便冒了出来。</p>
+<p>本附录对重载解析的规则作一次相当细致的梳理。然而这一过程的复杂性使得我们并不声称覆盖了该主题的每一部分。</p>
+<h2 id="c1-重载解析何时启动">C.1 重载解析何时启动？<a class="headerlink" href="#c1-重载解析何时启动" title="Permanent link">&para;</a></h2>
+<p>重载解析只是函数调用完整处理过程中的一环。事实上，它并不属于每一次函数调用。首先，通过函数指针的调用与通过成员函数指针的调用不受重载解析约束，因为要调用哪个函数完全（在运行期）由指针决定。其次，类函数宏（function-like macro）不能被重载，因此也不受重载解析约束。</p>
+<p>从一个很高的层面看，对一个具名函数的调用可以按如下方式处理：</p>
+<ul>
+<li>
+<p>查找该名字，以形成一个初始的重载集合。</p>
+</li>
+<li>
+<p>如有必要，以各种方式调整这个集合（例如发生模板实参推导与替换，这会使某些函数模板候选被丢弃）。</p>
+</li>
+<li>
+<p>凡是完全不匹配该调用的候选（即使在考虑了隐式转换与默认实参之后）都从重载集合中剔除。这样就得到一组可行函数候选（viable function candidate）。</p>
+</li>
+<li>
+<p>执行重载解析以找出最佳候选。若确有这样一个候选，就选中它；否则该调用具有二义性。</p>
+</li>
+<li>
+<p>对选中的候选进行检查。例如，若它是一个被删除的函数（即用 <code>= delete</code> 定义的函数），或是一个不可访问的私有成员函数，则发出诊断。</p>
+</li>
+</ul>
+<p>上述每一步都有各自的微妙之处，但重载解析可以说是其中最复杂的。幸运的是，少数几条简单的原则就能澄清大多数情形。下面我们就来考察这些原则。</p>
+<h2 id="c2-简化版的重载解析">C.2 简化版的重载解析<a class="headerlink" href="#c2-简化版的重载解析" title="Permanent link">&para;</a></h2>
+<p>重载解析通过逐一比较调用的每个实参与各候选相应形参的匹配程度，来给可行候选函数排出优劣顺序。要让一个候选被认为优于另一个候选，较优者不能有任何形参的匹配比另一候选的对应形参更差。下面的例子说明了这一点：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">combine</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">combine</span><span class="p">(</span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">);</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">combine</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">   </span><span class="c1">// 二义性！</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在这个例子里，对 <code>combine()</code> 的调用具有二义性，因为第一个候选在第一个实参上匹配得最好（字面量 <code>1</code> 的类型是 <code>int</code>），而第二个候选在第二个实参上匹配得最好。我们大可争辩说，从某种意义上讲 <code>int</code> 比 <code>double</code> 更接近 <code>long</code>（这支持选择第二个候选），但 C++ 并不试图定义一种涉及多个调用实参的“接近程度”度量。</p>
+<p>有了这第一条原则，接下来要规定的就是：某个实参与某可行候选的对应形参究竟匹配得有多好。作为一种初步近似，我们可以把各种可能的匹配按如下顺序排列（从最好到最差）：</p>
+<ol>
+<li>
+<p><strong>完美匹配</strong>（perfect match）。形参的类型就是该表达式的类型，或者是指向该表达式类型的引用（可以附加 <code>const</code> 和/或 <code>volatile</code> 限定符）。</p>
+</li>
+<li>
+<p>需要微调的匹配。例如包括数组变量退化为指向其首元素的指针，或者为把 <code>int**</code> 类型的实参匹配到 <code>int const* const*</code> 类型的形参而添加 <code>const</code>。</p>
+</li>
+<li>
+<p>提升匹配。<strong>提升</strong>（promotion）是一种隐式转换，包括把小整数类型（如 <code>bool</code>、<code>char</code>、<code>short</code>，有时还有枚举）转换为 <code>int</code>、<code>unsigned int</code>、<code>long</code> 或 <code>unsigned long</code>，以及把 <code>float</code> 转换为 <code>double</code>。</p>
+</li>
+<li>
+<p>仅经标准转换的匹配。这包括任何一种标准转换（如 <code>int</code> 到 <code>float</code>），或从派生类到其某个 public、无二义的基类的转换，但不包括对转换运算符或转换构造函数的隐式调用。</p>
+</li>
+<li>
+<p>经用户定义转换的匹配。这允许任何一种隐式转换。</p>
+</li>
+<li>
+<p>与省略号（<code>...</code>）匹配。省略号形参几乎可以匹配任何类型。不过有一个例外：带有非平凡拷贝构造函数的类类型是否有效并不确定（实现可以自由选择允许或不允许）。</p>
+</li>
+</ol>
+<p>下面这个刻意构造出来的例子说明了其中几种匹配：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">f1</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span><span class="w">      </span><span class="c1">// #1</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">f1</span><span class="p">(</span><span class="kt">double</span><span class="p">);</span><span class="w">   </span><span class="c1">// #2</span>
+<span class="n">f1</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w">            </span><span class="c1">// 调用 #1：完美匹配（#2 需要一次标准转换）</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">f2</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span><span class="w">      </span><span class="c1">// #3</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">f2</span><span class="p">(</span><span class="kt">char</span><span class="p">);</span><span class="w">     </span><span class="c1">// #4</span>
+<span class="n">f2</span><span class="p">(</span><span class="nb">true</span><span class="p">);</span><span class="w">         </span><span class="c1">// 调用 #3：提升匹配</span>
+<span class="w">                  </span><span class="c1">// （#4 需要更强的标准转换）</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">X</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">X</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">f3</span><span class="p">(</span><span class="n">X</span><span class="p">);</span><span class="w">        </span><span class="c1">// #5</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">f3</span><span class="p">(...);</span><span class="w">      </span><span class="c1">// #6</span>
+<span class="n">f3</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span><span class="w">            </span><span class="c1">// 调用 #5：经用户定义转换的匹配</span>
+<span class="w">                  </span><span class="c1">// （#6 需要与省略号匹配）</span>
+</code></pre></div>
+<p>注意，重载解析发生在模板实参推导之后，而推导并不考虑上述所有这些转换。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">MyString</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="p">);</span><span class="w">   </span><span class="c1">// 转换构造函数</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">MyString</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">truncate</span><span class="p">(</span><span class="n">MyString</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">);</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">MyString</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="w"> </span><span class="n">str1</span><span class="p">,</span><span class="w"> </span><span class="n">str2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">str1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">truncate</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Hello World"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w">  </span><span class="c1">// OK</span>
+<span class="w">    </span><span class="n">str2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">truncate</span><span class="p">(</span><span class="s">"Hello World"</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w">        </span><span class="c1">// 错误</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>通过转换构造函数提供的隐式转换，在模板实参推导期间不予考虑。对 <code>str2</code> 的赋值找不到可行的 <code>truncate()</code> 函数，因此根本不会执行重载解析。</p>
+<p>在模板实参推导的语境中还要记住：对模板形参的右值引用，若对应实参是左值，可以推导为左值引用类型（经引用折叠）；若该实参是右值，则推导为右值引用类型（见 15.6 节，原书第 277 页）。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">strange</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">);</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">bizarre</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&amp;&amp;</span><span class="p">);</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">strange</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span><span class="w"> </span><span class="mf">3.4</span><span class="p">);</span><span class="w">   </span><span class="c1">// OK：T 推导为 double</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">strange</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">);</span><span class="w">   </span><span class="c1">// OK：T 推导为 double&amp;</span>
+<span class="w">    </span><span class="n">strange</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="mf">3.4</span><span class="p">);</span><span class="w">   </span><span class="c1">// 错误：推导冲突</span>
+<span class="w">    </span><span class="n">bizarre</span><span class="p">(</span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">val</span><span class="p">);</span><span class="w">   </span><span class="c1">// 错误：左值 val 不匹配 double&amp;&amp;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>前面这些原则只是初步近似，但已覆盖了许多情形。然而还有相当多常见情况无法由这些规则充分解释。下面我们简要讨论其中最重要的若干细化。</p>
+<h3 id="c21-成员函数的隐含实参">C.2.1 成员函数的隐含实参<a class="headerlink" href="#c21-成员函数的隐含实参" title="Permanent link">&para;</a></h3>
+<p>对非静态成员函数的调用有一个隐含形参，在成员函数定义中通过 <code>*this</code> 访问。对于类 <code>MyClass</code> 的成员函数，该隐含形参的类型通常是 <code>MyClass&amp;</code>（非 <code>const</code> 成员函数）或 <code>MyClass const&amp;</code>（<code>const</code> 成员函数）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。考虑到 <code>this</code> 具有指针类型，这一点多少有些出人意料。如果当初让 <code>this</code> 等价于如今的 <code>*this</code>，本会更优雅。然而 <code>this</code> 早在引用类型成为语言一部分之前，就已存在于 C++ 的早期版本中，等到引用类型加入时，太多代码已经依赖于 <code>this</code> 是一个指针了。</p>
+<p>隐含的 <code>*this</code> 形参与显式形参一样参与重载解析。多数时候这很自然，但偶尔也会出人意料。下面这个例子展示了一个未能按预期工作的类字符串（然而我们在现实中见过这样的代码）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BadString</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">BadString</span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="p">);</span>
+<span class="w">    </span><span class="p">...</span>
+
+<span class="w">    </span><span class="c1">// 通过下标访问字符：</span>
+<span class="w">    </span><span class="kt">char</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">);</span><span class="w">                 </span><span class="c1">// #1</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 到以空字符结尾的字节字符串的隐式转换：</span>
+<span class="w">    </span><span class="k">operator</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="p">();</span><span class="w">                              </span><span class="c1">// #2</span>
+<span class="w">    </span><span class="k">operator</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="p">();</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">BadString</span><span class="w"> </span><span class="n">str</span><span class="p">(</span><span class="s">"correkt"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">str</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'c'</span><span class="p">;</span><span class="w">   </span><span class="c1">// 可能产生重载解析二义性！</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>乍看之下，表达式 <code>str[5]</code> 似乎没有任何二义性。#1 处的下标运算符看起来是完美匹配。然而它并不完全完美，因为实参 <code>5</code> 的类型是 <code>int</code>，而该运算符期望一个无符号整数类型（<code>size_t</code> 与 <code>std::size_t</code> 通常是 <code>unsigned int</code> 或 <code>unsigned long</code>，但绝不是 <code>int</code>）。不过，一次简单的标准整数转换就足以让 #1 成为可行候选。可是还有另一个可行候选：内建的下标运算符。的确，若对 <code>str</code> 应用转换运算符（它是隐含的成员函数实参），就得到一个指针类型，于是内建下标运算符得以适用。这个内建运算符接受 <code>ptrdiff_t</code> 类型的实参，而在许多平台上 <code>ptrdiff_t</code> 等价于 <code>int</code>，因此对实参 <code>5</code> 是完美匹配。于是，尽管内建下标运算符对隐含实参而言是较差的匹配（须经用户定义转换），它对实际下标而言却比 #1 处定义的运算符匹配得更好！二义性便由此而来<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>。要想可移植地解决这类问题，可以用 <code>ptrdiff_t</code> 形参声明 <code>operator[]</code>，或者把到 <code>char*</code> 的隐式类型转换改为显式转换（无论如何，后者通常是推荐做法）。</p>
+<p>可行候选集合中可能同时包含静态成员与非静态成员。把静态成员与非静态成员相比较时，隐含实参的匹配质量被忽略（只有非静态成员才有隐含的 <code>*this</code> 形参）。</p>
+<p>默认情况下，非静态成员函数有一个左值引用类型的隐含 <code>*this</code> 形参，但 C++11 引入了语法，可以把它变成右值引用类型。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">S</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">f1</span><span class="p">();</span><span class="w">      </span><span class="c1">// 隐含的 *this 形参是左值引用（见下文）</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">f2</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="p">;</span><span class="w">   </span><span class="c1">// 隐含的 *this 形参是右值引用</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">f3</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;</span><span class="p">;</span><span class="w">    </span><span class="c1">// 隐含的 *this 形参是左值引用</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>从这个例子可以看出，不仅可以把隐含形参变成右值引用（用 <code>&amp;&amp;</code> 后缀），还可以明确肯定左值引用的情形（用 <code>&amp;</code> 后缀）。有趣的是，指定 <code>&amp;</code> 后缀与省略它并不完全等价：有一条古老的特别规则允许把右值绑定到非 <code>const</code> 类型的左值引用，前提是该引用是传统的隐含 <code>*this</code> 形参；但如果显式要求按左值引用处理，那条（多少有些危险的）特别规则便不再适用。因此，按照上面给出的 <code>S</code> 定义：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">S</span><span class="p">().</span><span class="n">f1</span><span class="p">();</span><span class="w">   </span><span class="c1">// OK：旧规则允许右值 S() 匹配 *this 的隐含左值引用类型 S&amp;</span>
+<span class="w">    </span><span class="n">S</span><span class="p">().</span><span class="n">f2</span><span class="p">();</span><span class="w">   </span><span class="c1">// OK：右值 S() 匹配 *this 的右值引用类型</span>
+<span class="w">    </span><span class="n">S</span><span class="p">().</span><span class="n">f3</span><span class="p">();</span><span class="w">   </span><span class="c1">// 错误：右值 S() 不能匹配 *this 的显式左值引用类型</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="c22-完善完美匹配">C.2.2 完善完美匹配<a class="headerlink" href="#c22-完善完美匹配" title="Permanent link">&para;</a></h3>
+<p>对于 <code>X</code> 类型的实参，有四种常见的形参类型构成完美匹配：<code>X</code>、<code>X&amp;</code>、<code>X const&amp;</code> 与 <code>X&amp;&amp;</code>（<code>X const&amp;&amp;</code> 也是精确匹配，但很少使用）。然而，针对两种引用重载同一个函数，是相当常见的情形。在 C++11 之前，这意味着诸如下面这样的情形：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span><span class="p">);</span><span class="w">        </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">  </span><span class="c1">// #2</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;</span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">report</span><span class="p">(</span><span class="n">k</span><span class="p">);</span><span class="w">   </span><span class="c1">// 调用 #1</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">report</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">      </span><span class="c1">// 调用 #2</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里，不带额外 <code>const</code> 的版本对左值更受青睐，而只有带 <code>const</code> 的版本才能匹配右值。</p>
+<p>C++11 加入右值引用之后，另一个需要区分两个完美匹配的常见情形由下面的例子说明：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Value</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">pass</span><span class="p">(</span><span class="n">Value</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">  </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">pass</span><span class="p">(</span><span class="n">Value</span><span class="o">&amp;&amp;</span><span class="p">);</span><span class="w">       </span><span class="c1">// #2</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">X</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">pass</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">             </span><span class="c1">// 调用 #1，因为 x 是左值</span>
+<span class="w">    </span><span class="n">pass</span><span class="p">(</span><span class="n">X</span><span class="p">());</span><span class="w">           </span><span class="c1">// 调用 #2，因为 X() 是右值（实际上是纯右值）</span>
+<span class="w">    </span><span class="n">pass</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">x</span><span class="p">));</span><span class="w">  </span><span class="c1">// 调用 #2，因为 std::move(x) 是右值（实际上是将亡值）</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 C.1　示例中的类型名</p>
+<p>原书此处示例把两个类型名混用了：结构体定义为 <code>struct Value</code>，<code>pass()</code> 的两个重载也都以 <code>Value</code> 为形参，但函数 <code>g()</code> 的形参写作 <code>X&amp;&amp;</code>，调用写作 <code>X()</code>。本附录 C.2 节前文虽然另有一个 <code>class X</code>，但它只声明了构造函数 <code>X(int)</code>，无法默认构造出 <code>X()</code>。此处疑似笔误，译文照原样保留。</p>
+</div>
+<p>这一次，接受右值引用的版本对右值而言被认为是更好的匹配，但它无法匹配左值。</p>
+<p>注意，这一点同样适用于成员函数调用的隐含实参：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Wonder</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">tick</span><span class="p">();</span><span class="w">        </span><span class="c1">// #1</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">tick</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">  </span><span class="c1">// #2</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">tack</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">  </span><span class="c1">// #3</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">Wonder</span><span class="o">&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">device</span><span class="p">.</span><span class="n">tick</span><span class="p">();</span><span class="w">   </span><span class="c1">// 调用 #1</span>
+<span class="w">    </span><span class="n">device</span><span class="p">.</span><span class="n">tack</span><span class="p">();</span><span class="w">   </span><span class="c1">// 调用 #3，因为没有非 const 版本的 Wonder::tack()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>最后，对我们先前例子的如下修改说明：如果同时以带引用和不带引用的形式重载，两个完美匹配也可能造成二义性：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span><span class="w">         </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="kt">int</span><span class="o">&amp;</span><span class="p">);</span><span class="w">        </span><span class="c1">// #2</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">report</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">  </span><span class="c1">// #3</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;</span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">report</span><span class="p">(</span><span class="n">k</span><span class="p">);</span><span class="w">   </span><span class="c1">// 二义性：#1 与 #2 匹配得一样好</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">report</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">      </span><span class="c1">// 二义性：#1 与 #3 匹配得一样好</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="c3-重载细节">C.3 重载细节<a class="headerlink" href="#c3-重载细节" title="Permanent link">&para;</a></h2>
+<p>上一节涵盖了日常 C++ 编程中遇到的大多数重载情形。遗憾的是，规则以及规则的例外还有很多——多到在一本并非专讲 C++ 函数重载的书中全部给出并不合理。尽管如此，我们仍在此讨论其中若干条，一部分原因是它们比其他规则适用得更频繁一些，另一部分原因是想让读者感受到细节能深入到何种程度。</p>
+<h3 id="c31-优先选择非模板或更特化的模板">C.3.1 优先选择非模板或更特化的模板<a class="headerlink" href="#c31-优先选择非模板或更特化的模板" title="Permanent link">&para;</a></h3>
+<p>当重载解析的所有其他方面都相同时，非模板函数优先于模板的某个实例（该实例是由通用模板定义生成的，还是作为显式特化提供的，都无关紧要）。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="p">);</span><span class="w">     </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span><span class="w">                       </span><span class="c1">// #2</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span><span class="w">   </span><span class="c1">// 错误：选中 #2，而它不返回值</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这个例子还清楚地说明，重载解析通常不涉及被选中函数的返回类型。</p>
+<p>然而，当重载解析的其他方面略有差异（例如 <code>const</code> 与引用限定符不同）时，首先适用重载解析的一般规则。当定义的成员函数与拷贝构造函数或移动构造函数接受相同的实参时，这种效应很容易意外地造成令人惊讶的行为。细节见 16.2.4 节（原书第 333 页）。</p>
+<p>如果选择发生在两个模板之间，则优先选择更特化的那个模板（前提是其中一个确实比另一个更特化）。关于这一概念的详尽解释见 16.2.2 节（原书第 330 页）。这种区分有一个特例：两个模板的差别仅在于其中一个多加了末尾参数包。此时不带参数包的模板被视为更特化，因此若它匹配该调用就被优先选中。4.1.2 节（原书第 57 页）讨论了这种情形的一个例子。</p>
+<h3 id="c32-转换序列">C.3.2 转换序列<a class="headerlink" href="#c32-转换序列" title="Permanent link">&para;</a></h3>
+<p>一般而言，一次隐式转换并不局限于单个步骤：它可以是若干基本转换（elementary conversion）前后相继构成的序列——每一步都只是整条转换链上的一环，参与重载解析排名的却是整条链条。考虑下面这个代码示例：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">operator</span><span class="w"> </span><span class="kt">short</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Derived</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Base</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="n">Derived</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">object</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">count</span><span class="p">(</span><span class="n">object</span><span class="p">);</span><span class="w">   </span><span class="c1">// 与用户定义转换匹配</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>调用 <code>count(object)</code> 之所以成立，是因为 <code>object</code> 可以隐式转换为 <code>int</code>。不过，这次转换需要经过若干步骤：</p>
+<ol>
+<li>把 <code>object</code> 由 <code>Derived const</code> 转换为 <code>Base const</code>。这是一次<strong>泛左值转换</strong>（glvalue conversion），它保持该对象的身份不变，只是换用另一个类型来观察同一个对象。</li>
+<li>把所得的 <code>Base const</code> 对象用户定义转换为 <code>short</code> 类型。</li>
+<li>把 <code>short</code> <strong>提升</strong>（promotion）为 <code>int</code>。</li>
+</ol>
+<p>这就是最一般的一类转换序列：一次标准转换（standard conversion，本例中为派生类到基类的转换），接着一次用户定义转换，然后再接一次标准转换。由此可见，标准转换既可以出现在用户定义转换之前，也可以出现在其后。一个转换序列中至多只能出现一次用户定义转换；当然，仅由标准转换构成的序列同样可能存在。</p>
+<p>重载解析有一条重要原则：如果一个转换序列是另一个转换序列的子序列，那么前者优于后者。换句话说，能在对方的步骤之上少做一步转换的序列，就比多做一步的序列更优。假如上例中还存在另一个候选函数</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="kt">short</span><span class="p">);</span>
+</code></pre></div>
+<p>那么这个函数会成为 <code>count(object)</code> 的首选，因为它不需要转换序列里的第三步（提升）。</p>
+<h3 id="c33-指针转换">C.3.3 指针转换<a class="headerlink" href="#c33-指针转换" title="Permanent link">&para;</a></h3>
+<p>指针与成员指针会经历各种特殊的标准转换，其中主要包括：</p>
+<ul>
+<li>
+<p>到 <code>bool</code> 类型的转换</p>
+</li>
+<li>
+<p>从任意指针类型到 <code>void*</code> 的转换</p>
+</li>
+<li>
+<p>指针的派生类到基类转换</p>
+</li>
+<li>
+<p>成员指针的基类到派生类转换</p>
+</li>
+</ul>
+<p>尽管上述转换都会导致「仅凭标准转换即匹配」，它们的排名却并不相同：编译器还要在这些标准转换之间再分出高下。</p>
+<p>首先，到 <code>bool</code> 类型的转换（无论出发点为普通指针还是成员指针）都被认为比任何其他种类的标准转换更差。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="p">);</span><span class="w">   </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="kt">bool</span><span class="p">);</span><span class="w">    </span><span class="c1">// #2</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">rearrange</span><span class="w"> </span><span class="p">(</span><span class="n">Matrix</span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">check</span><span class="p">(</span><span class="n">m</span><span class="p">);</span><span class="w">   </span><span class="c1">// 调用 #1 ...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在普通指针转换这一类别之内，到 <code>void*</code> 的转换被认为比从派生类指针到基类指针的转换更差。进一步说，如果存在分别指向继承关系中不同类的若干转换，那么指向最派生类的转换更优。下面再举一个小例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Interface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CommonProcesses</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Interface</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Machine</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">CommonProcesses</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">serialize</span><span class="p">(</span><span class="n">Interface</span><span class="o">*</span><span class="p">);</span><span class="w">            </span><span class="c1">// #1</span>
+<span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">serialize</span><span class="p">(</span><span class="n">CommonProcesses</span><span class="o">*</span><span class="p">);</span><span class="w">      </span><span class="c1">// #2</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">dump</span><span class="w"> </span><span class="p">(</span><span class="n">Machine</span><span class="o">*</span><span class="w"> </span><span class="n">machine</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serialize</span><span class="p">(</span><span class="n">machine</span><span class="p">);</span><span class="w">    </span><span class="c1">// 调用 #2 ...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>从 <code>Machine*</code> 到 <code>CommonProcesses*</code> 的转换优于到 <code>Interface*</code> 的转换，这一点相当直观。</p>
+<p>适用于成员指针的规则与此极其相似：在两个相互关联的成员指针类型各自的转换之间，继承图中「最近的基类」（即派生程度最低的那个）更优。</p>
+<h3 id="c34-初始化列表">C.3.4 初始化列表<a class="headerlink" href="#c34-初始化列表" title="Permanent link">&para;</a></h3>
+<p>初始化列表实参（即以花括号传入的初始化器）可以转换为若干种不同的形参：<code>initializer_list</code>、带有 <code>initializer_list</code> 构造函数的类类型、可以把初始化列表中的元素当作构造函数的（一个个独立）形参的类类型，以及其成员可由初始化列表中的元素初始化的聚合类型。下面这个程序演示了这些情形：</p>
+<p><em>overload/initlist.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;initializer_list&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;complex&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#1</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#2</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">vec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#3</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">h</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">complex</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cmplx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#4</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">i</span><span class="p">(</span><span class="n">Point</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">pt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#5</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">});</span><span class="w">                         </span><span class="c1">// 输出 #1</span>
+<span class="w">  </span><span class="n">f</span><span class="p">({</span><span class="s">"hello"</span><span class="p">,</span><span class="w"> </span><span class="s">"initializer"</span><span class="p">,</span><span class="w"> </span><span class="s">"list"</span><span class="p">});</span><span class="w">  </span><span class="c1">// 输出 #2</span>
+<span class="w">  </span><span class="n">g</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">});</span><span class="w">                   </span><span class="c1">// 输出 #3</span>
+<span class="w">  </span><span class="n">h</span><span class="p">({</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">});</span><span class="w">                        </span><span class="c1">// 输出 #4</span>
+<span class="w">  </span><span class="n">i</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">});</span><span class="w">                            </span><span class="c1">// 输出 #5</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在最初两次对 <code>f()</code> 的调用中，初始化列表实参被转换为 <code>std::initializer_list</code> 值，这涉及逐元素地把初始化列表中的每个元素转换为 <code>std::initializer_list</code> 的元素类型。第一次调用时，所有元素本来都是 <code>int</code> 类型，因此不需要额外的转换。第二次调用时，初始化列表里的每个字符串字面量都通过调用 <code>string(char const*)</code> 构造函数转换为 <code>std::string</code>。第三次调用（对 <code>g()</code>）借助 <code>std::vector(std::initializer_list&lt;int&gt;)</code> 构造函数执行一次用户定义转换。接下来的一次调用则调用 <code>std::complex(double, double)</code> 构造函数，效果就像手写了 <code>std::complex&lt;double&gt;(1.5, 2.5)</code> 一样。最后一次调用执行聚合初始化：它直接用初始化列表中的元素初始化 <code>Point</code> 类某个实例的成员，而不调用 <code>Point</code> 的构造函数。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>初始化列表还有若干有趣的重载情形。在把初始化列表转换为 <code>initializer_list</code> 时（如上面例子的前两次调用），整体转换获得的排名，与初始化列表中任一元素到 <code>initializer_list</code> 元素类型（即 <code>initializer_list&lt;T&gt;</code> 中的 <code>T</code>）的转换中最差的那个相同。也就是说，整体排名取最差的那一个元素，与其余元素匹配得多好无关。这会带来一些出人意料的结果，如下例所示：</p>
+<p><em>overload/initlistovl.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;initializer_list&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">ovl</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// #1</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#1</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">ovl</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">    </span><span class="c1">// #2</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#2</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">ovl</span><span class="p">({</span><span class="sc">'h'</span><span class="p">,</span><span class="w"> </span><span class="sc">'e'</span><span class="p">,</span><span class="w"> </span><span class="sc">'l'</span><span class="p">,</span><span class="w"> </span><span class="sc">'l'</span><span class="p">,</span><span class="w"> </span><span class="sc">'o'</span><span class="p">,</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">});</span><span class="w">  </span><span class="c1">// 输出 #1</span>
+<span class="w">  </span><span class="n">ovl</span><span class="p">({</span><span class="sc">'h'</span><span class="p">,</span><span class="w"> </span><span class="sc">'e'</span><span class="p">,</span><span class="w"> </span><span class="sc">'l'</span><span class="p">,</span><span class="w"> </span><span class="sc">'l'</span><span class="p">,</span><span class="w"> </span><span class="sc">'o'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">});</span><span class="w">     </span><span class="c1">// 输出 #2</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在第一次调用 <code>ovl()</code> 时，初始化列表的每个元素都是 <code>char</code>。对第一个 <code>ovl()</code> 函数而言，这些元素完全不需要转换；对第二个 <code>ovl()</code> 函数而言，这些元素需要提升为 <code>int</code>。由于完美匹配优于提升，第一次调用 <code>ovl()</code> 调用的是 #1。</p>
+<p>在第二次调用 <code>ovl()</code> 时，前五个元素是 <code>char</code> 类型，最后一个元素是 <code>int</code> 类型。对第一个 <code>ovl()</code> 函数而言，<code>char</code> 元素是完美匹配，但那个 <code>int</code> 需要一次标准转换，因此整体转换被排名为标准转换。对第二个 <code>ovl()</code> 函数而言，<code>char</code> 元素需要提升为 <code>int</code>，而末尾那个 <code>int</code> 元素是完美匹配。第二个 <code>ovl()</code> 函数的整体转换被排名为提升，这使得它成为比第一个 <code>ovl()</code> 更好的候选——尽管只有一个元素的转换更好。</p>
+<div class="admonition warning">
+<p class="admonition-title">注 C.1　初始化列表的排名取最差元素</p>
+<p>第二次调用中，第一个 <code>ovl()</code> 只因末元素要做一次标准转换，整体排名就降为标准转换；第二个 <code>ovl()</code> 则因末元素精确匹配，整体排名仅为提升。也就是说，只要有一个元素匹配得更好，整个候选就可能翻盘。编写 <code>initializer_list</code> 重载时，应让所有元素类型保持一致，否则最终选中哪个重载往往与直觉相悖。</p>
+</div>
+<p>当用初始化列表初始化类类型的对象时（如最初那个例子中对 <code>g()</code> 与 <code>h()</code> 的调用），重载解析分两个阶段进行：</p>
+<ol>
+<li>第一阶段只考虑初始化列表构造函数，即其唯一的非默认形参为某个类型 <code>T</code> 的 <code>std::initializer_list&lt;T&gt;</code>（去掉顶层引用与 <code>const</code>/<code>volatile</code> 限定符之后）的构造函数。</li>
+<li>如果找不到这样的可行构造函数，第二阶段才考虑所有其他构造函数。</li>
+</ol>
+<p>这条规则有一个例外：如果初始化列表为空且该类有默认构造函数，那么就跳过第一阶段，以便调用默认构造函数。</p>
+<p>这条规则的效果是：任何初始化列表构造函数都比任何非初始化列表构造函数匹配得更好；换言之，只要初始化列表构造函数可行，就不可能选中别的构造函数。如下例所示：</p>
+<p><em>overload/initlistctor.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;initializer_list&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Array</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">Array</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">initializer_list</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#1</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">Array</span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"#2</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">arr1</span><span class="p">(</span><span class="n">Array</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">arr2</span><span class="p">(</span><span class="n">Array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">arr1</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">});</span><span class="w">                     </span><span class="c1">// 输出 #1</span>
+<span class="w">  </span><span class="n">arr1</span><span class="p">({</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">});</span><span class="w">                              </span><span class="c1">// 输出 #1</span>
+<span class="w">  </span><span class="n">arr1</span><span class="p">({</span><span class="mi">10u</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">});</span><span class="w">                            </span><span class="c1">// 输出 #1</span>
+<span class="w">  </span><span class="n">arr2</span><span class="p">({</span><span class="s">"hello"</span><span class="p">,</span><span class="w"> </span><span class="s">"initializer"</span><span class="p">,</span><span class="w"> </span><span class="s">"list"</span><span class="p">});</span><span class="w">    </span><span class="c1">// 输出 #1</span>
+<span class="w">  </span><span class="n">arr2</span><span class="p">({</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s">"hello"</span><span class="p">});</span><span class="w">                       </span><span class="c1">// 输出 #2</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>请注意，用初始化列表初始化 <code>Array&lt;int&gt;</code> 对象时，第二个构造函数（接受 <code>unsigned</code> 与 <code>T const&amp;</code>）不会被调用，因为其初始化列表构造函数总是比其非初始化列表构造函数匹配得更好。然而对于 <code>Array&lt;string&gt;</code>，当初始化列表构造函数不可行时（如第二次调用 <code>arr2()</code>），就会调用非初始化列表构造函数。</p>
+<h3 id="c35-仿函数与代理函数">C.3.5 仿函数与代理函数<a class="headerlink" href="#c35-仿函数与代理函数" title="Permanent link">&para;</a></h3>
+<p>前面提到，函数名经过查找、形成初始的重载集合之后，这个集合还会以各种方式被增补。当调用表达式所指代的不是函数而是类类型对象时，就会出现一种有趣的情形：此时重载集合可能获得两处增补。</p>
+<p>第一处增补很直接：任何成员 <code>operator()</code>（即函数调用运算符）都会被加入集合，于是该对象可以像函数一样被调用。带有这种运算符的对象通常称为仿函数（functor）或函数对象（function object）（见 11.1 节，原书第 157 页）。</p>
+<p>第二处增补不那么明显：当某个类类型对象含有到函数指针类型（或函数引用类型）的隐式转换运算符时<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>，重载集合中会被加入一个“哑”函数（dummy function），也就是所谓的<strong>代理函数</strong>（surrogate function）。这个代理函数候选，除了带有与转换函数目标类型中的形参类型相对应的形参之外，还被认为带有一个隐含形参，其类型正是该转换函数所指明的类型。在重载解析中，这个凭空出现的候选与真正的成员函数地位相当，二者直接竞争。用一个例子来说明会清楚得多：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">FuncType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">);</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">IndirectFunctor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="k">operator</span><span class="p">()(</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="k">operator</span><span class="w"> </span><span class="n">FuncType</span><span class="o">*</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">activate</span><span class="p">(</span><span class="n">IndirectFunctor</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">funcObj</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">funcObj</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span><span class="w">   </span><span class="c1">// 错误：二义性</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>调用 <code>funcObj(3, 5)</code> 被当作携带三个实参的调用：<code>funcObj</code>、<code>3</code> 和 <code>5</code>。可行的候选函数包括成员 <code>operator()</code>（它被视为具有 <code>IndirectFunctor const&amp;</code>、<code>double</code> 和 <code>double</code> 三个形参类型），以及一个形参类型为 <code>FuncType*</code>、<code>double</code> 和 <code>int</code> 的代理函数。这个代理函数对隐含形参的匹配更差（因为它需要一次用户定义转换），但对最后一个形参的匹配更好；于是这两个候选无法排出优劣，该调用因而具有二义性。</p>
+<div class="admonition note">
+<p class="admonition-title">注 C.2　「代理函数」与「代理调用函数」</p>
+<p>第 11 章把 surrogate call function 译为「代理调用函数」，而本节原文简称 surrogate function。为避免同一机制在书中出现两个名字，译文将其统一作「代理调用函数」，行文或简称「代理函数」，二者同指。</p>
+</div>
+<p>代理函数处于 C++ 最晦涩的角落之中，实践中极少出现（这倒是件幸事）。</p>
+<h3 id="c36-其他重载语境">C.3.6 其他重载语境<a class="headerlink" href="#c36-其他重载语境" title="Permanent link">&para;</a></h3>
+<p>至此我们讨论的重载，都发生在「调用表达式中该调用哪个函数」这一语境之下。不过，还有少数其他语境也必须做类似的挑选。</p>
+<p>第一种语境出现在需要取某个函数地址的时候。考虑下面的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">numElems</span><span class="p">(</span><span class="n">Matrix</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">      </span><span class="c1">// #1</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">numElems</span><span class="p">(</span><span class="n">Vector</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">      </span><span class="c1">// #2</span>
+
+<span class="p">...</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">funcPtr</span><span class="p">)(</span><span class="n">Vector</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">numElems</span><span class="p">;</span><span class="w">   </span><span class="c1">// 选择 #2</span>
+</code></pre></div>
+<p>这里，名字 <code>numElems</code> 指代一个重载集合，但我们需要的是该集合中某一个函数的地址，而不是发起一次调用。此时重载解析会尝试把所需的函数类型（本例中即 <code>funcPtr</code> 的类型）与各个可用的候选逐一匹配，并从中选出唯一的最佳匹配。与调用表达式不同，这里并没有一份实参列表可供比对，被拿来与候选的形参类型对照的，正是所需的函数类型本身。</p>
+<p>另一种需要重载解析的语境是初始化：此时必须在各个构造函数与各个转换运算符之间做出选择。不幸的是，这个话题充满了微妙之处，远不是一个附录所能涵盖的。不过，一个简单的例子至少能说明重载解析的这一额外侧面：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BigNum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">BigNum</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">               </span><span class="c1">// #1</span>
+<span class="w">    </span><span class="n">BigNum</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w">             </span><span class="c1">// #2</span>
+<span class="w">    </span><span class="n">BigNum</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">   </span><span class="c1">// #3</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">    </span><span class="k">operator</span><span class="w"> </span><span class="kt">double</span><span class="p">();</span><span class="w">            </span><span class="c1">// #4</span>
+<span class="w">    </span><span class="k">operator</span><span class="w"> </span><span class="kt">long</span><span class="p">();</span><span class="w">              </span><span class="c1">// #5</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">initDemo</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">BigNum</span><span class="w"> </span><span class="n">bn1</span><span class="p">(</span><span class="mi">100103</span><span class="p">);</span><span class="w">               </span><span class="c1">// 选择 #1</span>
+<span class="w">  </span><span class="n">BigNum</span><span class="w"> </span><span class="n">bn2</span><span class="p">(</span><span class="s">"7057103224.095764"</span><span class="p">);</span><span class="w">  </span><span class="c1">// 选择 #3</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bn1</span><span class="p">;</span><span class="w">                     </span><span class="c1">// 选择 #5</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>本例中，需要借重载解析来挑选合适的构造函数或转换运算符。具体地说，<code>bn1</code> 的初始化调用第一个构造函数，<code>bn2</code> 的初始化调用第三个构造函数，而 <code>in</code> 的初始化调用 <code>operator long()</code>。在绝大多数情况下，重载规则给出的都是符合直觉的结果。然而，这些规则的细节相当复杂，有些应用恰恰依赖于 C++ 语言这一领域里较为晦涩的角落。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>如果该成员函数是 <code>volatile</code> 的，它也可能是 <code>MyClass volatile&amp;</code> 或 <code>MyClass const volatile&amp;</code> 类型，但这种情况极为罕见。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>注意，只有当 <code>size_t</code> 是 <code>unsigned int</code> 的同义词时，这种二义性才存在。在 <code>size_t</code> 是 <code>unsigned long</code> 同义词的平台上，类型 <code>ptrdiff_t</code> 是 <code>long</code> 的类型别名，因而并不存在二义性，因为内建下标运算符同样要求对下标表达式做一次转换。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>聚合初始化在 C++ 中只适用于聚合类型，也就是数组，或者简单的“类 C”类——它们没有用户提供的构造函数，没有私有或受保护的非静态数据成员，没有基类，也没有虚函数。在 C++14 之前，它们还不能有默认成员初始化器。自 C++17 起，允许有公开基类。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>该转换运算符还必须在「可用」的意义上成立，例如，非 <code>const</code> 的运算符不会为 <code>const</code> 对象考虑。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../appB/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 附录 B　值类别">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                附录 B　值类别
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../appD/" class="md-footer__link md-footer__link--next" aria-label="下一页: 附录 D　标准类型工具">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                附录 D　标准类型工具
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

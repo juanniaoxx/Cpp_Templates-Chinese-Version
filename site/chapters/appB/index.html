@@ -1,0 +1,2169 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/appB/">
+      
+      
+        <link rel="prev" href="../appA/">
+      
+      
+        <link rel="next" href="../appC/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>附录 B 值类别 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#附录-b-值类别" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              附录 B　值类别
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#b1-传统的左值与右值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1 传统的左值与右值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B.1 传统的左值与右值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b11-左值到右值的转换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1.1 左值到右值的转换
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b2-c11-以来的值类别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2 C++11 以来的值类别
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B.2 C++11 以来的值类别">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b21-临时物化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2.1 临时物化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b3-用-decltype-检查值类别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.3 用 decltype 检查值类别
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b4-引用类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.4 引用类型
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#b1-传统的左值与右值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1 传统的左值与右值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B.1 传统的左值与右值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b11-左值到右值的转换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.1.1 左值到右值的转换
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b2-c11-以来的值类别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2 C++11 以来的值类别
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="B.2 C++11 以来的值类别">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#b21-临时物化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.2.1 临时物化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b3-用-decltype-检查值类别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.3 用 decltype 检查值类别
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b4-引用类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B.4 引用类型
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="附录-b-值类别">附录 B　值类别<a class="headerlink" href="#附录-b-值类别" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Appendix B · Value Categories</div>
+
+<div class="chap-meta"><span>约 3878 字</span><span>阅读约 9 分钟</span><span>图 1</span></div>
+
+<blockquote>
+<p>原书章节：附录 B Value Categories（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本附录导读</p>
+<p>本附录梳理 C++ 的值类别与引用类型：</p>
+<ol>
+<li><strong>传统左值与右值</strong>：B.1 回顾 C++11 之前的左值/右值区分，以及左值到右值的转换（B.1.1）。</li>
+<li><strong>C++11 起的值类别</strong>：B.2 介绍左值、纯右值、将亡值的分类，以及临时对象的具体化（B.2.1）。</li>
+<li><strong>用 decltype 检查</strong>：B.3 说明如何用 decltype 判断表达式的值类别。</li>
+<li><strong>引用类型</strong>：B.4 归纳左值引用、右值引用与转发引用的关系。</li>
+</ol>
+</div>
+<p>表达式是 C++ 语言的基石，是这门语言表达计算的主要机制。每个表达式都有类型，类型描述该表达式的计算所产生值的<strong>静态类型</strong>（static type）。表达式 <code>7</code> 的类型是 <code>int</code>，表达式 <code>5 + 2</code> 亦然；若 <code>x</code> 是 <code>int</code> 类型的变量，表达式 <code>x</code> 亦然。每个表达式还都有<strong>值类别</strong>（value category），它描述该值是如何形成的，并影响表达式的行为。</p>
+<h2 id="b1-传统的左值与右值">B.1 传统的左值与右值<a class="headerlink" href="#b1-传统的左值与右值" title="Permanent link">&para;</a></h2>
+<p>历史上只存在两个值类别：左值和右值。<strong>左值</strong>（lvalue）是指代存储于内存或机器寄存器中的实际值的表达式，例如 <code>x</code> 是变量名时的表达式 <code>x</code>。这些表达式可以是可修改的，从而允许更新所存储的值。例如，若 <code>x</code> 是 <code>int</code> 类型的变量，下面的赋值会把 <code>x</code> 的值替换为 7：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+</code></pre></div>
+<p>左值这个术语源自这类表达式在赋值中可以扮演的角色：字母“l”代表“左侧”（left-hand side），因为（在历史上的 C 中）只有左值才能出现在赋值的左侧。反过来，右值（其中“r”代表“右侧”，right-hand side）只能出现在赋值表达式的右侧。</p>
+<p>然而，C 于 1989 年被标准化时，情况有了变化：<code>int const</code> 虽然仍是存储于内存中的值，却不能出现在赋值的左侧：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">   </span><span class="c1">// x 是不可修改的左值</span>
+<span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span><span class="w">         </span><span class="c1">// 错误：左侧需要可修改的左值</span>
+</code></pre></div>
+<p>C++ 又把情况改得更远：类类型的右值可以出现在赋值的左侧。这类赋值实际上是对该类相应赋值运算符的函数调用，而不是对标量类型的那种“简单”赋值，因此它们遵循成员函数调用的（另一套）规则。</p>
+<p>由于上述种种变化，现在有时说左值代表“可定位的值”（localizable value）。指代变量的表达式并不是唯一的一类左值表达式。另一类左值表达式包括指针解引用运算（如 <code>*p</code>），它指代指针所引用地址上存储的值；以及指代某个类对象成员的表达式（如 <code>p-&gt;data</code>）。甚至，调用那些返回以 <code>&amp;</code> 声明的“传统”左值引用类型的函数，得到的也是左值。例如（详见 B.4 节，原书第 679 页）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="n">v</span><span class="p">.</span><span class="n">front</span><span class="p">()</span><span class="w">   </span><span class="c1">// 产生一个左值，因为返回类型是左值引用</span>
+</code></pre></div>
+<p>也许令人意外的是，字符串字面量也是（不可修改的）左值。</p>
+<p><strong>右值</strong>（rvalue）是纯粹的数学值（如 <code>7</code> 或字符 <code>'a'</code>），它们不一定有任何关联的存储；它们为计算而存在，一旦用过便不能再被引用。具体地说，除字符串字面量之外的任何字面量值（如 <code>7</code>、<code>'a'</code>、<code>true</code>、<code>nullptr</code>）都是右值；许多内建算术运算的结果（如 <code>x</code> 为整数类型时的 <code>x + 5</code>），以及按值返回结果的函数调用，也都是右值。也就是说，所有<strong>临时量</strong>（temporaries）都是右值。（不过，指代它们的具名引用不在此列。）</p>
+<h3 id="b11-左值到右值的转换">B.1.1 左值到右值的转换<a class="headerlink" href="#b11-左值到右值的转换" title="Permanent link">&para;</a></h3>
+<p>由于转瞬即逝的本性，右值必然被限制在（“简单”）赋值的右侧：赋值 <code>7 = 8</code> 毫无意义，因为数学上的 7 不允许被重新定义。另一方面，左值看起来没有同样的限制：当 <code>x</code> 与 <code>y</code> 是类型兼容的变量时，完全可以写出赋值 <code>x = y</code>，尽管表达式 <code>x</code> 与 <code>y</code> 都是左值。</p>
+<p>赋值 <code>x = y</code> 之所以可行，是因为右侧的表达式 <code>y</code> 经历了一次隐式转换，称为<strong>左值到右值的转换</strong>（lvalue-to-rvalue conversion）。顾名思义，左值到右值的转换接受一个左值，从该左值关联的存储或寄存器中读取，从而产生一个同类型的右值。因此这个转换完成两件事：第一，它保证左值可以用在任何期望右值的地方（如赋值的右侧，或 <code>x + y</code> 这样的数学表达式）；第二，它指明程序中编译器（在做优化之前）可以在哪里发出“加载”（load）指令，从内存读取一个值。</p>
+<h2 id="b2-c11-以来的值类别">B.2 C++11 以来的值类别<a class="headerlink" href="#b2-c11-以来的值类别" title="Permanent link">&para;</a></h2>
+<p>C++11 为支持<strong>移动语义</strong>（move semantics）而引入右值引用时，把表达式划分为左值与右值的传统做法已不足以描述 C++11 的全部语言行为。因此 C++ 标准化委员会重新设计了值类别体系，它以三个核心类别和两个复合类别为基础（如图 B.1 所示）。核心类别是：左值、<strong>纯右值</strong>（prvalue，“pure rvalue”）和<strong>将亡值</strong>（xvalue）。复合类别是：<strong>泛左值</strong>（glvalue，“generalized lvalue”，即左值与将亡值的并集）和右值（将亡值与纯右值的并集）。</p>
+<p>注意，所有表达式仍然非左值即右值，只是“右值”这一类别现在被进一步细分了。</p>
+<figure class="book-figure">
+  <img class="zoomable" src="../../images/appB/fig-B-1.png" alt="图 B.1 C++11 以来的值类别。" loading="lazy" decoding="async">
+  <figcaption>图 B.1　C++11 以来的值类别。</figcaption>
+</figure>
+
+<p>这套 C++11 的分类体系一直沿用至今，不过 C++17 对这些类别的刻画作了如下重新表述：</p>
+<ul>
+<li>
+<p>泛左值是这样的表达式：对它的求值确定了某个对象、位域或函数的身份（identity），即一个有存储的实体。</p>
+</li>
+<li>
+<p>纯右值是这样的表达式：对它的求值初始化某个对象或位域，或者计算某个运算符操作数的值。</p>
+</li>
+<li>
+<p>将亡值是这样的泛左值：它指代一个其资源可以被复用的对象或位域（通常是因为它即将“过期”——xvalue 中的“x”最初就来自“eXpiring value”）。</p>
+</li>
+<li>
+<p>左值就是不是将亡值的泛左值。</p>
+</li>
+<li>
+<p>右值就是要么是纯右值、要么是将亡值的表达式。</p>
+</li>
+</ul>
+<p>注意，在 C++17 中（在某种程度上，C++11 与 C++14 也是如此），泛左值与纯右值的二分可以说比传统的左值与右值之分更为根本。</p>
+<p>尽管上面描述的是 C++17 引入的刻画，但这些描述同样适用于 C++11 与 C++14（先前的描述与它们等价，只是更难推理）。</p>
+<p>除位域之外，泛左值产生的实体都有地址。该地址可能是某个更大的外围对象的子对象的地址。在基类子对象的情形下，该泛左值（表达式）的类型称为它的<strong>静态类型</strong>（static type），而该基类所属的最派生对象的类型称为该泛左值的<strong>动态类型</strong>（dynamic type）。如果该泛左值产生的不是基类子对象，那么它的静态类型与动态类型相同（即该表达式的类型）。</p>
+<p>左值的例子有：</p>
+<ul>
+<li>
+<p>指代变量或函数的表达式</p>
+</li>
+<li>
+<p>内建一元 <code>*</code> 运算符的应用（“指针间接访问”）</p>
+</li>
+<li>
+<p>仅仅是字符串字面量的表达式</p>
+</li>
+<li>
+<p>返回类型为左值引用的函数调用</p>
+</li>
+</ul>
+<p>纯右值的例子有：</p>
+<ul>
+<li>
+<p>由不是字符串字面量的字面量、或用户定义的字面量构成的表达式<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+</li>
+<li>
+<p>内建一元 <code>&amp;</code> 运算符的应用（即取某个表达式的地址）</p>
+</li>
+<li>
+<p>内建算术运算符的应用</p>
+</li>
+<li>
+<p>返回类型不是引用类型的函数调用</p>
+</li>
+<li>
+<p>lambda 表达式</p>
+</li>
+</ul>
+<p>将亡值的例子有：</p>
+<ul>
+<li>
+<p>返回类型为指向对象类型的右值引用的函数调用（如 <code>std::move()</code>）</p>
+</li>
+<li>
+<p>到对象类型的右值引用的类型转换</p>
+</li>
+</ul>
+<p>注意，指向函数类型的右值引用产生的是左值，而不是将亡值。</p>
+<p>值得强调的是，泛左值、纯右值、将亡值等等都是表达式，而不是值<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>，也不是实体。例如，变量不是左值，尽管指代某个变量的表达式是左值：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">   </span><span class="c1">// 这里的 x 是变量，不是左值。3 是初始化变量 x 的纯右值。</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">   </span><span class="c1">// 这里的 x 是左值。对该左值表达式的求值并不产生值 3，</span>
+<span class="w">             </span><span class="c1">// 而是指代一个含值 3 的对象。该左值随后被转换为纯右值，</span>
+<span class="w">             </span><span class="c1">// 正是它初始化了 y。</span>
+</code></pre></div>
+<h3 id="b21-临时物化">B.2.1 临时物化<a class="headerlink" href="#b21-临时物化" title="Permanent link">&para;</a></h3>
+<p>前面提到，左值常常要经历左值到右值的转换<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>，因为纯右值才是初始化对象（或为大多数内建运算符提供操作数）的那类表达式。</p>
+<p>在 C++17 中，存在一个与之对偶的转换，称为<strong>临时物化</strong>（temporary materialization）（其实完全可以把它叫作“纯右值到将亡值的转换”）：只要纯右值合法地出现在期望泛左值（其中包含将亡值这种情形）的位置，就会创建一个临时对象并用该纯右值初始化它（回忆一下，纯右值首先是“用于初始化的值”），随后该纯右值被替换为一个指代该临时对象的将亡值。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
+</code></pre></div>
+<p>本例中的 <code>f()</code> 有一个引用形参，因此它期望一个泛左值实参。然而表达式 <code>3</code> 是纯右值。于是“临时物化”规则开始起作用，表达式 <code>3</code> 被“转换”为一个将亡值，指代以值 3 初始化的临时对象。更一般地说，在下列情形中会物化出一个临时对象，以便用纯右值来初始化它：</p>
+<ul>
+<li>
+<p>纯右值绑定到引用（如上面那次调用 <code>f(3)</code>）。</p>
+</li>
+<li>
+<p>访问某个类纯右值的成员。</p>
+</li>
+<li>
+<p>对数组纯右值做下标运算。</p>
+</li>
+<li>
+<p>数组纯右值转换为指向其首元素的指针（即数组退化）。</p>
+</li>
+<li>
+<p>纯右值出现在花括号初始化器列表中，为某个类型 <code>X</code> 初始化一个 <code>std::initializer_list&lt;X&gt;</code> 类型的对象。</p>
+</li>
+<li>
+<p>对纯右值应用 <code>sizeof</code> 或 <code>typeid</code> 运算符。</p>
+</li>
+<li>
+<p>纯右值是形如 <code>expr;</code> 的语句中的顶层表达式，或者某个表达式被转换为 <code>void</code>。</p>
+</li>
+</ul>
+<p>因此，在 C++17 中，由纯右值初始化的对象总是由上下文决定；结果是，只有在确实需要时才会创建临时对象。在 C++17 之前，纯右值（尤其是类类型的纯右值）总是意味着一个临时对象。这些临时对象的拷贝此后可以选择被省略，但编译器仍须检查拷贝操作在语义上的大部分约束（例如，拷贝构造函数可能必须可调用）。下面的例子展示了 C++17 修订这些规则带来的一个后果：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">N</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="n">N</span><span class="p">();</span>
+<span class="w">  </span><span class="n">N</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span><span class="w">   </span><span class="c1">// 这个类既不可拷贝……</span>
+<span class="w">  </span><span class="n">N</span><span class="p">(</span><span class="n">N</span><span class="o">&amp;&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span><span class="w">        </span><span class="c1">// ……也不可移动</span>
+<span class="p">};</span>
+
+<span class="n">N</span><span class="w"> </span><span class="nf">make_N</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">N</span><span class="p">{};</span><span class="w">   </span><span class="c1">// 在 C++17 之前总会创建一个概念上的临时对象。</span>
+<span class="p">}</span><span class="w">               </span><span class="c1">// 在 C++17 中，此处不创建任何临时对象。</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_N</span><span class="p">();</span><span class="w">   </span><span class="c1">// C++17 之前是错误，因为该纯右值需要一次概念上的拷贝。</span>
+<span class="w">                     </span><span class="c1">// 自 C++17 起没问题，因为 n 直接由该纯右值初始化。</span>
+</code></pre></div>
+<p>在 C++17 之前，纯右值 <code>N{}</code> 会产生一个 <code>N</code> 类型的临时对象，但允许编译器省略对该临时对象的拷贝与移动（实践中编译器总是这样做）。在这个例子里，这意味着调用 <code>make_N()</code> 得到的临时结果可以直接构造在 <code>n</code> 的存储中，不需要任何拷贝或移动操作。遗憾的是，C++17 之前的编译器仍须检查拷贝或移动操作能够成立，而本例中这不可能，因为 <code>N</code> 的拷贝构造函数被删除了（也不会生成移动构造函数）。因此，C++11 与 C++14 编译器必须对本例报错。</p>
+<p>在 C++17 中，纯右值 <code>N{}</code> 本身并不产生临时对象，而是初始化一个由上下文决定的对象：在例子中，该对象就是 <code>n</code> 所指代的那个。任何拷贝或移动操作都根本不会被考虑（这不是优化，而是语言保证），因此这段代码在 C++17 中是合法的。</p>
+<p>最后看一个例子，它展示了多种值类别的情形：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">X</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+<span class="n">X</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="n">X</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">X</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span><span class="w">   </span><span class="c1">// 接受任何值类别的表达式</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">X</span><span class="o">&amp;&amp;</span><span class="p">);</span><span class="w">        </span><span class="c1">// 只接受纯右值和将亡值，但对它们而言是比上一声明更好的匹配</span>
+
+<span class="n">f</span><span class="p">(</span><span class="n">v</span><span class="p">);</span><span class="w">               </span><span class="c1">// 把可修改的左值传给第一个 f()</span>
+<span class="n">f</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">               </span><span class="c1">// 把不可修改的左值传给第一个 f()</span>
+<span class="n">f</span><span class="p">(</span><span class="n">X</span><span class="p">());</span><span class="w">             </span><span class="c1">// 把纯右值（自 C++17 起物化为将亡值）传给第二个 f()</span>
+<span class="n">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">v</span><span class="p">));</span><span class="w">    </span><span class="c1">// 把将亡值传给第二个 f()</span>
+</code></pre></div>
+<h2 id="b3-用-decltype-检查值类别">B.3 用 <code>decltype</code> 检查值类别<a class="headerlink" href="#b3-用-decltype-检查值类别" title="Permanent link">&para;</a></h2>
+<p>借助关键字 <code>decltype</code>（C++11 引入），可以检查任意 C++ 表达式的值类别。对任意表达式 <code>x</code>，<code>decltype((x))</code>（注意这里是双括号）得到：</p>
+<ul>
+<li>
+<p>若 <code>x</code> 是纯右值，则为 <code>x</code> 的类型本身（记作 type）</p>
+</li>
+<li>
+<p>若 <code>x</code> 是左值，则为 type<code>&amp;</code>，即该类型加一个 <code>&amp;</code></p>
+</li>
+<li>
+<p>若 <code>x</code> 是将亡值，则为 type<code>&amp;&amp;</code>，即该类型加一个 <code>&amp;&amp;</code></p>
+</li>
+</ul>
+<p><code>decltype((x))</code> 中的双括号是必要的：当表达式 <code>x</code> 确实命名某个实体时，只有加上双括号才能避免得到该具名实体的声明类型（在其他情形下，这对括号没有影响）。例如，若表达式 <code>x</code> 只是一个名为 <code>v</code> 的变量，那么不带括号的写法就成了 <code>decltype(v)</code>，它给出变量 <code>v</code> 的类型，而不是反映指代该变量的表达式 <code>x</code> 的值类别的类型。</p>
+<p>因此，对任意表达式 <code>e</code>，借助类型萃取可以如下检查它的值类别：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_lvalue_reference</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">((</span><span class="n">e</span><span class="p">))</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"expression is lvalue</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_rvalue_reference</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">((</span><span class="n">e</span><span class="p">))</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"expression is xvalue</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"expression is prvalue</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>详见 15.10.2 节（原书第 298 页）。</p>
+<h2 id="b4-引用类型">B.4 引用类型<a class="headerlink" href="#b4-引用类型" title="Permanent link">&para;</a></h2>
+<p>C++ 中的<strong>引用类型</strong>（reference type），例如 <code>int&amp;</code>，与值类别有两个重要的相互作用。第一个是，引用可能限制它能绑定的表达式的值类别。例如，<code>int&amp;</code> 类型的非 <code>const</code> 左值引用只能用 <code>int</code> 类型的左值表达式初始化。类似地，<code>int&amp;&amp;</code> 类型的右值引用只能用 <code>int</code> 类型的右值表达式初始化。</p>
+<p>值类别与引用相互作用的第二个方面涉及函数的返回类型：把引用类型用作返回类型，会影响调用该函数所得结果的值类别。具体来说：</p>
+<ul>
+<li>
+<p>返回类型为左值引用的函数调用产生左值。</p>
+</li>
+<li>
+<p>返回类型为指向对象类型的右值引用的函数调用产生将亡值（指向函数类型的右值引用总是产生左值）。</p>
+</li>
+<li>
+<p>返回非引用类型的函数调用产生纯右值。</p>
+</li>
+</ul>
+<p>下面的例子演示引用类型与值类别之间的相互作用。设有：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="o">&amp;</span><span class="w">  </span><span class="nf">lvalue</span><span class="p">();</span>
+<span class="kt">int</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nf">xvalue</span><span class="p">();</span>
+<span class="kt">int</span><span class="w">   </span><span class="nf">prvalue</span><span class="p">();</span>
+</code></pre></div>
+<p>那么给定表达式的值类别与类型都可以通过 <code>decltype</code> 确定。如 15.10.2 节（原书第 298 页）所述，它用引用类型来描述表达式何时是左值或将亡值：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">is_same_v</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">lvalue</span><span class="p">()),</span><span class="w">  </span><span class="kt">int</span><span class="o">&amp;&gt;</span><span class="w">    </span><span class="c1">// 为真，因为结果是左值</span>
+<span class="n">std</span><span class="o">::</span><span class="n">is_same_v</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">xvalue</span><span class="p">()),</span><span class="w">  </span><span class="kt">int</span><span class="o">&amp;&amp;&gt;</span><span class="w">   </span><span class="c1">// 为真，因为结果是将亡值</span>
+<span class="n">std</span><span class="o">::</span><span class="n">is_same_v</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">prvalue</span><span class="p">()),</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w">     </span><span class="c1">// 为真，因为结果是纯右值</span>
+</code></pre></div>
+<p>因此，下列调用是可能的：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">lref1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lvalue</span><span class="p">();</span><span class="w">    </span><span class="c1">// 可以：左值引用可以绑定到左值</span>
+<span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">lref3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prvalue</span><span class="p">();</span><span class="w">   </span><span class="c1">// 错误：左值引用不能绑定到纯右值</span>
+<span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">lref2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xvalue</span><span class="p">();</span><span class="w">    </span><span class="c1">// 错误：左值引用不能绑定到将亡值</span>
+
+<span class="kt">int</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rref1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lvalue</span><span class="p">();</span><span class="w">   </span><span class="c1">// 错误：右值引用不能绑定到左值</span>
+<span class="kt">int</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rref2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prvalue</span><span class="p">();</span><span class="w">  </span><span class="c1">// 可以：右值引用可以绑定到纯右值</span>
+<span class="kt">int</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rref3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xvalue</span><span class="p">();</span><span class="w">   </span><span class="c1">// 可以：右值引用可以绑定到将亡值</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 B.1　“将亡值”这个译名</p>
+<p>xvalue 中的字母“x”源自 eXpiring value，意为“即将过期的值”。中文文献也有把它译作“消亡值”的，本书统一作“将亡值”，与第 6 章保持一致。</p>
+</div>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>用户定义的字面量可能产生左值，也可能产生右值，取决于相关联的字面量运算符的返回类型。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>不幸的是，这意味着这些术语都是误称。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>在 C++11 的值类别体系中，更准确的说法是“泛左值到纯右值的转换”，但传统说法仍然更为常用。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../appA/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 附录 A　单一定义规则">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                附录 A　单一定义规则
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../appC/" class="md-footer__link md-footer__link--next" aria-label="下一页: 附录 C　重载解析">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                附录 C　重载解析
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

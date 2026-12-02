@@ -1,0 +1,2652 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch23/">
+      
+      
+        <link rel="prev" href="../ch22/">
+      
+      
+        <link rel="next" href="../ch24/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 23 章 元编程 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第23章-元编程" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 23 章　元编程
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#231-现代-c-元编程的现状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1 现代 C++ 元编程的现状
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23.1 现代 C++ 元编程的现状">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2311-值元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.1 值元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2312-类型元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.2 类型元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2313-混合元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.3 混合元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2314-针对单位类型的混合元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.4 针对单位类型的混合元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#232-反射式元编程的维度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.2 反射式元编程的维度
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#233-递归实例化的代价" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.3 递归实例化的代价
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23.3 递归实例化的代价">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2331-跟踪全部实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.3.1 跟踪全部实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#234-计算完备性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.4 计算完备性
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#235-递归实例化与递归模板实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.5 递归实例化与递归模板实参
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#236-枚举值与静态常量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.6 枚举值与静态常量
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#237-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.7 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#231-现代-c-元编程的现状" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1 现代 C++ 元编程的现状
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23.1 现代 C++ 元编程的现状">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2311-值元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.1 值元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2312-类型元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.2 类型元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2313-混合元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.3 混合元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2314-针对单位类型的混合元编程" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.1.4 针对单位类型的混合元编程
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#232-反射式元编程的维度" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.2 反射式元编程的维度
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#233-递归实例化的代价" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.3 递归实例化的代价
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="23.3 递归实例化的代价">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2331-跟踪全部实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.3.1 跟踪全部实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#234-计算完备性" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.4 计算完备性
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#235-递归实例化与递归模板实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.5 递归实例化与递归模板实参
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#236-枚举值与静态常量" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.6 枚举值与静态常量
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#237-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        23.7 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第23章-元编程">第 23 章　元编程<a class="headerlink" href="#第23章-元编程" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 23 · Metaprogramming</div>
+
+<div class="chap-meta"><span>约 7595 字</span><span>阅读约 18 分钟</span><span>表 1</span></div>
+
+<blockquote>
+<p>原书章节：第 23 章 Metaprogramming（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章讨论模板元编程的现状与代价：</p>
+<ol>
+<li><strong>现代元编程</strong>：23.1 分别介绍值元编程、类型元编程、混合元编程，以及用于单位类型的混合元编程。</li>
+<li><strong>反射式元编程的维度</strong>：23.2 讨论反射元编程的分类与维度。</li>
+<li><strong>递归实例化的代价</strong>：23.3 分析实例化的编译期开销，并介绍跟踪所有实例化的工具。</li>
+<li><strong>计算完备性</strong>：23.4–23.5 讨论模板元编程的计算能力，以及递归实例化与递归模板的区别。</li>
+<li><strong>枚举值与静态常量</strong>：23.6 比较两种在编译期保存值的方式。</li>
+</ol>
+</div>
+<p><strong>元编程</strong>（metaprogramming）就是“编写程序来编程”（programming a program）。换句话说，我们写出一些代码，交给编程系统去执行，由它生成新的代码，而这些新代码所实现的，正是我们真正想要的功能。通常，元编程这个词还暗含一种自反的属性：元编程组件本身就是它为之生成那一小段代码的那个程序的一部分（也就是说，那是该程序中额外的一段，或者与之不同的一段）。</p>
+<p>元编程为什么值得采用？与大多数其他编程技术一样，目标是以更少的代价获得更多的功能；而这里的代价，可以用代码规模、维护成本等来度量。元编程的特点在于：某些用户自定义的计算发生在<strong>翻译期</strong>（translation time）。它背后的动机往往是性能（在翻译期算出来的东西，常常可以被彻底优化掉），或者是接口上的简洁（一个元程序，通常比它展开之后的样子要短），也可能两者兼有。</p>
+<p>元编程常常依赖<strong>萃取</strong>（trait）与<strong>类型函数</strong>（type function）这两个概念，而它们正是第 19 章所展开的内容。因此我们建议：先熟悉那一章，再来深入本章。</p>
+<h2 id="231-现代-c-元编程的现状">23.1 现代 C++ 元编程的现状<a class="headerlink" href="#231-现代-c-元编程的现状" title="Permanent link">&para;</a></h2>
+<p>C++ 的元编程技术是逐步演进而来的（本章末尾的后记（Afternotes）梳理了这一领域的若干里程碑）。下面我们来讨论现代 C++ 中常用的各种元编程方式，并把它们归入不同的类别。</p>
+<h3 id="2311-值元编程">23.1.1 值元编程<a class="headerlink" href="#2311-值元编程" title="Permanent link">&para;</a></h3>
+<p>在本书第 1 版中，我们能用的只有最初的 C++ 标准所引入的那些特性（该标准出版于 1998 年，2003 年又做了少量修正）。在那个世界里，要把简单的编译期（“元”）计算组合出来，是件不大不小的难事。因此，本章有相当大的一部分篇幅都花在了这件事上；其中一个相当高级的例子，利用递归的模板实例化，在编译期算出一个整数值的平方根。正如 8.2 节（原书第 125 页）所介绍的，C++11、尤其是 C++14 通过引入 <code>constexpr</code> 函数，把这一难题的大部分都消解掉了。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>例如，自 C++14 起，一个在编译期计算平方根的函数可以轻松地写成下面这样：</p>
+<p><em>meta/sqrtconstexpr.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// 把 x 与其平方根相等的情形当作特殊情形处理，以简化</span>
+<span class="w">  </span><span class="c1">// 对较大的 x 的迭代终止条件：</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 反复判定 x 的平方根位于 [lo, hi] 区间的哪一半，</span>
+<span class="w">  </span><span class="c1">// 直到区间缩小到只剩一个值为止：</span>
+<span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">hi</span><span class="o">+</span><span class="n">lo</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">midSquared</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="o">*</span><span class="n">mid</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">lo</span><span class="o">+</span><span class="mi">1</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">hi</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">midSquared</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// mid 必定就是平方根：</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 在较高/较低的那一半区间上继续：</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">midSquared</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">lo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">hi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>该算法反复把一个已知含有 <code>x</code> 的平方根的区间折半，以此来搜寻答案（0 和 1 的平方根被当作特殊情形处理，目的只是让收敛判据保持简单）。这个 <code>sqrt()</code> 函数既可以在编译期求值，也可以在运行期求值：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">static_assert</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">);</span><span class="w">  </span><span class="c1">// OK（在编译期求值）</span>
+<span class="k">static_assert</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">);</span><span class="w">  </span><span class="c1">// OK（在编译期求值）</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arr</span><span class="p">;</span><span class="w">   </span><span class="c1">// 声明含 7 个元素的数组（编译期）</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">53478</span><span class="p">;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w">      </span><span class="c1">// 打印 231（在运行期求值）</span>
+</code></pre></div>
+<p>这个函数的实现，在运行期未必是最高效的（在运行期，利用机器的某些特性往往能带来收益），但由于它的目的在于完成编译期的计算，绝对的效率并不如可移植性那样重要。请注意，在这个平方根示例里看不到任何高级的“模板魔法”，用到的只是普通的函数模板实参推导。这段代码是“纯 C++”，读起来并不特别费力。</p>
+<p>像上面这样进行的<strong>值元编程</strong>（value metaprogramming，即对编译期值的计算进行编程）偶尔会相当有用；不过，现代 C++（比如说 C++14 与 C++17）还能进行另外两类元编程：<strong>类型元编程</strong>（type metaprogramming）与<strong>混合元编程</strong>（hybrid metaprogramming）。</p>
+<h3 id="2312-类型元编程">23.1.2 类型元编程<a class="headerlink" href="#2312-类型元编程" title="Permanent link">&para;</a></h3>
+<p>在第 19 章讨论某些萃取模板时，我们已经遇到过一种类型计算的形式：那些模板以一个类型作为输入，并由此产生出一个新的类型。例如，我们的 <code>RemoveReferenceT</code> 类模板计算的是一个引用类型底层的那个类型。不过，第 19 章里展开的那些例子，所做的类型运算都还相当初等。而依靠递归的模板实例化——这是基于模板的元编程的一大支柱——我们就能完成复杂得多的类型计算。</p>
+<p>考虑下面这个小例子：</p>
+<p><em>meta/removeallextents.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 主模板：一般情况下，我们原样返回给定的类型：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">RemoveAllExtentsT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 针对数组类型（有界与无界）的偏特化：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">SZ</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">RemoveAllExtentsT</span><span class="o">&lt;</span><span class="n">T</span><span class="p">[</span><span class="n">SZ</span><span class="p">]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">RemoveAllExtentsT</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">RemoveAllExtentsT</span><span class="o">&lt;</span><span class="n">T</span><span class="p">[]</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">RemoveAllExtentsT</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">RemoveAllExtents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">RemoveAllExtentsT</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>这里的 <code>RemoveAllExtents</code> 是一个<strong>类型元函数</strong>（type metafunction，即产生结果类型的一种计算装置），它会从一个类型中去掉任意多层顶层的“数组层”。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> 你可以这样使用它：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">RemoveAllExtents</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">[]</span><span class="o">&gt;</span><span class="w">       </span><span class="c1">// 得到 int</span>
+<span class="n">RemoveAllExtents</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">[</span><span class="mi">5</span><span class="p">][</span><span class="mi">10</span><span class="p">]</span><span class="o">&gt;</span><span class="w">  </span><span class="c1">// 得到 int</span>
+<span class="n">RemoveAllExtents</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">[][</span><span class="mi">10</span><span class="p">]</span><span class="o">&gt;</span><span class="w">   </span><span class="c1">// 得到 int</span>
+<span class="n">RemoveAllExtents</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">(</span><span class="o">*</span><span class="p">)[</span><span class="mi">5</span><span class="p">]</span><span class="o">&gt;</span><span class="w">   </span><span class="c1">// 得到 int(*)[5]</span>
+</code></pre></div>
+<p>这个元函数之所以能完成任务，靠的是这样一点：凡是顶层为数组的情形，都会选中与之匹配的那条偏特化，而这条偏特化又递归地去“调用”元函数自身。</p>
+<p>假如我们手上能用的只有标量值，那么以值来计算的能力将会极为有限。幸运的是，几乎任何一门编程语言都至少有一种“值的容器”构造，它能把该语言的能力大幅放大（而且大多数语言还提供多种容器，例如数组/向量、哈希表等）。类型元编程也是如此：增加一种“类型的容器”构造，会极大地提升这门技艺的适用范围。幸运的是，现代 C++ 包含了能够开发出此类容器的机制。第 24 章将详细展开一个 <code>Typelist&lt;...&gt;</code> 类模板，它正是这样一种类型的容器。</p>
+<h3 id="2313-混合元编程">23.1.3 混合元编程<a class="headerlink" href="#2313-混合元编程" title="Permanent link">&para;</a></h3>
+<p>借助值元编程与类型元编程，我们可以在编译期算出值与类型。然而，我们最终关心的毕竟是运行期的效果，因此我们会在运行期的代码中、在需要类型与常量的地方使用这些元程序。不过，元编程能做的还不止于此：我们可以在编译期以编程的方式，把一些具有运行期效果的代码片段拼装起来。我们把这种做法称为<strong>混合元编程</strong>（hybrid metaprogramming）。</p>
+<p>为了说明这一原理，我们先从一个简单的例子入手：计算两个 <code>std::array</code> 值的点积。回忆一下，<code>std::array</code> 是一个长度固定的容器模板，它的声明如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">array</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>其中 <code>N</code> 表示数组中（类型为 <code>T</code> 的）元素个数。给定同一数组类型的两个对象，它们的点积可以像下面这样计算：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">dotProduct</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">T</span><span class="w"> </span><span class="n">result</span><span class="p">{};</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">&lt;</span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">*</span><span class="n">y</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>直截了当地去编译这个 <code>for</code> 循环，编译器会生成一些分支指令；在某些机器上，与直线式地执行下面这些语句相比，这些分支会带来一些额外开销：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">y</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+<span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="n">y</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="n">result</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="o">*</span><span class="n">y</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>幸运的是，现代编译器会把循环优化成对目标平台最有效的形式。不过，为了讨论的方便，我们不妨把 <code>dotProduct()</code> 的实现改写成一种绕开循环的写法：<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">DotProductT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="w">  </span><span class="o">+</span><span class="w">  </span><span class="n">DotProduct</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">result</span><span class="p">(</span><span class="n">a</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="n">b</span><span class="o">+</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 作为终止条件的偏特化</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">DotProductT</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kr">inline</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="n">T</span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">T</span><span class="p">{};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">dotProduct</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span>
+<span class="w">                </span><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">DotProductT</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;::</span><span class="n">result</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="n">begin</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这个新实现把工作委托给一个类模板 <code>DotProductT</code>。这样一来，我们就能在递归模板实例化的同时，借助类模板偏特化来终止递归。请注意，<code>DotProductT</code> 的每个实例化，都产生“点积中的一项”与“数组其余分量的点积”之和。因此，对于类型 <code>std::array&lt;T,N&gt;</code> 的值，总共会产生 <code>N</code> 个主模板的实例，外加一个作为终止条件的偏特化的实例。要让这一实现真正高效，编译器必须把每一次对静态成员函数 <code>result()</code> 的调用都内联展开，这一点至关重要。幸运的是，只要开启哪怕中等程度的编译器优化，通常就能做到这一点。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>关于这段代码，核心的观察在于：它把两种计算融合在了一起——一种是决定代码整体结构的编译期计算（在这里通过递归模板实例化实现），另一种是决定具体运行期效果的运行期计算（调用 <code>result()</code>）。</p>
+<p>我们前面说过，只要有了“类型的容器”，类型元编程的能力就会大大增强。我们也已经看到，在混合元编程里，定长数组类型同样可以派上用场。尽管如此，混合元编程真正的“英雄容器”还是<strong>元组</strong>（tuple）。元组是一个值的序列，其中每个值都可以有自己选定的类型。C++ 标准库包含一个支持这一概念的 <code>std::tuple</code> 类模板。例如，</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">tuple</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">tVal</span><span class="p">{</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="s">"Answer"</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">};</span>
+</code></pre></div>
+<p>定义了一个变量 <code>tVal</code>，它聚合了三个值，类型依次为 <code>int</code>、<code>std::string</code> 和 <code>bool</code>（就是这个特定顺序）。由于类元组容器对现代 C++ 编程有着极其重要的意义，我们在第 25 章详细开发一个这样的容器。上面 <code>tVal</code> 的类型，非常类似于一个简单的 <code>struct</code> 类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">MyTriple</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">v1</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">v2</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">v3</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>既然在 <code>std::array</code> 与 <code>std::tuple</code> 中，我们已经分别拥有了数组类型与（简单的）<code>struct</code> 类型的灵活对应物，那么自然要问：对于简单的 <code>union</code> 类型，是否也存在一个对混合计算有用的对应物呢？答案是“有”。C++ 标准库在 C++17 中为此引入了 <code>std::variant</code> 模板，我们将在第 26 章开发一个类似的组件。</p>
+<p>由于 <code>std::tuple</code> 与 <code>std::variant</code> 和 <code>struct</code> 类型一样，都属于<strong>异质类型</strong>（heterogeneous type），因此使用这类类型的混合元编程，有时就被称为<strong>异质元编程</strong>（heterogeneous metaprogramming）。</p>
+<h3 id="2314-针对单位类型的混合元编程">23.1.4 针对单位类型的混合元编程<a class="headerlink" href="#2314-针对单位类型的混合元编程" title="Permanent link">&para;</a></h3>
+<p>另一个能展示混合计算威力的例子，是那些能够对不同单位类型的值进行运算的库。其中，值的计算在运行期进行，而结果单位的计算则在编译期确定。</p>
+<p>我们用一个高度简化的例子来说明这件事。我们将按照各单位相对于某个<strong>主单位</strong>（principal unit）的比率（也就是分数）来记录单位。例如，若时间的主单位是秒，那么毫秒用比率 1/1000 表示，分钟用比率 60/1 表示。于是，关键在于定义一个比率类型，使每个值都有自己的类型：</p>
+<p><em>meta/ratio.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">D</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Ratio</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w">  </span><span class="c1">// 分子</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">den</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">D</span><span class="p">;</span><span class="w">  </span><span class="c1">// 分母</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">den</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>现在，我们就可以定义编译期的计算了，比如把两个单位相加：</p>
+<p><em>meta/ratioadd.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 两个比率相加的实现：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">R2</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">RatioAddImpl</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">den</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R1</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">R2</span><span class="o">::</span><span class="n">den</span><span class="p">;</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">R1</span><span class="o">::</span><span class="n">num</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">R2</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">R2</span><span class="o">::</span><span class="n">num</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">R1</span><span class="o">::</span><span class="n">den</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">typedef</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="n">num</span><span class="p">,</span><span class="w"> </span><span class="n">den</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Type</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 用 using 声明以便使用：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">R1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">R2</span><span class="o">&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">RatioAdd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">RatioAddImpl</span><span class="o">&lt;</span><span class="n">R1</span><span class="p">,</span><span class="w"> </span><span class="n">R2</span><span class="o">&gt;::</span><span class="n">Type</span><span class="p">;</span>
+</code></pre></div>
+<p>这样一来，我们就能在编译期算出两个比率之和：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">R1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span><span class="mi">1000</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">R2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">RS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RatioAdd</span><span class="o">&lt;</span><span class="n">R1</span><span class="p">,</span><span class="n">R2</span><span class="o">&gt;</span><span class="p">;</span><span class="w">                     </span><span class="c1">// RS 的类型为 Ratio&lt;2003,2000&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">RS</span><span class="o">::</span><span class="n">num</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'/'</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">RS</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="c1">// 打印 2003/3000</span>
+
+<span class="k">using</span><span class="w"> </span><span class="n">RA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RatioAdd</span><span class="o">&lt;</span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="o">&gt;</span><span class="p">,</span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">5</span><span class="p">,</span><span class="mi">7</span><span class="o">&gt;&gt;</span><span class="p">;</span><span class="w">     </span><span class="c1">// RA 的类型为 Ratio&lt;29,21&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">RA</span><span class="o">::</span><span class="n">num</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'/'</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">RA</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span><span class="w"> </span><span class="c1">// 打印 29/21</span>
+</code></pre></div>
+<p>现在我们可以定义一个表示时长的类模板，它用一个任意的值类型，以及一个作为 <code>Ratio&lt;&gt;</code> 实例的单位类型来参数化：</p>
+<p><em>meta/duration.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 类型为 T、单位类型为 U 的时长类型：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Duration</span><span class="w"> </span><span class="p">{</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">ValueType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="p">;</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">UnitType</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">::</span><span class="n">Type</span><span class="p">;</span>
+<span class="w"> </span><span class="k">private</span><span class="o">:</span>
+<span class="w">  </span><span class="n">ValueType</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<span class="w"> </span><span class="k">public</span><span class="o">:</span>
+<span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="n">ValueType</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="n">val</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">constexpr</span><span class="w"> </span><span class="n">ValueType</span><span class="w"> </span><span class="n">value</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>有意思的部分，在于为两个 <code>Duration</code> 相加而定义 <code>operator+</code>：</p>
+<p><em>meta/durationadd.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 把两个时长相加，两者的单位类型可能不同：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">operator</span><span class="o">+</span><span class="p">(</span><span class="n">Duration</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="w"> </span><span class="n">U1</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">lhs</span><span class="p">,</span>
+<span class="w">                         </span><span class="n">Duration</span><span class="o">&lt;</span><span class="n">T2</span><span class="p">,</span><span class="w"> </span><span class="n">U2</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">rhs</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="c1">// 结果类型是一个单位，其分子为 1，</span>
+<span class="w">   </span><span class="c1">// 分母为两个单位类型分数相加所得的分母</span>
+<span class="w">   </span><span class="k">using</span><span class="w"> </span><span class="n">VT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span><span class="n">RatioAdd</span><span class="o">&lt;</span><span class="n">U1</span><span class="p">,</span><span class="n">U2</span><span class="o">&gt;::</span><span class="n">den</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">   </span><span class="c1">// 结果值是两者值之和，</span>
+<span class="w">   </span><span class="c1">// 并换算到结果的单位类型：</span>
+<span class="w">   </span><span class="k">auto</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lhs</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">VT</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">U1</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">U1</span><span class="o">::</span><span class="n">num</span><span class="w"> </span><span class="o">+</span>
+<span class="w">              </span><span class="n">rhs</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">VT</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">U2</span><span class="o">::</span><span class="n">den</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">U2</span><span class="o">::</span><span class="n">num</span><span class="p">;</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="n">Duration</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">val</span><span class="p">),</span><span class="w"> </span><span class="n">VT</span><span class="o">&gt;</span><span class="p">(</span><span class="n">val</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>我们允许两个实参具有不同的单位类型，即 <code>U1</code> 与 <code>U2</code>。并且我们用这两个单位类型算出结果的时长，使其单位类型为相应的单位分数（也就是分子为 1 的分数）。这一切就绪之后，我们就可以编译下面这段代码了：</p>
+<div class="admonition tip">
+<p class="admonition-title">提示</p>
+<p>就编译期的值计算而言，如今应当优先考虑 <code>constexpr</code> 函数，而不是用递归模板实例化去手工实现：前者既可读，又能在编译期与运行期复用同一份代码。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注 23.1　关于示例代码的两处小瑕疵</p>
+<p>本节的示例代码有两处细节值得读者留意。其一，主模板 <code>DotProductT</code> 的 <code>result()</code> 中的递归调用写作 <code>DotProduct&lt;T, N-1&gt;::result(a+1,b+1)</code>，其中模板名与本文定义的 <code>DotProductT</code> 不一致，应为 <code>DotProductT&lt;T, N-1&gt;</code>。其二，<code>RatioAdd&lt;R1,R2&gt;</code>（其中 <code>R1 = Ratio&lt;1,1000&gt;</code>、<code>R2 = Ratio&lt;2,3&gt;</code>）按 <code>den = R1::den * R2::den</code>、<code>num = R1::num * R2::den + R2::num * R1::den</code> 计算，得到的类型是 <code>Ratio&lt;2003,3000&gt;</code>，与同一行注释所写的 <code>Ratio&lt;2003,2000&gt;</code> 不符，而紧跟其后的输出 <code>2003/3000</code> 正与前者一致。以上均按原书保留，未作改动。</p>
+</div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">77</span><span class="p">;</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span><span class="mi">1000</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">   </span><span class="c1">// x 毫秒</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">y</span><span class="p">);</span><span class="w">      </span><span class="c1">// y 个 2/3 秒</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w">   </span><span class="c1">// 计算所得的单位类型为 1/3000 秒，</span>
+<span class="w">                  </span><span class="c1">// 并生成运行期代码 c = a*3 + b*2000</span>
+</code></pre></div>
+<p>关键的「混合」效果在于：对于和 <code>c</code>，编译器在编译期确定结果的单位类型 <code>Ratio&lt;1,3000&gt;</code>，并生成运行期代码来计算结果值，而该值已按结果的单位类型作了换算。</p>
+<p>由于值类型本身就是一个模板形参，我们可以把类 <code>Duration</code> 用于 <code>int</code> 之外的值类型，甚至可以使用异构的值类型（只要这些类型的值之间的加法是有定义的）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="mf">7.5</span><span class="p">);</span><span class="w">   </span><span class="c1">// 7.5 个 1/3 秒</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Ratio</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w">          </span><span class="c1">// 4 秒</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w">   </span><span class="c1">// 计算所得的单位类型为 1/3 秒，</span>
+<span class="w">                  </span><span class="c1">// 并生成代码 f = d + e*3</span>
+</code></pre></div>
+<p>此外，如果参与计算的值在编译期已知，编译器甚至可以在编译期完成值的计算，因为针对 duration 的 <code>operator+</code> 是 <code>constexpr</code> 的。</p>
+<p>C++ 标准库中的类模板 <code>std::chrono</code> 就采用了这种做法，并做了若干改进，例如使用预定义的单位（如 <code>std::chrono::milliseconds</code>）、支持 duration 字面量（如 <code>10ms</code>），以及处理溢出。</p>
+<h2 id="232-反射式元编程的维度">23.2 反射式元编程的维度<a class="headerlink" href="#232-反射式元编程的维度" title="Permanent link">&para;</a></h2>
+<p>此前，我们介绍了基于 <code>constexpr</code> 求值的值元编程，以及基于递归模板实例化的类型元编程。这两种选择在现代 C++ 中都可用，但它们显然采用了不同的方法来驱动计算。事实上，值元编程同样可以用递归模板实例化来驱动；在 C++11 引入 <code>constexpr</code> 函数之前，这种机制正是首选。例如，下面的代码用递归实例化计算一个整数的平方根：</p>
+<p><em>meta/sqrt1.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 计算 sqrt(N) 的主模板</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LO</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">HI</span><span class="o">=</span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Sqrt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 计算中点，向上取整</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">LO</span><span class="o">+</span><span class="n">HI</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 在半区间中查找一个不太大的值</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="o">&lt;</span><span class="n">mid</span><span class="o">*</span><span class="n">mid</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">LO</span><span class="p">,</span><span class="n">mid</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">value</span>
+<span class="w">                                            </span><span class="o">:</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">mid</span><span class="p">,</span><span class="n">HI</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// LO 等于 HI 时的偏特化</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">M</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">M</span><span class="p">,</span><span class="n">M</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">M</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这个元程序所用的算法，与我们 23.1.1 节（原书第 529 页）中那个计算整数平方根的 <code>constexpr</code> 函数几乎相同：把一个已知包含平方根的区间反复折半。不过，这个元函数的输入是非类型模板实参而不是函数实参，用于跟踪区间边界的「局部变量」也被改写成了非类型模板实参。显然，这种做法远不如 <code>constexpr</code> 函数友好，但我们稍后仍会分析这段代码，考察它如何消耗编译器资源。</p>
+<p>无论如何，我们可以看到元编程的计算引擎可能会有很多种选择。然而，这并不是可以考虑选项的唯一维度。相反，我们认为，一个完备的 C++ 元编程方案必须沿着三个维度做出选择：</p>
+<ul>
+<li>
+<p>计算（computation）</p>
+</li>
+<li>
+<p>反射（reflection）</p>
+</li>
+<li>
+<p>生成（generation）</p>
+</li>
+</ul>
+<p>反射是指以编程方式检查程序特性的能力。生成则指为程序生成额外代码的能力。</p>
+<p>计算的两种选择我们已经见过：递归实例化和 <code>constexpr</code> 求值。在反射方面，我们在类型萃取中找到了一个部分解决方案（见 19.6.1 节，原书第 431 页）。尽管现有的萃取支持了相当多的高级模板技术，但它们远未覆盖语言层面反射设施所期望的全部能力。例如，给定一个类类型，许多应用都希望以编程方式探查该类的成员。我们目前的萃取基于模板实例化，而 C++ 可以设想提供额外的语言设施或「内建」（intrinsic）库组件<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>，用来产生在编译期含有反射信息的类模板实例。这种做法与基于递归模板实例化的计算非常契合。遗憾的是，类模板实例会占用大量编译器存储，而这些存储在编译结束之前无法释放（若试图提前释放，将导致编译时间显著增加）。另一种选项——它有望与「计算」维度上的 <code>constexpr</code> 求值选项很好地配合——是引入一种新的标准类型来表示反射信息。17.9 节（原书第 363 页）讨论了这个选项（C++ 标准化委员会目前正在积极研究它）。</p>
+<p>17.9 节（原书第 363 页）还展示了一种未来可能采用的强大代码生成方案。在现有 C++ 语言之内，创建一种灵活、通用且对程序员友好的代码生成机制，仍是一个由多方研究的难题。不过，实例化模板一直就是一种「代码生成」机制，这一点同样成立。此外，编译器在小函数调用的内联展开方面已变得足够可靠，因此这一机制可以用作代码生成的载体。上述观察恰恰就是前面 <code>DotProductT</code> 例子的基础；如果再结合更强大的反射设施，现有技术已经能够取得相当可观的元编程效果。</p>
+<h2 id="233-递归实例化的代价">23.3 递归实例化的代价<a class="headerlink" href="#233-递归实例化的代价" title="Permanent link">&para;</a></h2>
+<p>我们来分析 23.2 节（原书第 537 页）中引入的 <code>Sqrt&lt;&gt;</code> 模板。主模板是一般的递归计算，它以模板形参 <code>N</code>（要计算其平方根的值）以及另外两个可选形参来调用。这两个可选形参表示结果可能取的最小值与最大值。如果调用该模板时只提供一个实参，我们就知道平方根至少为 1、至多为该值本身。</p>
+<p>随后，递归使用二分查找技术（在这种场合常称为「二分法」）进行。在模板内部，我们要判断 <code>value</code> 位于 <code>LO</code> 与 <code>HI</code> 之间区间的哪一半，这一情形区分是借助条件运算符 <code>?:</code> 完成的。如果 <code>mid</code> 的平方大于 <code>N</code>，就在前半区间继续查找；如果 <code>mid</code> 的平方小于或等于 <code>N</code>，就对后半区间再次使用同一个模板。</p>
+<p>当 <code>LO</code> 与 <code>HI</code> 取相同的值 <code>M</code> 时，那个偏特化便终止递归过程，<code>M</code> 就是最终的 <code>value</code>。</p>
+<p>模板实例化并不便宜：即便是相当普通的类模板，每个实例也可能分配超过 1 KB 的存储，而这些存储在编译完成之前都无法回收。因此，我们来看一个使用 <code>Sqrt</code> 模板的简单程序的细节：</p>
+<p><em>meta/sqrt1.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sqrt1.hpp"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Sqrt&lt;16&gt;::value = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">16</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Sqrt&lt;25&gt;::value = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">25</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Sqrt&lt;42&gt;::value = "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">42</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Sqrt&lt;1&gt;::value =  "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>其中表达式</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">16</span><span class="o">&gt;::</span><span class="n">value</span>
+</code></pre></div>
+<p>被展开为</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">16</span><span class="o">&gt;::</span><span class="n">value</span>
+</code></pre></div>
+<p>在模板内部，这个元程序按如下方式计算 <code>Sqrt&lt;16,1,16&gt;::value</code>：</p>
+<div class="language-text highlight"><pre><span></span><code>mid = (1+16+1)/2
+    = 9
+value = (16&lt;9*9) ? Sqrt&lt;16,1,8&gt;::value
+                 : Sqrt&lt;16,9,16&gt;::value
+      = (16&lt;81) ? Sqrt&lt;16,1,8&gt;::value
+                : Sqrt&lt;16,9,16&gt;::value
+      = Sqrt&lt;16,1,8&gt;::value
+</code></pre></div>
+<p>因此，结果按 <code>Sqrt&lt;16,1,8&gt;::value</code> 计算，而它展开如下：</p>
+<div class="language-text highlight"><pre><span></span><code>mid = (1+8+1)/2
+    = 5
+value = (16&lt;5*5) ? Sqrt&lt;16,1,4&gt;::value
+                 : Sqrt&lt;16,5,8&gt;::value
+      = (16&lt;25) ? Sqrt&lt;16,1,4&gt;::value
+                : Sqrt&lt;16,5,8&gt;::value
+      = Sqrt&lt;16,1,4&gt;::value
+</code></pre></div>
+<p>类似地，<code>Sqrt&lt;16,1,4&gt;::value</code> 分解如下：</p>
+<div class="language-text highlight"><pre><span></span><code>mid = (1+4+1)/2
+    = 3
+value = (16&lt;3*3) ? Sqrt&lt;16,1,2&gt;::value
+                 : Sqrt&lt;16,3,4&gt;::value
+      = (16&lt;9) ? Sqrt&lt;16,1,2&gt;::value
+               : Sqrt&lt;16,3,4&gt;::value
+      = Sqrt&lt;16,3,4&gt;::value
+</code></pre></div>
+<p>最后，<code>Sqrt&lt;16,3,4&gt;::value</code> 得到如下结果：</p>
+<div class="language-text highlight"><pre><span></span><code>mid = (3+4+1)/2
+    = 4
+value = (16&lt;4*4) ? Sqrt&lt;16,3,3&gt;::value
+                 : Sqrt&lt;16,4,4&gt;::value
+      = (16&lt;16) ? Sqrt&lt;16,3,3&gt;::value
+                : Sqrt&lt;16,4,4&gt;::value
+      = Sqrt&lt;16,4,4&gt;::value
+</code></pre></div>
+<p>而 <code>Sqrt&lt;16,4,4&gt;::value</code> 终止了递归过程，因为它匹配那个捕获上下界相等的显式特化。于是最终结果为</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+</code></pre></div>
+<h3 id="2331-跟踪全部实例化">23.3.1 跟踪全部实例化<a class="headerlink" href="#2331-跟踪全部实例化" title="Permanent link">&para;</a></h3>
+<p>上面的分析只跟踪了那些为计算 16 的平方根而实际发生的重要实例化。然而，当编译器求值表达式</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="p">(</span><span class="mi">16</span><span class="o">&lt;=</span><span class="mi">8</span><span class="o">*</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">8</span><span class="o">&gt;::</span><span class="n">value</span>
+<span class="w">          </span><span class="o">:</span><span class="w"> </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="mi">16</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="mi">16</span><span class="o">&gt;::</span><span class="n">value</span>
+</code></pre></div>
+<p>时，它不仅会实例化正分支中的模板，也会实例化负分支中的模板（<code>Sqrt&lt;16,9,16&gt;</code>）。此外，由于代码试图用 <code>::</code> 运算符访问结果类的成员，该类类型内部的所有成员也会被实例化。这意味着 <code>Sqrt&lt;16,9,16&gt;</code> 的完全实例化又会导致 <code>Sqrt&lt;16,9,12&gt;</code> 与 <code>Sqrt&lt;16,13,16&gt;</code> 的完全实例化。细查整个过程会发现，最终生成的实例化有几十个，总数几乎达到 <code>N</code> 的两倍。</p>
+<p>所幸，有一些技术可以减少这种实例化数量的爆炸式增长。为说明其中一项重要技术，我们把 <code>Sqrt</code> 元程序改写成下面这样：</p>
+<p><em>meta/sqrt2.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ifthenelse.hpp"</span>
+
+<span class="c1">// 主递归步骤的主模板</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LO</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">HI</span><span class="o">=</span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Sqrt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1">// 计算中点，向上取整</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">LO</span><span class="o">+</span><span class="n">HI</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// 在半区间中查找一个不太大的值</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">SubT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IfThenElse</span><span class="o">&lt;</span><span class="p">(</span><span class="n">N</span><span class="o">&lt;</span><span class="n">mid</span><span class="o">*</span><span class="n">mid</span><span class="p">),</span>
+<span class="w">                          </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">LO</span><span class="p">,</span><span class="n">mid</span><span class="mi">-1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                          </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">mid</span><span class="p">,</span><span class="n">HI</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SubT</span><span class="o">::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 针对递归终止条件的偏特化</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">S</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="p">,</span><span class="w"> </span><span class="n">S</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">S</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>这里的关键改动是使用了 <code>IfThenElse</code> 模板，它是在 19.7.1 节（原书第 440 页）中引入的。回忆一下，<code>IfThenElse</code> 模板是一种根据给定的布尔常量在两个类型之间做选择的装置：如果该常量为真，第一个类型就成为 <code>Type</code> 的别名；否则 <code>Type</code> 表示第二个类型。此时要记住的重要一点是：为一个类模板实例定义类型别名，并不会让 C++ 编译器实例化该实例的本体。因此，当我们写</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">SubT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IfThenElse</span><span class="o">&lt;</span><span class="p">(</span><span class="n">N</span><span class="o">&lt;</span><span class="n">mid</span><span class="o">*</span><span class="n">mid</span><span class="p">),</span>
+<span class="w">                        </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">LO</span><span class="p">,</span><span class="n">mid</span><span class="mi">-1</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">Sqrt</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="n">mid</span><span class="p">,</span><span class="n">HI</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>时，<code>Sqrt&lt;N,LO,mid-1&gt;</code> 与 <code>Sqrt&lt;N,mid,HI&gt;</code> 都没有被完全实例化。这两个类型中最终成为 <code>SubT</code> 同义词的那个，会在查找 <code>SubT::value</code> 时被完全实例化。与我们的第一种做法相比，这种策略产生的实例化数量与 log₂<code>N</code> 成正比：当 <code>N</code> 变得中等大小时，元编程的代价便显著降低了。</p>
+<h2 id="234-计算完备性">23.4 计算完备性<a class="headerlink" href="#234-计算完备性" title="Permanent link">&para;</a></h2>
+<p>我们的 <code>Sqrt&lt;&gt;</code> 例子表明，一个模板元程序可以包含：</p>
+<ul>
+<li>
+<p>状态变量：模板形参</p>
+</li>
+<li>
+<p>循环结构：通过递归</p>
+</li>
+<li>
+<p>执行路径选择：通过使用条件表达式或特化</p>
+</li>
+<li>
+<p>整数算术</p>
+</li>
+</ul>
+<p>如果对递归实例化的数量以及允许的状态变量数目不设限制，那么可以证明，这就足以计算任何可计算的东西。然而，用模板来做这件事未必方便。此外，由于模板实例化需要消耗大量编译器资源，大规模的递归实例化会很快拖慢编译器，甚至耗尽可用资源。C++ 标准建议（但不强制）至少允许 1024 层递归实例化，这对于大多数（但肯定不是全部）模板元编程任务已经够用。</p>
+<p>因此，在实践中应当慎用模板元程序。不过在少数情形下，它们是实现便利模板时不可替代的工具。特别是，有时可以把它们隐藏在更常规的模板内部，以便从关键算法的实现中榨取更多性能。</p>
+<h2 id="235-递归实例化与递归模板实参">23.5 递归实例化与递归模板实参<a class="headerlink" href="#235-递归实例化与递归模板实参" title="Permanent link">&para;</a></h2>
+<p>考虑下面这个递归模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Doublify</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Trouble</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">LongType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Doublify</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Trouble</span><span class="o">&lt;</span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">LongType</span><span class="p">,</span>
+<span class="w">                              </span><span class="k">typename</span><span class="w"> </span><span class="nc">Trouble</span><span class="o">&lt;</span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">LongType</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Trouble</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">LongType</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">double</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Trouble</span><span class="o">&lt;</span><span class="mi">10</span><span class="o">&gt;::</span><span class="n">LongType</span><span class="w"> </span><span class="n">ouch</span><span class="p">;</span>
+</code></pre></div>
+<p><code>Trouble&lt;10&gt;::LongType</code> 的使用不仅会触发 <code>Trouble&lt;9&gt;</code>、<code>Trouble&lt;8&gt;</code>、……、<code>Trouble&lt;0&gt;</code> 的递归实例化，还会在越来越复杂的类型上实例化 <code>Doublify</code>。表 23.1 说明了它的增长有多快。</p>
+<p><em>表 23.1　<code>Trouble&lt;N&gt;::LongType</code> 的膨胀</em></p>
+<table>
+<thead>
+<tr>
+<th>类型别名</th>
+<th>底层类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Trouble&lt;0&gt;::LongType</code></td>
+<td><code>double</code></td>
+</tr>
+<tr>
+<td><code>Trouble&lt;1&gt;::LongType</code></td>
+<td><code>Doublify&lt;double,double&gt;</code></td>
+</tr>
+<tr>
+<td><code>Trouble&lt;2&gt;::LongType</code></td>
+<td><code>Doublify&lt;Doublify&lt;double,double&gt;,Doublify&lt;double,double&gt;&gt;</code></td>
+</tr>
+<tr>
+<td><code>Trouble&lt;3&gt;::LongType</code></td>
+<td><code>Doublify&lt;Doublify&lt;Doublify&lt;double,double&gt;,Doublify&lt;double,double&gt;&gt;,Doublify&lt;Doublify&lt;double,double&gt;,Doublify&lt;double,double&gt;&gt;&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>从表 23.1 可以看出，表达式 <code>Trouble&lt;N&gt;::LongType</code> 的类型描述的复杂度随 <code>N</code> 呈指数增长。一般来说，这种情形给 C++ 编译器造成的压力，甚至比不涉及递归模板实参的递归实例化更大。这里的问题之一是：编译器要为类型保留一份改编后的名字（mangled name）的表示。这个名字以某种方式编码了确切的模板特化，而早期的 C++ 实现所用的编码大致与模板标识（template-id）的长度成正比。这些编译器随后为 <code>Trouble&lt;10&gt;::LongType</code> 使用了远超 10 000 个字符。</p>
+<p>较新的 C++ 实现考虑到嵌套的模板标识在现代 C++ 程序中相当常见，于是采用巧妙的压缩技术，大幅降低了名字编码的增长（例如 <code>Trouble&lt;10&gt;::LongType</code> 只需几百个字符）。这些较新的编译器还会在实际上并不需要改编名时避免生成它，因为该模板实例并不会真正生成低层代码。尽管如此，在其他条件相同的情况下，最好还是这样来组织递归实例化：让模板实参不必再递归地嵌套。</p>
+<h2 id="236-枚举值与静态常量">23.6 枚举值与静态常量<a class="headerlink" href="#236-枚举值与静态常量" title="Permanent link">&para;</a></h2>
+<p>在 C++ 的早期，枚举值是类声明中创建「真正的常量」（即常量表达式）作为具名成员的唯一机制。借助它们，我们可以定义下面这样一个计算 3 的幂的 <code>Pow3</code> 元程序：</p>
+<p><em>meta/pow3enum.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 计算 3 的 N 次方的主模板</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pow3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pow3</span><span class="o">&lt;</span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="c1">// 结束递归的完全特化</span>
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pow3</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">};</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>C++98 的标准化引入了类内静态常量初始化器的概念，于是我们的 <code>Pow3</code> 元程序可以写成下面这样：</p>
+<p><em>meta/pow3const.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 计算 3 的 N 次方的主模板</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pow3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Pow3</span><span class="o">&lt;</span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// 结束递归的完全特化</span>
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pow3</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>然而，这个版本有一个缺点：静态常量成员是左值（见附录 B）。因此，如果我们有如下声明</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">foo</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+</code></pre></div>
+<p>并把它传给元程序的结果：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">foo</span><span class="p">(</span><span class="n">Pow3</span><span class="o">&lt;</span><span class="mi">7</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">);</span>
+</code></pre></div>
+<p>编译器就必须传递 <code>Pow3&lt;7&gt;::value</code> 的地址，这就迫使编译器实例化并分配该静态成员的定义。结果，这项计算就不再局限于纯粹的「编译期」效果了。</p>
+<p>枚举值不是左值（也就是说，它们没有地址）。因此，按引用传递它们时不会用到静态内存。这几乎就等同于把计算出的值当作字面量传进去。本书第一版因此在这类应用中更倾向于使用枚举常量。</p>
+<p>不过，C++11 引入了 <code>constexpr</code> 静态数据成员，而且它们不限于整数类型。它们并未解决上面提到的地址问题，但尽管有这一缺点，它们如今仍是产生元程序结果的常用方式。它们的优点在于具有正确的类型（而不是一个人为的枚举类型），并且当该静态成员用 <code>auto</code> 类型说明符声明时，这个类型还可以被推导出来。C++17 增加了 <code>inline</code> 静态数据成员，它们确实解决了上面提到的地址问题，并且可以与 <code>constexpr</code> 一起使用。</p>
+<div class="admonition note">
+<p class="admonition-title">注 23.2　元程序结果用哪种常量</p>
+<p>三种写法各有取舍：枚举值不占存储、没有地址，按引用传递时不会产生任何运行期实体，但它的类型是编译器生成的枚举类型；<code>static constexpr</code> 成员类型正确、可用于非整数类型，却仍然是左值，一旦被 odr 使用（例如绑定到引用），就必须有定义；C++17 的 <code>inline static constexpr</code> 让这份定义在程序中唯一，于是不再需要在某个翻译单元里单独给出类外定义。选择时先看结果是否只用于常量表达式。</p>
+</div>
+<h2 id="237-后记">23.7 后记<a class="headerlink" href="#237-后记" title="Permanent link">&para;</a></h2>
+<p>有文献记载的最早的元程序例子出自 Erwin Unruh，他当时代表西门子（Siemens）参加 C++ 标准化委员会。他注意到模板实例化过程具有计算完备性，并通过开发第一个元程序证明了这一点。他使用 Metaware 编译器，设法让它输出包含连续素数的错误消息。下面这段代码于 1994 年在一 C++ 委员会会议上流传（已作修改，使其现在能在符合标准的编译器上编译）：<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+<p><em>meta/unruh.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 素数计算</span>
+<span class="c1">//（1994 年由 Erwin Unruh 修改自原始版本）</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">is_prime</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">==</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">((</span><span class="n">p</span><span class="o">%</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">is_prime</span><span class="o">&lt;</span><span class="p">(</span><span class="n">i</span><span class="o">&gt;</span><span class="mi">2</span><span class="o">?</span><span class="n">p</span><span class="o">:</span><span class="mi">0</span><span class="p">),</span><span class="n">i</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">pri</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">is_prime</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="n">pri</span><span class="o">=</span><span class="mi">1</span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">is_prime</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="n">pri</span><span class="o">=</span><span class="mi">1</span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">D</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">D</span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">CondNull</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">CondNull</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">CondNull</span><span class="o">&lt;</span><span class="mi">0</span><span class="o">&gt;::</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Prime_print</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="c1">// 打印素数的循环所用主模板</span>
+<span class="w">  </span><span class="n">Prime_print</span><span class="o">&lt;</span><span class="n">i</span><span class="mi">-1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">is_prime</span><span class="o">&lt;</span><span class="n">i</span><span class="p">,</span><span class="n">i</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">pri</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">D</span><span class="o">&lt;</span><span class="n">i</span><span class="o">&gt;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CondNull</span><span class="o">&lt;</span><span class="n">pri</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span><span class="w">  </span><span class="c1">// 1 是错误，0 没问题</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">f</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Prime_print</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// 结束循环的完全特化</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="n">pri</span><span class="o">=</span><span class="mi">0</span><span class="p">};</span>
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">D</span><span class="o">&lt;</span><span class="mi">1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="p">};</span>
+
+<span class="cp">#ifndef LAST</span>
+<span class="cp">#define LAST 18</span>
+<span class="cp">#endif</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Prime_print</span><span class="o">&lt;</span><span class="n">LAST</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">f</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>如果编译这个程序，当 <code>Prime_print::f()</code> 中 <code>d</code> 的初始化失败时，编译器就会打印错误消息。这种情况发生在初始值为 <code>1</code> 的时候，因为这里只有接受 <code>void*</code> 的构造函数，而只有 <code>0</code> 才能有效地转换到 <code>void*</code>。例如，在某个编译器上，我们会得到（在若干其他消息之中）如下错误：<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<div class="language-text highlight"><pre><span></span><code>unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;17&gt;'
+unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;13&gt;'
+unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;11&gt;'
+unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;7&gt;'
+unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;5&gt;'
+unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;3&gt;'
+unruh.cpp:39:14: error: no viable conversion from 'const int' to 'D&lt;2&gt;'
+</code></pre></div>
+<p>C++ 模板元编程作为一种严肃编程工具的概念，最早由 Todd Veldhuizen 在其论文 Using C++ Template Metaprograms（见 [VeldhuizenMeta95]）中推广开来（并在一定程度上形式化）。Todd 在 Blitz++（一个 C++ 数值数组库，见 [Blitz++]）上的工作，也为元编程（以及第 27 章介绍的表达式模板技术）引入了许多改进与扩展。</p>
+<p>本书第一版与 Andrei Alexandrescu 的《Modern C++ Design》（见 [AlexandrescuDesign]）都通过整理一些至今仍在使用的基 本技术，推动了利用基于模板的元编程的 C++ 库的爆发式增长。Boost 项目（见 [Boost]）在把这场爆发整理得井井有条方面起了关键作用。它早期就引入了 MPL（metaprogramming library，元编程库），为类型元编程定义了一致的框架，Abrahams 与 Gurtovoy 的书《C++ Template Metaprogramming》（见 [Boost-MPL]）也使这一框架广为流行。</p>
+<p>Louis Dionne 在让元编程在语法上更易使用方面做出了其他重要进展，尤其是通过他的 Boost.Hana 库（见 [BoostHana]）。Louis 与 Andrew Sutton、Herb Sutter、David Vandevoorde 等人如今正在标准化委员会中牵头努力，为语言中的元编程提供一等支持。这项工作的一项重要基础，是探究应当通过反射提供哪些程序属性；Matúš Chochlík、Axel Naumann 与 David Sankel 是该领域的主要贡献者。</p>
+<p>在 [BartonNackman] 中，John J. Barton 与 Lee R. Nackman 说明了如何在计算时跟踪量纲单位。SIunits 库是 Walter Brown 开发的一个处理物理单位的更全面的库（[BrownSIunits]）。标准库中的 <code>std::chrono</code> 组件——我们在 23.1.4 节（原书第 534 页）中把它用作灵感来源——只处理时间和日期，它由 Howard Hinnant 贡献。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>C++11 的 <code>constexpr</code> 能力足以解决许多常见的难题，但它的编程模型并不总是让人舒服（例如，当时没有循环语句可用，因此迭代式的计算不得不借助递归函数调用；见 23.2 节（原书第 537 页））。C++14 才允许使用循环语句以及各种其他构造。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>C++ 标准库提供了对应的类型萃取 <code>std::remove_all_extents</code>。见 D.4 节。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>这就是所谓的<strong>循环展开</strong>（loop unrolling）。我们通常建议不要在可移植的代码中显式展开循环，因为决定最佳展开策略的那些细节高度依赖于目标平台与循环体；编译器在考虑这些因素时通常要高明得多。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>我们在这里显式写出 <code>inline</code> 关键字，是因为某些编译器（尤其是 Clang）把它当作一种提示，好让它们更卖力地去内联调用。从语言的角度看，这些函数本来就是隐式 <code>inline</code> 的，因为它们定义在外围类的类体之中。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>C++ 标准库中提供的某些萃取已经依赖编译器提供的一些配合（通过非标准的「内建」运算符）。见 19.10 节，原书第 461 页。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>感谢 Erwin Unruh 为本书提供这段代码。你可以在 [Unruh-PrimeOrig] 找到最初的例子。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>由于各编译器的错误处理方式不同，有些编译器可能打印出第一条错误消息后便停止。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch22/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 22 章　桥接静态多态与动态多态">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 22 章　桥接静态多态与动态多态
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch24/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 24 章　类型列表">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 24 章　类型列表
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

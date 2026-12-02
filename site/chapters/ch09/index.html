@@ -1,0 +1,2339 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch09/">
+      
+      
+        <link rel="prev" href="../ch08/">
+      
+      
+        <link rel="next" href="../ch10/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 9 章 实践中的模板 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第9章-实践中的模板" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 9 章　实践中的模板
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-包含模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 包含模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.1 包含模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#911-链接错误" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1.1 链接错误
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#912-头文件中的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1.2 头文件中的模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-模板与-inline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 模板与 inline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-预编译头文件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 预编译头文件
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-解码错误小说" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 解码“错误小说”
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-包含模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 包含模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.1 包含模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#911-链接错误" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1.1 链接错误
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#912-头文件中的模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1.2 头文件中的模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-模板与-inline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 模板与 inline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-预编译头文件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 预编译头文件
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-解码错误小说" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 解码“错误小说”
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第9章-实践中的模板">第 9 章　实践中的模板<a class="headerlink" href="#第9章-实践中的模板" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 9 · Using Templates in Practice</div>
+
+<div class="chap-meta"><span>约 5673 字</span><span>阅读约 13 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 9 章 Using Templates in Practice（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章讨论模板在实际工程中的组织与排错：</p>
+<ol>
+<li><strong>包含模型</strong>：9.1 说明为什么模板通常要放在头文件中，以及由此产生的链接错误（9.1.1）与头文件组织方式（9.1.2）。</li>
+<li><strong>模板与 inline</strong>：9.2 澄清 inline 与模板实例化的关系。</li>
+<li><strong>预编译头</strong>：9.3 介绍用预编译头缩短编译时间。</li>
+<li><strong>解读错误信息</strong>：9.4 拆解一段典型的模板编译错误。</li>
+<li><strong>后记与小结</strong>：9.5–9.6 补充历史背景与要点。</li>
+</ol>
+</div>
+<p>模板代码与普通代码略有不同。在某些方面，模板介于宏与普通的（非模板）声明之间。这种说法也许过于简化，但它带来的后果，不仅影响我们用模板编写算法与数据结构的方式，也影响涉及模板的程序的日常表达与分析工作。</p>
+<p>本章讨论其中一些实务问题，但不一定深入它们背后的技术细节。许多细节将在第 14 章探讨。为使讨论简单起见，我们假定所用的 C++ 编译系统由相当传统的编译器和链接器构成（不属于这一类的 C++ 系统很少见）。</p>
+<h2 id="91-包含模型">9.1 包含模型<a class="headerlink" href="#91-包含模型" title="Permanent link">&para;</a></h2>
+<p>组织模板源代码有若干种方式。本节介绍其中最流行的一种：包含模型。</p>
+<h3 id="911-链接错误">9.1.1 链接错误<a class="headerlink" href="#911-链接错误" title="Permanent link">&para;</a></h3>
+<p>大多数 C 和 C++ 程序员大体按如下方式组织他们的非模板代码：</p>
+<ul>
+<li>
+<p>类和其他类型完全放在头文件中。通常，这类文件的扩展名是 <code>.hpp</code>（或 <code>.H</code>、<code>.h</code>、<code>.hh</code>、<code>.hxx</code>）。</p>
+</li>
+<li>
+<p>对于全局的（非 inline 的）变量和（非 inline 的）函数，头文件中只放声明，而定义放在一个单独编译为独立<strong>翻译单元</strong>（translation unit）的文件中。这样的 CPP 文件通常以 <code>.cpp</code>（或 <code>.C</code>、<code>.c</code>、<code>.cc</code> 或 <code>.cxx</code>）为扩展名。这种做法效果很好：它使所需的类型定义在整个程序中都很容易获得，同时避免了链接器针对变量和函数报出重复定义错误。</p>
+</li>
+</ul>
+<p>按照这些惯例，初学模板的程序员常抱怨的一个错误，可由下面这个（有错误的）小程序来说明。像对待「普通代码」那样，我们把模板声明在头文件中：</p>
+<p><em>basics/myfirst.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#ifndef MYFIRST_HPP</span>
+<span class="cp">#define MYFIRST_HPP</span>
+
+<span class="c1">// 模板的声明</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">printTypeof</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+
+<span class="cp">#endif </span><span class="c1">// MYFIRST_HPP</span>
+</code></pre></div>
+<p><code>printTypeof()</code> 是一个简单辅助函数的声明，它打印某些类型信息。该函数的实现放在一个 CPP 文件中：</p>
+<p><em>basics/myfirst.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;typeinfo&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"myfirst.hpp"</span>
+
+<span class="c1">// 模板的实现/定义</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">printTypeof</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">x</span><span class="p">).</span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这个例子用 <code>typeid</code> 运算符打印一个字符串，用以描述传给它的表达式的类型。它返回一个静态类型为 <code>std::type_info</code> 的左值，该类型提供了一个成员函数 <code>name()</code>，可显示某些表达式的类型。C++ 标准实际上并没有规定 <code>name()</code> 必须返回有意义的内容，但在好的 C++ 实现上，你应当能得到一个字符串，它很好地描述了传给 <code>typeid</code> 的表达式类型。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>最后，我们在另一个 CPP 文件中使用这个模板，这个文件用 <code>#include</code> 包含了我们的模板声明：</p>
+<p><em>basics/myfirstmain.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"myfirst.hpp"</span>
+
+<span class="c1">// 模板的使用</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">ice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printTypeof</span><span class="p">(</span><span class="n">ice</span><span class="p">);</span><span class="w">   </span><span class="c1">// 为 double 类型调用函数模板</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>C++ 编译器很可能会毫无问题地接受这个程序，但链接器多半会报错，意思是找不到函数 <code>printTypeof()</code> 的定义。</p>
+<p>造成这个错误的原因是：函数模板 <code>printTypeof()</code> 的定义没有被实例化。要让一个模板被实例化，编译器必须知道应当实例化哪个定义，以及应当用哪些模板实参来实例化它。不幸的是，在前面的例子中，这两条信息分别位于两个单独编译的文件里。因此，当编译器看到对 <code>printTypeof()</code> 的调用、却看不到可用于为 <code>double</code> 实例化该函数的定义时，它只能假定这样的定义在别处提供，并生成一个对该定义的引用（留给链接器去解析）。另一方面，当编译器处理文件 <code>myfirst.cpp</code> 时，它在那里没有任何迹象表明，必须把其中包含的模板定义为特定的实参实例化出来。</p>
+<h3 id="912-头文件中的模板">9.1.2 头文件中的模板<a class="headerlink" href="#912-头文件中的模板" title="Permanent link">&para;</a></h3>
+<p>对前面问题的常见解决办法，是采用我们对待宏或 inline 函数时会采用的同一种做法：把模板的定义包含在声明该模板的头文件中。</p>
+<p>也就是说，我们不再提供 <code>myfirst.cpp</code> 文件，而是重写 <code>myfirst.hpp</code>，让它同时包含所有模板声明和模板定义：</p>
+<p><em>basics/myfirst2.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#ifndef MYFIRST_HPP</span>
+<span class="cp">#define MYFIRST_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;typeinfo&gt;</span>
+
+<span class="c1">// 模板的声明</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">printTypeof</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+
+<span class="c1">// 模板的实现/定义</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">printTypeof</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">x</span><span class="p">).</span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="cp">#endif </span><span class="c1">// MYFIRST_HPP</span>
+</code></pre></div>
+<p>这种组织模板的方式称为<strong>包含模型</strong>（inclusion model）。这样做之后，你会发现我们的程序现在能够正确地编译、链接和执行。</p>
+<p>在这一点上我们可以做出几点观察。最值得注意的是，这种做法大大增加了包含头文件 <code>myfirst.hpp</code> 的代价。在这个例子中，代价并非来自模板定义本身的大小，而是来自一个事实：我们还必须包含该模板定义所用到的那些头文件——在本例中是 <code>&lt;iostream&gt;</code> 和 <code>&lt;typeinfo&gt;</code>。你可能会发现这相当于数万行代码，因为像 <code>&lt;iostream&gt;</code> 这样的头文件自身就包含许多模板定义。</p>
+<p>这在实践中是个真正的问题，因为它大大增加了编译器编译大型程序所需的时间。因此我们将考察一些可能的应对办法，包括预编译头文件（见 9.3 节，原书第 141 页）以及使用<strong>显式实例化</strong>（explicit instantiation，见 14.5 节，原书第 260 页）。</p>
+<p>尽管存在这个构建期问题，我们仍然建议：在出现更好的机制之前，尽可能用这种包含模型来组织你的模板。在 2017 年撰写本书时，这样一种机制正在酝酿之中：<strong>模块</strong>（modules），它将在 17.11 节（原书第 366 页）介绍。模块是一种语言机制，它让程序员可以更有条理地组织代码，使编译器能够单独编译所有声明，然后在需要时高效地、有选择地导入处理好的声明。</p>
+<p>关于包含方式，还有一点（更微妙的）观察：非 inline 的函数模板与 inline 函数和宏有一个重要区别——它们不在调用点展开。相反，当它们被实例化时，会创建该函数的一个新副本。由于这是一个自动过程，编译器有可能在两个不同的文件中各创建一个副本，而某些链接器在发现同一个函数有两个不同定义时会报错。理论上，这不该是我们操心的事：这本来就是 C++ 编译系统必须应对的问题。实践中，大多数时候一切正常，我们根本不需要处理这个问题。不过，对于那些自行构建代码库的大型项目，问题偶尔会冒出来。第 14 章对实例化方案的讨论，以及对 C++ 翻译系统（即编译器）所附文档的仔细研读，应有助于解决这些问题。</p>
+<p>最后需要指出，我们的例子中适用于普通函数模板的内容，同样适用于类模板的成员函数和静态数据成员，也适用于<strong>成员函数模板</strong>（member function template）。</p>
+<h2 id="92-模板与-inline">9.2 模板与 inline<a class="headerlink" href="#92-模板与-inline" title="Permanent link">&para;</a></h2>
+<p>把函数声明为 inline，是改善程序运行时间的常用手段。<code>inline</code> 说明符的本意是向实现给出一个提示：在调用点对函数体做内联替换，比采用通常的函数调用机制更可取。</p>
+<p>然而，实现可以忽略这个提示。因此，<code>inline</code> 唯一有保证的效果，是允许一个函数定义在一个程序中出现多次（通常是因为它出现在一个被多处包含的头文件中）。</p>
+<p>与 inline 函数一样，函数模板也可以定义在多个翻译单元中。这通常是通过把定义放在被多个 CPP 文件包含的头文件中来实现的。</p>
+<p>不过，这并不意味着函数模板默认就使用内联替换。是否以及何时在调用点对函数模板的函数体做内联替换、而不是采用通常的函数调用机制，完全取决于编译器。也许令人惊讶的是，在估计把某个调用内联是否能带来净性能提升方面，编译器往往比程序员判断得更准。因此，编译器对 <code>inline</code> 的具体策略因编译器而异，甚至取决于某次具体编译所选的选项。</p>
+<p>尽管如此，借助适当的性能监测工具，程序员可能掌握比编译器更好的信息，因而可能希望推翻编译器的决定（例如，针对特定平台——比如手机——或特定输入来调优软件时）。有时这只能通过编译器特有的属性（如 <code>noinline</code> 或 <code>always_inline</code>）来实现。</p>
+<p>这里值得指出的是，函数模板的<strong>完全特化</strong>（full specialization）在这方面表现得就像普通函数：除非把它们定义为 <code>inline</code>，否则它们的定义只能出现一次（见 16.3 节，原书第 338 页）。关于这个话题更广泛、更详细的概述，另见附录 A。</p>
+<h2 id="93-预编译头文件">9.3 预编译头文件<a class="headerlink" href="#93-预编译头文件" title="Permanent link">&para;</a></h2>
+<p>即使没有模板，C++ 头文件也可能变得非常大，因而编译起来很费时间。模板加剧了这一趋势，而等待编译的程序员们的抱怨声，在许多情况下促使厂商实现了一种通常称为<strong>预编译头文件</strong>（precompiled header，PCH）的方案。该方案在标准范围之外运作，依赖厂商特有的选项。关于如何创建和使用预编译头文件的细节，我们留给那些具备此特性的 C++ 编译系统的文档去说明，不过了解一下它的工作原理仍然是有用的。</p>
+<p>编译器翻译一个文件时，是从文件开头开始，一直处理到末尾。当它处理文件中的每个记号（这些记号也可能来自被 <code>#include</code> 的文件）时，它会调整自己的内部状态，包括诸如向符号表中添加条目、以便日后查找这类操作。在此过程中，编译器还可能把代码生成到目标文件中。</p>
+<p>预编译头文件方案依赖于这样一个事实：代码可以被组织成许多文件都以相同的若干行代码开头。为便于论证，我们假定每个待编译的文件都以相同的 N 行代码开头。我们可以先编译这 N 行，并把编译器此时完整的状态保存到一个预编译头文件中。然后，对程序中的每个文件，我们都可以重新加载这个保存的状态，并从第 N+1 行开始编译。这里值得注意的是，重新加载已保存的状态这一操作，可能比真正编译前 N 行快上几个数量级。然而，首次保存状态通常比仅仅编译这 N 行更费时，代价的增加大致在 20% 到 200% 之间。</p>
+<p>有效利用预编译头文件的关键，是尽可能确保各文件以尽量多的相同代码行开头。在实践中，这意味着这些文件必须以相同的 <code>#include</code> 指令开头，而这些指令（如前所述）占掉了我们相当大一部分构建时间。因此，注意头文件被包含的顺序可能非常有益。例如，下面两个文件：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;list&gt;</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>和</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;list&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>就不能使用预编译头文件，因为这两个源文件没有共同的初始状态。</p>
+<p>有些程序员认为，多包含一些不必要的头文件，总比错过用预编译头文件加速某个文件翻译的机会要好。这种决定可以大大简化包含策略的管理。例如，创建一个名为 <code>std.hpp</code>、包含所有标准头文件的头文件通常相当简单：<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;deque&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;list&gt;</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>然后这个文件就可以被预编译，之后每个使用标准库的程序文件都可以简单地这样开头：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"std.hpp"</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>通常这要编译好一会儿，但在内存充足的系统上，预编译头文件方案能让它被处理得比几乎任何一个未经预编译的单个标准头文件所需要的都快得多。标准头文件在这方面特别方便，因为它们很少变动，因此我们 <code>std.hpp</code> 文件的预编译头只需构建一次。否则，预编译头通常是一个项目依赖配置的一部分（例如，由流行的 <code>make</code> 工具或集成开发环境（IDE）的项目构建工具按需更新）。</p>
+<p>管理预编译头文件的一种颇具吸引力的做法，是创建分层的预编译头：从使用最广泛、最稳定的头文件（例如我们的 <code>std.hpp</code> 头文件），一直到那些预计不会总是变动、因而仍然值得预编译的头文件。不过，如果某些头文件正处于频繁开发之中，为它们创建预编译头所花的时间可能比复用它们所省下的还多。这种做法的一个关键概念是：为较稳定层次构建的预编译头可以被复用，以缩短较不稳定头文件的预编译时间。例如，假设除了我们的 <code>std.hpp</code> 头文件（已经预编译好）之外，我们还定义了一个 <code>core.hpp</code> 头文件，它包含一些项目特有的、但仍达到一定稳定程度的额外设施：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"std.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"core_data.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"core_algos.hpp"</span>
+<span class="p">...</span>
+</code></pre></div>
+<p>由于这个文件以 <code>#include "std.hpp"</code> 开头，编译器可以加载与之关联的预编译头，并从下一行继续，而不必重新编译所有标准头文件。该文件被完全处理之后，就可以产出一个新的预编译头。此后，应用程序只要用 <code>#include "core.hpp"</code>，就能快速获得大量功能，因为编译器可以加载后一个预编译头。</p>
+<h2 id="94-解码错误小说">9.4 解码“错误小说”<a class="headerlink" href="#94-解码错误小说" title="Permanent link">&para;</a></h2>
+<p>普通的编译错误通常相当简洁、切中要害。例如，当编译器说“<code>class X has no member 'fun'</code>”时，我们通常不难看出代码哪里出了问题（比如我们可能把 <code>run</code> 误写成了 <code>fun</code>）。模板则不然。让我们看几个例子。</p>
+<p><strong>简单类型不匹配</strong></p>
+<p>考虑下面这个使用 C++ 标准库、相对简单的例子：</p>
+<p><em>basics/errornovel1.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;map&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">coll</span><span class="p">;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="w">  </span><span class="c1">// 在 coll 中查找第一个非空字符串：</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">find_if</span><span class="w"> </span><span class="p">(</span><span class="n">coll</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">coll</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
+<span class="w">                           </span><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                             </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">                           </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>它包含一个相当小的错误：在用来查找集合中第一个匹配字符串的 lambda 里，我们拿元素与一个给定的字符串作比较。然而，map 中的元素是键/值对，所以我们应当预期得到的是 <code>std::pair&lt;std::string const, double&gt;</code>。</p>
+<p>某个流行的 GNU C++ 编译器版本报告出如下错误：</p>
+<div class="language-text highlight"><pre><span></span><code>1  In file included from /cygdrive/p/gcc/gcc61-include/bits/stl_algobase.h:71:0,
+2                   from /cygdrive/p/gcc/gcc61-include/bits/char_traits.h:39,
+3                   from /cygdrive/p/gcc/gcc61-include/string:40,
+4                   from errornovel1.cpp:1:
+5  /cygdrive/p/gcc/gcc61-include/bits/predefined_ops.h: In instantiation of 'bool __gnu_cxx::__ops::_Iter_pred&lt;_Predicate&gt;::operator()(_Iterator) [with _Iterator = std::_Rb_tree_iterator&lt;std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt; &gt;; _Predicate = main()::&lt;lambda(const string&amp;)&gt;]':
+6  /cygdrive/p/gcc/gcc61-include/bits/stl_algo.h:104:42:   required from '_InputIterator std::__find_if(_InputIterator, _InputIterator, _Predicate, std::input_iterator_tag) [with _InputIterator = std::_Rb_tree_iterator&lt;std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt; &gt;; _Predicate = __gnu_cxx::__ops::_Iter_pred&lt;main()::&lt;lambda(const string&amp;)&gt; &gt;]'
+7  /cygdrive/p/gcc/gcc61-include/bits/stl_algo.h:161:23:   required from '_Iterator std::__find_if(_Iterator, _Iterator, _Predicate) [with _Iterator = std::_Rb_tree_iterator&lt;std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt; &gt;; _Predicate = __gnu_cxx::__ops::_Iter_pred&lt;main()::&lt;lambda(const string&amp;)&gt; &gt;]'
+8  /cygdrive/p/gcc/gcc61-include/bits/stl_algo.h:3824:28:   required from '_IIter std::find_if(_IIter, _IIter, _Predicate) [with _IIter = std::_Rb_tree_iterator&lt;std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt; &gt;; _Predicate = main()::&lt;lambda(const string&amp;)&gt;]'
+9  errornovel1.cpp:13:29:   required from here
+10 /cygdrive/p/gcc/gcc61-include/bits/predefined_ops.h:234:11: error: no match for call to '(main()::&lt;lambda(const string&amp;)&gt;) (std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt;&amp;)'
+11   { return bool(_M_pred(*__it)); }
+12            ^~~~~~~~~~~~~~~~~~~~
+13 /cygdrive/p/gcc/gcc61-include/bits/predefined_ops.h:234:11: note: candidate: bool (*)(const string&amp;) {aka bool (*)(const std::__cxx11::basic_string&lt;char&gt;&amp;)} &lt;conversion&gt;
+14 /cygdrive/p/gcc/gcc61-include/bits/predefined_ops.h:234:11: note:   candidate expects 2 arguments, 2 provided
+15 errornovel1.cpp:11:52: note: candidate: main()::&lt;lambda(const string&amp;)&gt;
+16                              [] (std::string const&amp; s) {
+17                                                      ^
+18 errornovel1.cpp:11:52: note:   no known conversion for argument 1 from 'std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt;' to 'const string&amp; {aka const std::__cxx11::basic_string&lt;char&gt;&amp;}'
+</code></pre></div>
+<p>这样的消息看上去像小说多过像诊断信息。它还可能让人不堪重负，以至于打击模板新手。不过，经过一些练习，这类消息会变得可控，而且错误至少还算比较容易定位。</p>
+<p>这条错误消息的第一部分说明：错误发生在某个函数模板实例中，该实例位于内部的 <code>predefined_ops.h</code> 头文件深处，而该头文件是经由若干其他头文件从 <code>errornovel1.cpp</code> 包含进来的。在这一行以及接下来的若干行里，编译器报告了什么东西被以哪些实参实例化。在本例中，这一切都始于 <code>errornovel1.cpp</code> 第 13 行结束的那条语句，即：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">find_if</span><span class="w"> </span><span class="p">(</span><span class="n">coll</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">coll</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
+<span class="w">                         </span><span class="p">[]</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                           </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="w">                         </span><span class="p">});</span>
+</code></pre></div>
+<p>它导致 <code>stl_algo.h</code> 头文件第 115 行的某个 <code>find_if</code> 模板被实例化，在那里，代码</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">_IIter</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">find_if</span><span class="p">(</span><span class="n">_IIter</span><span class="p">,</span><span class="w"> </span><span class="n">_IIter</span><span class="p">,</span><span class="w"> </span><span class="n">_Predicate</span><span class="p">)</span>
+</code></pre></div>
+<p>被实例化为</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">_IIter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">_Rb_tree_iterator</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">__cxx11</span><span class="o">::</span><span class="n">basic_string</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span>
+<span class="n">_Predicate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="o">::&lt;</span><span class="n">lambda</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span>
+</code></pre></div>
+<p>编译器之所以报告这一切，是考虑到我们可能根本没料到所有这些模板都会被实例化。它让我们可以弄清导致这些实例化的事件链。</p>
+<p>不过，在我们的例子里，我们愿意相信各种模板确实都需要被实例化，我们只是想知道它为什么没成功。这一信息出现在消息的最后一部分：其中说“<code>no match for call</code>”的那部分意味着某个函数调用无法被解析，因为实参的类型与形参类型不匹配。它列出了被调用的目标</p>
+<div class="language-text highlight"><pre><span></span><code>(main()::&lt;lambda(const string&amp;)&gt;) (std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt;&amp;)
+</code></pre></div>
+<p>以及引发这个调用的代码：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kt">bool</span><span class="p">(</span><span class="n">_M_pred</span><span class="p">(</span><span class="o">*</span><span class="n">__it</span><span class="p">));</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>此外，紧随其后，含有“<code>note: candidate:</code>”的那一行解释说：只存在一个期待 <code>const string&amp;</code> 的候选类型，该候选在 <code>errornovel1.cpp</code> 第 11 行被定义为 lambda <code>[] (std::string const&amp; s)</code>；接着还给出了某个可能候选为何不匹配的原因：</p>
+<div class="language-text highlight"><pre><span></span><code>no known conversion for argument 1 from 'std::pair&lt;const std::__cxx11::basic_string&lt;char&gt;, double&gt;' to 'const string&amp; {aka const std::__cxx11::basic_string&lt;char&gt;&amp;}'
+</code></pre></div>
+<p>这描述的正是我们所遇到的问题。</p>
+<p>毫无疑问，这条错误消息本可以写得更好。真正的问题可以先于实例化历史输出；而且，与其使用像 <code>std::__cxx11::basic_string&lt;char&gt;</code> 这样完全展开的模板实例化名字，只用 <code>std::string</code> 也许就够了。但同样不可否认的是，这份诊断信息中的所有内容在某些情形下都可能有用。因此，其他编译器提供类似的信息也就不足为奇了（尽管其中一些采用了前面提到的结构化技巧）。</p>
+<p>例如，Visual C++ 编译器输出大致如下：</p>
+<div class="language-text highlight"><pre><span></span><code>1  c:\tools_root\cl\inc\algorithm(166): error C2664: 'bool main::&lt;lambda_b863c1c7cd07048816f454330789acb4&gt;::operator ()(const std::string &amp;) const': cannot convert argument 1 from 'std::pair&lt;const _Kty,_Ty&gt;' to 'const std::string &amp;'
+2          with
+3          [
+4              _Kty=std::string,
+5              _Ty=double
+6          ]
+7  c:\tools_root\cl\inc\algorithm(166): note: Reason: cannot convert from 'std::pair&lt;const _Kty,_Ty&gt;' to 'const std::string'
+8          with
+9          [
+10             _Kty=std::string,
+11             _Ty=double
+12         ]
+13 c:\tools_root\cl\inc\algorithm(166): note: No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
+14 c:\tools_root\cl\inc\algorithm(177): note: see reference to function template instantiation '_InIt std::_Find_if_unchecked&lt;std::_Tree_unchecked_iterator&lt;_Mytree&gt;,_Pr&gt;(_InIt,_InIt,_Pr &amp;)' being compiled
+15         with
+16         [
+17             _InIt=std::_Tree_unchecked_iterator&lt;std::_Tree_val&lt;std::_Tree_simple_types&lt;std::pair&lt;const std::string,double&gt;&gt;&gt;&gt;,
+18             _Mytree=std::_Tree_val&lt;std::_Tree_simple_types&lt;std::pair&lt;const std::string,double&gt;&gt;&gt;,
+19             _Pr=main::&lt;lambda_b863c1c7cd07048816f454330789acb4&gt;
+20         ]
+21 main.cpp(13): note: see reference to function template instantiation '_InIt std::find_if&lt;std::_Tree_iterator&lt;std::_Tree_val&lt;std::_Tree_simple_types&lt;std::pair&lt;const _Kty,_Ty&gt;&gt;&gt;&gt;,main::&lt;lambda_b863c1c7cd07048816f454330789acb4&gt;&gt;(_InIt,_InIt,_Pr)' being compiled
+22         with
+23         [
+24             _InIt=std::_Tree_iterator&lt;std::_Tree_val&lt;std::_Tree_simple_types&lt;std::pair&lt;const std::string,double&gt;&gt;&gt;&gt;,
+25             _Kty=std::string,
+26             _Ty=double,
+27             _Pr=main::&lt;lambda_b863c1c7cd07048816f454330789acb4&gt;
+28         ]
+</code></pre></div>
+<p>这里同样给出了实例化链，并附有信息告诉我们什么东西被哪些实参、在代码中的哪个位置实例化；而且我们看到两次</p>
+<div class="language-text highlight"><pre><span></span><code>cannot convert from 'std::pair&lt;const _Kty,_Ty&gt;' to 'const std::string'
+with
+[
+    _Kty=std::string,
+    _Ty=double
+]
+</code></pre></div>
+<p><strong>某些编译器上缺失的 const</strong></p>
+<p>遗憾的是，有时会出现这样的情况：泛型代码只在某些编译器上才有问题。考虑下面的例子：</p>
+<p><em>basics/errornovel2.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unordered_set&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Customer</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Customer</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
+<span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="n">name</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">getName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// 提供我们自己的哈希函数：</span>
+<span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">MyCustomerHash</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 注意：缺少 const 只在 g++ 和 clang 下才是错误：</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="k">operator</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="n">Customer</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hash</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">()(</span><span class="n">c</span><span class="p">.</span><span class="n">getName</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">};</span>
+
+<span class="w">  </span><span class="c1">// 并把它用于一个存放 Customer 的哈希表：</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="n">Customer</span><span class="p">,</span><span class="n">MyCustomerHash</span><span class="o">&gt;</span><span class="w"> </span><span class="n">coll</span><span class="p">;</span>
+<span class="w">  </span><span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在 Visual Studio 2013 或 2015 上，这段代码能如预期那样编译。然而在 g++ 或 clang 上，这段代码会引发可观的错误消息。例如在 g++ 6.1 上，第一条错误消息如下：</p>
+<div class="language-text highlight"><pre><span></span><code>1  In file included from /cygdrive/p/gcc/gcc61-include/bits/hashtable.h:35:0,
+2                   from /cygdrive/p/gcc/gcc61-include/unordered_set:47,
+3                   from errornovel2.cpp:2:
+4  /cygdrive/p/gcc/gcc61-include/bits/hashtable_policy.h: In instantiation of 'struct std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt;':
+5  /cygdrive/p/gcc/gcc61-include/type_traits:143:12:   required from 'struct std::__and_&lt;std::__is_fast_hash&lt;main()::MyCustomerHash&gt;, std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt; &gt;'
+6  /cygdrive/p/gcc/gcc61-include/type_traits:154:38:   required from 'struct std::__not_&lt;std::__and_&lt;std::__is_fast_hash&lt;main()::MyCustomerHash&gt;, std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt; &gt; &gt;'
+7  /cygdrive/p/gcc/gcc61-include/bits/unordered_set.h:95:63:   required from 'class std::unordered_set&lt;Customer, main()::MyCustomerHash&gt;'
+8  errornovel2.cpp:28:47:   required from here
+9  /cygdrive/p/gcc/gcc61-include/bits/hashtable_policy.h:85:34: error: no match for call to '(const main()::MyCustomerHash) (const Customer&amp;)'
+10   noexcept(declval&lt;const _Hash&amp;&gt;()(declval&lt;const _Key&amp;&gt;()))&gt;
+11            ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+12 errornovel2.cpp:22:17: note: candidate: std::size_t main()::MyCustomerHash::operator()(const Customer&amp;) &lt;near match&gt;
+13      std::size_t operator() (const Customer&amp; c) {
+14                  ^~~~~~~~
+15 errornovel2.cpp:22:17: note:   passing 'const main()::MyCustomerHash*' as 'this' argument discards qualifiers
+</code></pre></div>
+<p>紧接着还有 20 多条其他错误消息：</p>
+<div class="language-text highlight"><pre><span></span><code>16 In file included from /cygdrive/p/gcc/gcc61-include/bits/move.h:57:0,
+18                  from /cygdrive/p/gcc/gcc61-include/bits/stl_pair.h:59,
+19                  from /cygdrive/p/gcc/gcc61-include/bits/stl_algobase.h:64,
+20                  from /cygdrive/p/gcc/gcc61-include/bits/char_traits.h:39,
+21                  from /cygdrive/p/gcc/gcc61-include/string:40,
+22                  from errornovel2.cpp:1:
+23 /cygdrive/p/gcc/gcc61-include/type_traits: In instantiation of 'struct std::__not_&lt;std::__and_&lt;std::__is_fast_hash&lt;main()::MyCustomerHash&gt;, std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt; &gt; &gt;':
+24 /cygdrive/p/gcc/gcc61-include/bits/unordered_set.h:95:63:   required from 'class std::unordered_set&lt;Customer, main()::MyCustomerHash&gt;'
+25 errornovel2.cpp:28:47:   required from here
+26 /cygdrive/p/gcc/gcc61-include/type_traits:154:38: error: 'value' is not a member of 'std::__and_&lt;std::__is_fast_hash&lt;main()::MyCustomerHash&gt;, std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt; &gt;'
+27      : public integral_constant&lt;bool, !_Pp::value&gt;
+28                                        ^~~~
+29 In file included from /cygdrive/p/gcc/gcc61-include/unordered_set:48:0,
+30                  from errornovel2.cpp:2:
+31 /cygdrive/p/gcc/gcc61-include/bits/unordered_set.h: In instantiation of 'class std::unordered_set&lt;Customer, main()::MyCustomerHash&gt;':
+32 errornovel2.cpp:28:47:   required from here
+33 /cygdrive/p/gcc/gcc61-include/bits/unordered_set.h:95:63: error: 'value' is not a member of 'std::__not_&lt;std::__and_&lt;std::__is_fast_hash&lt;main()::MyCustomerHash&gt;, std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt; &gt; &gt;'
+34        typedef __uset_hashtable&lt;_Value, _Hash, _Pred, _Alloc&gt;  _Hashtable;
+35                                                                 ^~~~~~~~~~
+36 /cygdrive/p/gcc/gcc61-include/bits/unordered_set.h:102:45: error: 'value' is not a member of 'std::__not_&lt;std::__and_&lt;std::__is_fast_hash&lt;main()::MyCustomerHash&gt;, std::__detail::__is_noexcept_hash&lt;Customer, main()::MyCustomerHash&gt; &gt; &gt;'
+37        typedef typename _Hashtable::key_type key_type;
+38                                               ^~~~~~~~
+...
+</code></pre></div>
+<p>同样地，这条错误消息很难读（连找出每条消息的开头和结尾都是件苦差事）。其实质是：在头文件 <code>hashtable_policy.h</code> 深处，由</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="n">Customer</span><span class="p">,</span><span class="n">MyCustomerHash</span><span class="o">&gt;</span><span class="w"> </span><span class="n">coll</span><span class="p">;</span>
+</code></pre></div>
+<p>所要求的 <code>std::unordered_set&lt;&gt;</code> 实例化中，对</p>
+<div class="language-text highlight"><pre><span></span><code>const main()::MyCustomerHash (const Customer&amp;)
+</code></pre></div>
+<p>的调用没有匹配，而该调用出现在</p>
+<div class="language-text highlight"><pre><span></span><code>noexcept(declval&lt;const _Hash&amp;&gt;()(declval&lt;const _Key&amp;&gt;()))&gt;
+         ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~
+</code></pre></div>
+<p>的实例化中（<code>declval&lt;const _Hash&amp;&gt;()</code> 是一个类型为 <code>main()::MyCustomerHash</code> 的表达式）。一个可能的“近似匹配”候选是</p>
+<div class="language-text highlight"><pre><span></span><code>std::size_t main()::MyCustomerHash::operator()(const Customer&amp;)
+</code></pre></div>
+<p>它被声明为</p>
+<div class="language-text highlight"><pre><span></span><code>std::size_t operator() (const Customer&amp; c) {
+            ^~~~~~~~
+</code></pre></div>
+<p>而最后一条提示说明了问题所在：</p>
+<div class="language-text highlight"><pre><span></span><code>passing 'const main()::MyCustomerHash*' as 'this' argument discards qualifiers
+</code></pre></div>
+<p>你能看出问题出在哪儿吗？<code>std::unordered_set</code> 类模板的这个实现要求：哈希对象的函数调用运算符必须是一个 <code>const</code> 成员函数（另见 11.1.1 节，原书第 159 页）。当情况并非如此时，错误就会在算法内部深处冒出来。</p>
+<p>其他所有错误消息都是由第一条级联而来的，只要给哈希函数的运算符简单加上 <code>const</code> 限定符，它们就都消失了：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="nf">operator</span><span class="p">()</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Customer</span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Clang 3.9 在第一条错误消息的末尾给出了稍好一点的提示：哈希函子的 <code>operator()</code> 未被标记为 <code>const</code>：</p>
+<div class="language-text highlight"><pre><span></span><code>...
+errornovel2.cpp:28:47: note: in instantiation of template class 'std::unordered_set&lt;Customer, MyCustomerHash, std::equal_to&lt;Customer&gt;, std::allocator&lt;Customer&gt; &gt;' requested here
+  std::unordered_set&lt;Customer,MyCustomerHash&gt; coll;
+                                               ^
+errornovel2.cpp:22:17: note: candidate function not viable: 'this' argument has type 'const MyCustomerHash', but method is not marked const
+    std::size_t operator() (const Customer&amp; c) {
+                ^
+</code></pre></div>
+<p>注意，clang 在这里提到了诸如 <code>std::allocator&lt;Customer&gt;</code> 这样的默认模板实参，而 gcc 则把它们略去了。</p>
+<p>如你所见，手边备有不止一个编译器来测试代码往往是有帮助的。这不仅有助于你写出可移植性更好的代码，而且当某个编译器给出格外晦涩难懂的错误消息时，另一个编译器也许能提供更多线索。</p>
+<h2 id="95">9.5 后记<a class="headerlink" href="#95" title="Permanent link">&para;</a></h2>
+<p>把源代码组织到头文件和 CPP 文件中，是单一定义规则（one-definition rule，ODR）各种表现形式的实际结果。关于这条规则的详尽讨论见附录 A。</p>
+<p>包含模型是一种务实的答案，它在很大程度上是由 C++ 编译器实现中的既有实践所决定的。然而，最早的 C++ 实现并非如此：模板定义的包含是隐式的，这造成了某种分离的假象（关于这个最初模型的细节，见第 14 章）。</p>
+<p>第一个 C++ 标准（[C++98]）通过导出模板（exported templates），为模板编译的分离模型（separation model）提供了显式支持。分离模型允许把标记为 <code>export</code> 的模板声明放在头文件中，而把相应的定义放在 CPP 文件中，这与非模板代码的声明与定义非常相似。与包含模型不同，这个模型是一个理论模型，并不基于任何已有的实现，而实现本身也远比 C++ 标准化委员会预想的复杂。从提出到看见第一个实现发布（2002 年 5 月），花了五年多的时间，而此后的若干年里也没有再出现其他实现。为了让 C++ 标准更好地与既有实践保持一致，C++ 标准化委员会从 C++11 中移除了导出模板。有兴趣进一步了解分离模型的细节（以及陷阱）的读者，推荐阅读本书第一版的 6.3 节和 10.3 节（[VandevoordeJosuttisTemplates1st]）。</p>
+<p>有时人们会忍不住设想一些办法，去扩展预编译头文件的概念，使得一次编译可以加载不止一个头文件。原则上，这可以实现更细粒度的预编译。这里的障碍主要在于预处理器：一个头文件中的宏可能彻底改变后续头文件的含义。然而，一个文件一旦被预编译，宏处理就已经完成，而要针对其他头文件引起的预处理效果去“打补丁”修改预编译头文件，几乎不切实际。一种称为模块（modules）的新语言特性（见 17.11 节，原书第 366 页）有望在不太遥远的将来被加入 C++，以解决这个问题（宏定义不能泄漏进模块接口）。</p>
+<h2 id="96">9.6 小结<a class="headerlink" href="#96" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>模板的包含模型是组织模板代码时使用最广泛的模型。其他方案在第 14 章讨论。</p>
+</li>
+<li>
+<p>只有函数模板的完全特化，在类或结构体之外的头文件中定义时才需要 <code>inline</code>。</p>
+</li>
+<li>
+<p>要利用预编译头文件，务必让 <code>#include</code> 指令保持相同的顺序。</p>
+</li>
+<li>
+<p>调试带有模板的代码可能颇具挑战性。</p>
+</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>在某些实现中，这个字符串是经过修饰的（用实参的类型和外围作用域的名字进行编码，以便与其他名字区分），但有解修饰工具可以把它还原成人类可读的文本。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>理论上，标准头文件并不真的需要对应物理文件。然而在实践中它们确实如此，而且这些文件非常大。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch08/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 8 章　编译期编程">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 8 章　编译期编程
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch10/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 10 章　模板基本术语">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 10 章　模板基本术语
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

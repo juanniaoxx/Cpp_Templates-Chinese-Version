@@ -1,0 +1,2882 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch01/">
+      
+      
+      
+        <link rel="next" href="../ch02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 1 章 函数模板 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第1章-函数模板" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 1 章　函数模板
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="./">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-函数模板初探" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 函数模板初探
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 函数模板初探">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-定义模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.1 定义模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-使用模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.2 使用模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-两阶段翻译" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.3 两阶段翻译
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#编译与链接" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译与链接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-模板实参推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 模板实参推导
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 模板实参推导">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#推导过程中的类型转换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推导过程中的类型转换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#默认实参的类型推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        默认实参的类型推导
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-多个模板形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 多个模板形参
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 多个模板形参">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-用于返回类型的模板形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 用于返回类型的模板形参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-推导返回类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 推导返回类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-以公共类型作为返回类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3 以公共类型作为返回类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-默认模板实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 默认模板实参
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-函数模板的重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 函数模板的重载
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-可是我们难道不应该" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 可是，我们难道不应该……？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 可是，我们难道不应该……？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-传值还是传引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 传值还是传引用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-为什么不用-inline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.2 为什么不用 inline？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-为什么不用-constexpr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.3 为什么不用 constexpr？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-函数模板初探" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 函数模板初探
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 函数模板初探">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-定义模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.1 定义模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-使用模板" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.2 使用模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-两阶段翻译" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1.3 两阶段翻译
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#编译与链接" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译与链接
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-模板实参推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 模板实参推导
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 模板实参推导">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#推导过程中的类型转换" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        推导过程中的类型转换
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#默认实参的类型推导" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        默认实参的类型推导
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-多个模板形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 多个模板形参
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 多个模板形参">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131-用于返回类型的模板形参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 用于返回类型的模板形参
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132-推导返回类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 推导返回类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133-以公共类型作为返回类型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3 以公共类型作为返回类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-默认模板实参" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 默认模板实参
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-函数模板的重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 函数模板的重载
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-可是我们难道不应该" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 可是，我们难道不应该……？
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 可是，我们难道不应该……？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-传值还是传引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 传值还是传引用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-为什么不用-inline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.2 为什么不用 inline？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-为什么不用-constexpr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.3 为什么不用 constexpr？
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-小结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第1章-函数模板">第 1 章　函数模板<a class="headerlink" href="#第1章-函数模板" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 1 · Function Templates</div>
+
+<div class="chap-meta"><span>约 7542 字</span><span>阅读约 18 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 1 章 Function Templates（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章从最简单的函数模板开始，建立全书后续反复使用的基本概念：</p>
+<ol>
+<li><strong>模板是什么</strong>：1.1 用一个 max() 模板说明模板的定义、实例化与使用，并解释两阶段翻译。</li>
+<li><strong>类型从哪里来</strong>：1.2 说明调用时如何从实参推导模板实参。</li>
+<li><strong>多个参数与返回类型</strong>：1.3 讨论多个模板形参、返回类型推导，以及用公共类型作为返回类型。</li>
+<li><strong>默认实参与重载</strong>：1.4–1.5 介绍默认模板实参，以及函数模板参与重载时的规则。</li>
+<li><strong>常见疑问</strong>：1.6 回答按值还是按引用、为什么不用 inline、为什么不用 constexpr 等问题。</li>
+</ol>
+</div>
+<p>本章介绍函数模板。函数模板是经过参数化的函数，因此它们代表的是一族函数。</p>
+<h2 id="11-函数模板初探">1.1 函数模板初探<a class="headerlink" href="#11-函数模板初探" title="Permanent link">&para;</a></h2>
+<p><strong>函数模板</strong>（function template）提供了一种可以在不同类型上调用的函数行为。换句话说，一个函数模板表示的是一族函数。它的写法看起来很像普通的函数，只是函数中的某些元素被留作未定：这些元素被参数化了。为了说明这一点，我们来看一个简单的例子。</p>
+<h3 id="111-定义模板">1.1.1 定义模板<a class="headerlink" href="#111-定义模板" title="Permanent link">&para;</a></h3>
+<p>下面是一个返回两个值中较大者的函数模板：</p>
+<p><em>basics/max1.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// 如果 b &lt; a 则返回 a，否则返回 b</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这个模板定义规定了这样一族函数：它们返回两个值中的较大者，这两个值通过函数形参 <code>a</code> 和 <code>b</code> 传入。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> 这些形参的类型被留作开放，由<strong>模板形参</strong>（template parameter）<code>T</code> 表示。正如这个例子所示，模板形参必须用如下形式的语法来声明：</p>
+<div class="language-text highlight"><pre><span></span><code>template&lt; 逗号分隔的形参列表 &gt;
+</code></pre></div>
+<p>在我们的例子里，形参列表是 <code>typename</code> <code>T</code>。注意 <code>&lt;</code> 和 <code>&gt;</code> 这两个记号被当作括号使用，我们称它们为<strong>尖括号</strong>（angle brackets）。关键字 <code>typename</code> 引入一个<strong>类型形参</strong>（type parameter）。这是 C++ 程序中最常见的一种模板形参，但也可以有其他种类的形参，稍后我们会讨论它们（见第 3 章）。</p>
+<p>这里，类型形参是 <code>T</code>。形参名可以是任何标识符，但按惯例使用 <code>T</code>。类型形参表示一个任意类型，具体由调用者在调用函数时确定。你可以使用任何类型（基本类型、类等等），只要它提供模板所用的那些操作。在本例中，类型 <code>T</code> 必须支持 <code>operator&lt;</code>，因为 <code>a</code> 和 <code>b</code> 要用这个运算符进行比较。从 <code>max()</code> 的定义中也许不那么明显的一点是：为了能够返回值，类型 <code>T</code> 的值还必须是可拷贝的。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>由于历史原因，你也可以用关键字 <code>class</code> 代替 <code>typename</code> 来定义类型形参。在 C++98 标准的演进过程中，关键字 <code>typename</code> 出现得相对较晚。在那之前，<code>class</code> 是引入类型形参的唯一方式，而这一写法至今仍然有效。因此，模板 <code>max()</code> 可以等价地写成：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在这个语境下，二者在语义上没有区别。所以，即使这里用了 <code>class</code>，<strong>模板实参</strong>（template argument）也可以是任何类型。不过，由于这里的 <code>class</code> 用法可能引起误解（能替换 <code>T</code> 的并不只有类类型），在这种场合应当优先使用 <code>typename</code>。但要注意：与类类型声明不同，在声明类型形参时，关键字 <code>struct</code> 不能用来代替 <code>typename</code>。</p>
+<h3 id="112-使用模板">1.1.2 使用模板<a class="headerlink" href="#112-使用模板" title="Permanent link">&para;</a></h3>
+<p>下面的程序展示了如何使用 <code>max()</code> 函数模板：</p>
+<p><em>basics/max1.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"max1.hpp"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"max(7,i):   "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">f1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.4</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">double</span><span class="w"> </span><span class="n">f2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">-6.7</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"max(f1,f2): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">f1</span><span class="p">,</span><span class="n">f2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mathematics"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"math"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"max(s1,s2): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span><span class="n">s2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在程序中，<code>max()</code> 被调用了三次：一次针对两个 <code>int</code>，一次针对两个 <code>double</code>，一次针对两个 <code>std::string</code>。每一次都会计算最大值。结果，程序产生如下输出：</p>
+<div class="language-text highlight"><pre><span></span><code>max(7,i):   42
+max(f1,f2): 3.4
+max(s1,s2): mathematics
+</code></pre></div>
+<p>注意，对 <code>max()</code> 模板的每次调用都带上了 <code>::</code> 限定。这是为了确保找到的是全局命名空间中的 <code>max()</code> 模板。标准库中也有一个 <code>std::max()</code> 模板，在某些情况下它可能被调用，或者导致二义性。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
+<p>模板并不会被编译成一个能处理任何类型的单一实体。相反，对于使用该模板的每一种类型，都会从模板生成不同的实体。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 因此，<code>max()</code> 针对上述三种类型分别编译。例如，<code>max()</code> 的第一次调用</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="p">...</span>
+<span class="n">max</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="n">i</span><span class="p">)</span>
+</code></pre></div>
+<p>以 <code>int</code> 作为模板形参 <code>T</code> 来使用该函数模板。因此，它的语义等同于调用下面这段代码：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">max</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>用具体类型替换模板形参的过程称为<strong>实例化</strong>（instantiation）。实例化的结果是得到模板的一个<strong>实例</strong>（instance）。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+<p>注意，仅仅使用一个函数模板就可能触发这样的实例化过程。程序员不必单独请求实例化。</p>
+<p>同样，<code>max()</code> 的其他调用会分别针对 <code>double</code> 和 <code>std::string</code> 实例化 <code>max</code> 模板，就好像它们各自被单独声明和实现过一样：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="nf">max</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">max</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">);</span>
+</code></pre></div>
+<p>还要注意，只要生成的代码有效，<code>void</code> 也是合法的模板实参。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">foo</span><span class="p">(</span><span class="n">T</span><span class="o">*</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">vp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="n">foo</span><span class="p">(</span><span class="n">vp</span><span class="p">);</span><span class="w">                       </span><span class="c1">// OK：推导出 void foo(void*)</span>
+</code></pre></div>
+<h3 id="113-两阶段翻译">1.1.3 两阶段翻译<a class="headerlink" href="#113-两阶段翻译" title="Permanent link">&para;</a></h3>
+<p>如果试图用一个并不支持模板内部所用全部操作的类型去实例化模板，就会导致编译期错误。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">complex</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">c1</span><span class="p">,</span><span class="w"> </span><span class="n">c2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 不提供 operator&lt;</span>
+<span class="p">...</span>
+<span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span><span class="n">c2</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 编译期 ERROR</span>
+</code></pre></div>
+<p>因此，模板是分两个阶段「编译」的：</p>
+<ol>
+<li>在定义时、且不进行实例化的情况下，会忽略模板形参，检查模板代码本身是否正确。这包括：<ul>
+<li>发现语法错误，例如缺少分号。</li>
+<li>发现使用了不依赖于模板形参的未知名字（类型名、函数名等）。</li>
+<li>检查不依赖于模板形参的<strong>静态断言</strong>（static assertion）。</li>
+</ul>
+</li>
+<li>在实例化时，（再次）检查模板代码，以确保所有代码都有效。也就是说，尤其是此时，所有依赖于模板形参的部分都会被复查。例如：</li>
+</ol>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">undeclared</span><span class="p">();</span><span class="w">                     </span><span class="c1">// 若 undeclared() 未知，则第一阶段编译期错误</span>
+<span class="w">  </span><span class="n">undeclared</span><span class="p">(</span><span class="n">t</span><span class="p">);</span><span class="w">                    </span><span class="c1">// 若 undeclared(T) 未知，则第二阶段编译期错误</span>
+<span class="w">  </span><span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">   </span><span class="c1">// 若 sizeof(int)&lt;=10 则总是失败</span>
+<span class="w">                </span><span class="s">"int too small"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w">     </span><span class="c1">// 若为大小 &lt;=10 的 T 实例化则失败</span>
+<span class="w">                </span><span class="s">"T too small"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>名字会被检查两次这一事实称为<strong>两阶段查找</strong>（two-phase lookup），14.3.1 节（第 249 页）将详细讨论。</p>
+<p>注意，有些编译器并不执行第一阶段的完整检查。<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> 因此，在模板代码至少被实例化一次之前，你可能看不到一些一般性的问题。</p>
+<h3 id="编译与链接">编译与链接<a class="headerlink" href="#编译与链接" title="Permanent link">&para;</a></h3>
+<p>两阶段翻译给模板的实际处理带来了一个重要问题：当函数模板以触发其实例化的方式被使用时，编译器（在某个时刻）需要看到该模板的定义。这打破了普通函数通常的编译与链接分工——对普通函数而言，只要看到函数的声明就足以编译对它的调用。处理这个问题的方法将在第 9 章讨论。目前，我们采用最简单的做法：把每个模板都实现在头文件中。</p>
+<h2 id="12-模板实参推导">1.2 模板实参推导<a class="headerlink" href="#12-模板实参推导" title="Permanent link">&para;</a></h2>
+<p>当我们用某些实参调用 <code>max()</code> 这样的函数模板时，模板形参由我们传入的实参决定。如果我们把两个 <code>int</code> 传给形参类型 <code>T</code>，C++ 编译器就必须断定 <code>T</code> 是 <code>int</code>。</p>
+<p>然而，<code>T</code> 可能只是类型的「一部分」。例如，如果我们把 <code>max()</code> 声明为使用常量引用：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>并传入 <code>int</code>，<code>T</code> 仍然被推导为 <code>int</code>，因为函数形参与 <code>int const&amp;</code> 匹配。</p>
+<h3 id="推导过程中的类型转换">推导过程中的类型转换<a class="headerlink" href="#推导过程中的类型转换" title="Permanent link">&para;</a></h3>
+<p>注意，在类型推导过程中，自动类型转换是受限的：</p>
+<ul>
+<li>当<strong>调用形参</strong>（call parameter）声明为引用时，即使是<strong>平凡转换</strong>（trivial conversion）也不适用于类型推导。用同一模板形参 <code>T</code> 声明的两个实参必须精确匹配。</li>
+<li>当调用形参声明为按值传递时，只支持会发生<strong>退化</strong>（decay）的平凡转换：<code>const</code> 或 <code>volatile</code> 限定被忽略，引用转换为被引用的类型，原始数组或函数转换为相应的指针类型。对于用同一模板形参 <code>T</code> 声明的两个实参，退化后的类型必须匹配。例如：</li>
+</ul>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+
+<span class="p">...</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="n">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span><span class="w">        </span><span class="c1">// OK：T 被推导为 int</span>
+<span class="n">max</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span><span class="w">        </span><span class="c1">// OK：T 被推导为 int</span>
+<span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="n">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">);</span><span class="w">       </span><span class="c1">// OK：T 被推导为 int</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">arr</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+<span class="n">foo</span><span class="p">(</span><span class="o">&amp;</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">arr</span><span class="p">);</span><span class="w">     </span><span class="c1">// OK：T 被推导为 int*</span>
+</code></pre></div>
+<p>然而，下面这些则是错误：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">      </span><span class="c1">// ERROR：T 可被推导为 int 或 double</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="n">foo</span><span class="p">(</span><span class="s">"hello"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">);</span><span class="w">  </span><span class="c1">// ERROR：T 可被推导为 char const[6] 或 std::string</span>
+</code></pre></div>
+<p>处理这类错误有三种方式：</p>
+<ol>
+<li>
+<p>对实参进行类型转换，使二者匹配：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">max</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">    </span><span class="c1">// OK</span>
+</code></pre></div>
+</li>
+<li>
+<p>显式指定（或限定）<code>T</code> 的类型，以阻止编译器尝试类型推导：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">max</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">                 </span><span class="c1">// OK</span>
+</code></pre></div>
+</li>
+<li>
+<p>规定这些形参可以具有不同的类型。</p>
+</li>
+</ol>
+<p>1.3 节（第 9 页）将详细说明这些方案。7.2 节（第 108 页）和第 15 章将详细讨论类型推导过程中类型转换的规则。</p>
+<h3 id="默认实参的类型推导">默认实参的类型推导<a class="headerlink" href="#默认实参的类型推导" title="Permanent link">&para;</a></h3>
+<p>还要注意，类型推导对默认调用实参不起作用。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">f</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// OK：推导出 T 为 int，因此调用 f&lt;int&gt;(1)</span>
+<span class="n">f</span><span class="p">();</span><span class="w">    </span><span class="c1">// ERROR：无法推导 T</span>
+</code></pre></div>
+<p>为了支持这种情况，还必须为模板形参声明一个<strong>默认实参</strong>（default argument），这将在 1.4 节（第 13 页）讨论：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">f</span><span class="p">();</span><span class="w">   </span><span class="c1">// OK</span>
+</code></pre></div>
+<h2 id="13-多个模板形参">1.3 多个模板形参<a class="headerlink" href="#13-多个模板形参" title="Permanent link">&para;</a></h2>
+<p>到目前为止我们看到，函数模板有两组不同的形参：</p>
+<ol>
+<li>
+<p>模板形参，在函数模板名字之前的尖括号中声明：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w">    </span><span class="c1">// T 是模板形参</span>
+</code></pre></div>
+</li>
+<li>
+<p>调用形参，在函数模板名字之后的圆括号中声明：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w">        </span><span class="c1">// a 和 b 是调用形参</span>
+</code></pre></div>
+</li>
+</ol>
+<p>模板形参的个数可以任意多。例如，你可以为两个可能不同类型的调用形参定义 <code>max()</code> 模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">T1</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">   </span><span class="c1">// OK，但返回类型由第一个实参的类型决定</span>
+</code></pre></div>
+<p>能够向 <code>max()</code> 模板传入不同类型的形参看起来是件好事，但正如这个例子所示，它带来了一个问题。如果你把其中一个形参类型用作返回类型，那么另一个形参对应的实参可能会被转换为这个类型，而不管调用者的意图如何。于是，返回类型取决于调用实参的顺序。66.66 与 42 的最大值是 <code>double</code> 类型的 66.66，而 42 与 66.66 的最大值则是 <code>int</code> 类型的 66。</p>
+<p>C++ 提供了多种处理这一问题的方式：</p>
+<ul>
+<li>为返回类型引入第三个模板形参。</li>
+<li>让编译器自己找出返回类型。</li>
+<li>把返回类型声明为两个形参类型的「<strong>公共类型</strong>（common type）」。</li>
+</ul>
+<p>下面逐一讨论这些方案。</p>
+<h3 id="131-用于返回类型的模板形参">1.3.1 用于返回类型的模板形参<a class="headerlink" href="#131-用于返回类型的模板形参" title="Permanent link">&para;</a></h3>
+<p>前面的讨论表明，<strong>模板实参推导</strong>（template argument deduction）让我们可以用与调用普通函数完全相同的语法来调用函数模板：我们不必显式指定与模板形参相对应的类型。</p>
+<p>不过我们也提到过，可以显式指定模板形参所用的类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">    </span><span class="c1">// 将 T 实例化为 double</span>
+</code></pre></div>
+<p>当模板形参与调用形参之间没有联系、模板形参无法被确定时，就必须在调用处显式指定模板实参。例如，你可以引入第三个模板实参类型来定义函数模板的返回类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="o">&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</code></pre></div>
+<p>然而，模板实参推导并不考虑返回类型，<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> 而 <code>RT</code> 也没有出现在函数调用形参的类型中。因此，<code>RT</code> 无法被推导出来。<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup></p>
+<p>其结果是，你必须显式指定模板实参列表。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="o">&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="kt">double</span><span class="p">,</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">    </span><span class="c1">// OK，但很繁琐</span>
+</code></pre></div>
+<p>到目前为止，我们看到的要么是全部显式给出函数模板实参的情形，要么是一个都不给出的情形。另一种做法是只显式指定最前面的若干实参，让推导过程得出其余部分。一般而言，你必须一直指定到最后一个无法隐式确定的实参类型为止。因此，如果我们把例子中模板形参的顺序改变一下，调用者就只需指定返回类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">)</span><span class="w">    </span><span class="c1">// OK：返回类型为 double，T1 和 T2 被推导</span>
+</code></pre></div>
+<p>在这个例子中，调用 <code>max&lt;double&gt;</code> 把 <code>RT</code> 显式设为 <code>double</code>，而形参 <code>T1</code> 和 <code>T2</code> 则由实参推导为 <code>int</code> 和 <code>double</code>。</p>
+<p>注意，这些修改过的 <code>max()</code> 版本并没有带来明显的好处。对于单形参版本，当传入两个类型不同的实参时，你已经可以指定形参（以及返回）类型。因此，最好保持简单，使用单形参版本的 <code>max()</code>（在随后讨论其他模板问题的各节中，我们就是这样做的）。</p>
+<p>推导过程的细节见第 15 章。</p>
+<h3 id="132-推导返回类型">1.3.2 推导返回类型<a class="headerlink" href="#132-推导返回类型" title="Permanent link">&para;</a></h3>
+<p>如果返回类型依赖于模板形参，那么推导返回类型最简单也最好的办法就是让编译器自己找出它。从 C++14 起，只要不声明任何返回类型就可以做到这一点（不过仍须把返回类型声明为 <code>auto</code>）：</p>
+<p><em>basics/maxauto.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>事实上，把返回类型写成 <code>auto</code> 而又没有相应的<strong>尾置返回类型</strong>（trailing return type，它在末尾用 <code>-&gt;</code> 引入），就表示实际的返回类型必须从函数体中的 <code>return</code> 语句推导出来。当然，从函数体推导返回类型必须是可行的。因此，函数体的代码必须可见，且多个 <code>return</code> 语句的类型必须一致。</p>
+<p>C++14 之前，要让编译器确定返回类型，只能或多或少地把函数的实现变成其声明的一部分。在 C++11 中，我们可以利用这样一个事实：尾置返回类型语法允许我们使用调用形参。也就是说，我们可以声明返回类型由 <code>operator?:</code> 产生的结果推导而来：</p>
+<p><em>basics/maxdecltype.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">b</span><span class="o">&lt;</span><span class="n">a</span><span class="o">?</span><span class="n">a</span><span class="o">:</span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里，结果类型由 <code>operator?:</code> 的规则决定，这些规则相当复杂，但一般会产生符合直觉的结果（例如，如果 <code>a</code> 和 <code>b</code> 具有不同的算术类型，就会为结果找到一个公共的算术类型）。</p>
+<p>注意，下面这段</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">b</span><span class="o">&lt;</span><span class="n">a</span><span class="o">?</span><span class="n">a</span><span class="o">:</span><span class="n">b</span><span class="p">);</span>
+</code></pre></div>
+<p>只是一个声明，因此编译器会在编译期用针对形参 <code>a</code> 和 <code>b</code> 调用 <code>operator?:</code> 的规则来确定 <code>max()</code> 的返回类型。实现并不一定要与之匹配。事实上，在声明中把 <code>true</code> 用作 <code>operator?:</code> 的条件就足够了：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="nb">true</span><span class="o">?</span><span class="n">a</span><span class="o">:</span><span class="n">b</span><span class="p">);</span>
+</code></pre></div>
+<p>然而，无论如何，这个定义都有一个明显的缺点：返回类型有可能是一个引用类型，因为在某些条件下 <code>T</code> 可能是一个引用。出于这个原因，你应当返回从 <code>T</code> 退化之后得到的类型，写法如下：</p>
+<p><em>basics/maxdecltypedecay.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">decay</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="nb">true</span><span class="o">?</span><span class="n">a</span><span class="o">:</span><span class="n">b</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">type</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>这里用到了<strong>类型萃取</strong>（type trait）<code>std::decay&lt;&gt;</code>，它把结果类型放在成员 <code>type</code> 中给出。它由标准库在 <code>&lt;type_traits&gt;</code> 中定义（见 D.5 节，第 732 页）。由于成员 <code>type</code> 是一个类型，访问它时必须用 <code>typename</code> 限定该表达式（见 5.1 节，第 67 页）。</p>
+<p>注意，用 <code>auto</code> 进行的初始化总是会发生退化。当返回类型只是 <code>auto</code> 时，这一点同样适用于返回值。<code>auto</code> 作为返回类型的行为与下面这段代码相同，其中 <code>a</code> 用 <code>i</code> 的退化类型 <code>int</code> 声明：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w">  </span><span class="c1">// ir 引用 i</span>
+</code></pre></div>
+<p>...</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ir</span><span class="p">;</span><span class="w">        </span><span class="c1">// a 被声明为类型 int 的新对象</span>
+</code></pre></div>
+<h3 id="133-以公共类型作为返回类型">1.3.3 以公共类型作为返回类型<a class="headerlink" href="#133-以公共类型作为返回类型" title="Permanent link">&para;</a></h3>
+<p>从 C++11 起，C++ 标准库提供了一种手段，用来指定选择「更通用的类型」。<code>std::common_type&lt;&gt;::type</code> 给出作为模板实参传入的两个（或多个）不同类型的「公共类型」。例如：</p>
+<p><em>basics/maxcommon.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">common_type_t</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="n">T2</span><span class="o">&gt;</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>同样，<code>std::common_type</code> 是一个类型萃取，定义在 <code>&lt;type_traits&gt;</code> 中，它给出的是一个带有 <code>type</code> 成员的结构，该成员就是结果类型。因此，它的核心用法如下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">common_type</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="n">T2</span><span class="o">&gt;::</span><span class="n">type</span><span class="w">  </span><span class="c1">// 自 C++11 起</span>
+</code></pre></div>
+<p>不过，从 C++14 起，你可以通过在这类萃取名之后追加 <code>_t</code>、并略去 <code>typename</code> 和 <code>::type</code> 来简化用法（详见第 40 页的 2.8 节），于是返回类型的定义直接写成：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">common_type_t</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="n">T2</span><span class="o">&gt;</span><span class="w">  </span><span class="c1">// 自 C++14 起等价</span>
+</code></pre></div>
+<p><code>std::common_type&lt;&gt;</code> 的实现方式用到了一些颇为巧妙的模板编程技巧，第 622 页的 26.5.2 节对此有讨论。在内部，它依据 <code>operator?:</code> 的语言规则，或者依据针对特定类型的特化，来选取结果类型。因此，<code>::max(4, 7.2)</code> 与 <code>::max(7.2, 4)</code> 都得到类型为 <code>double</code> 的同一个值 7.2。注意 <code>std::common_type&lt;&gt;</code> 还会进行<strong>退化</strong>（decay）。详见第 732 页的 D.5 节。</p>
+<h2 id="14-默认模板实参">1.4 默认模板实参<a class="headerlink" href="#14-默认模板实参" title="Permanent link">&para;</a></h2>
+<p>你也可以为模板形参定义默认值。这些值称为<strong>默认模板实参</strong>（default template argument），可用于任何种类的模板。<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> 它们甚至可以引用前面的模板形参。</p>
+<p>举例来说，如果你想在定义返回类型的方式上再结合「能够有多个形参类型」的能力（如前一小节所讨论的），就可以为返回类型引入一个模板形参 <code>RT</code>，并把两个实参的公共类型作为它的默认值。这里同样有多种选择：</p>
+<ol>
+<li>
+<p>我们可以直接使用 <code>operator?:</code>。不过，由于必须在声明调用形参 <code>a</code> 和 <code>b</code> 之前就应用 <code>operator?:</code>，我们只能使用它们的类型：</p>
+<p><em>basics/maxdefault1.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">decay_t</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="nb">true</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">T1</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">T2</span><span class="p">())</span><span class="o">&gt;&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>请再次注意 <code>std::decay_t&lt;&gt;</code> 的用法，它确保不可能返回引用。<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup></p>
+<p>还要注意，这种实现要求我们能够为所传入的类型调用默认构造函数。另有一种方案是使用 <code>std::declval</code>，不过它会让声明变得更加复杂。示例见第 166 页的 11.2.3 节。</p>
+</li>
+<li>
+<p>我们也可以借助 <code>std::common_type&lt;&gt;</code> 类型萃取来指定返回类型的默认值：</p>
+<p><em>basics/maxdefault3.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;type_traits&gt;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="p">,</span>
+<span class="w">         </span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">common_type_t</span><span class="o">&lt;</span><span class="n">T1</span><span class="p">,</span><span class="n">T2</span><span class="o">&gt;&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>同样要注意，<code>std::common_type&lt;&gt;</code> 会进行退化，因此返回值不可能成为引用。</p>
+</li>
+</ol>
+<p>在所有这些情形下，作为调用者，你现在都可以使用返回类型的默认值：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span>
+</code></pre></div>
+<p>或者在所有其他实参类型之后显式指定返回类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">double</span><span class="p">,</span><span class="kt">int</span><span class="p">,</span><span class="kt">long</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+</code></pre></div>
+<p>然而，我们再次遇到同一个问题：仅仅为了指定返回类型，就必须写出三个类型。我们真正需要的是这样一种能力——把返回类型放在第一个模板形参的位置，同时仍然能够从实参类型推导出它。原则上，即使后面跟着没有默认实参的形参，也允许前面的函数模板形参带默认实参：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">long</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>有了这个定义，你就可以这样调用，例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="kt">long</span><span class="w"> </span><span class="n">l</span><span class="p">;</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">max</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">);</span><span class="w">        </span><span class="c1">// 返回 long（返回类型所对应的模板形参的默认实参）</span>
+<span class="n">max</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span><span class="w">  </span><span class="c1">// 按显式要求返回 int</span>
+</code></pre></div>
+<p>不过，只有当一个模板形参存在「自然的」默认值时，这种做法才讲得通。而在本例中，我们需要让这个模板形参的默认实参依赖于前面的模板形参。原则上这是可行的（我们将在第 621 页的 26.5.1 节讨论），但该技术依赖类型萃取，会把定义弄得复杂。</p>
+<p>基于以上种种原因，最好也最简单的做法是让编译器去推导返回类型……</p>
+<h2 id="15-函数模板的重载">1.5 函数模板的重载<a class="headerlink" href="#15-函数模板的重载" title="Permanent link">&para;</a></h2>
+<p>与普通函数一样，函数模板也可以重载。也就是说，你可以让多个函数定义使用同一个函数名，这样当该名字出现在某次函数调用中时，C++ 编译器必须决定调用众多候选中的哪一个。即便不涉及模板，这个决定所依据的规则也可能变得相当复杂。本节讨论涉及模板时的重载。如果你不熟悉无模板重载的基本规则，请参阅附录 C，那里对重载解析（overload resolution）的规则作了相当详细的梳理。</p>
+<p>下面这段小程序演示了函数模板的重载：</p>
+<p><em>basics/max2.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 两个 int 值的最大值：</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">max</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 任意类型两个值的最大值：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span><span class="w">          </span><span class="c1">// 调用非模板版本（两个 int）</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mf">7.0</span><span class="p">,</span><span class="w"> </span><span class="mf">42.0</span><span class="p">);</span><span class="w">      </span><span class="c1">// 调用 max&lt;double&gt;（经由实参推导）</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="sc">'b'</span><span class="p">);</span><span class="w">       </span><span class="c1">// 调用 max&lt;char&gt;（经由实参推导）</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span><span class="w">        </span><span class="c1">// 调用 max&lt;int&gt;（经由实参推导）</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span><span class="w">  </span><span class="c1">// 调用 max&lt;double&gt;（不进行实参推导）</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="mf">42.7</span><span class="p">);</span><span class="w">      </span><span class="c1">// 调用非模板版本（两个 int）</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>正如这个例子所示，一个非模板函数可以与一个同名的、并且能用相同类型实例化的函数模板共存。在其他所有因素都相同的情况下，重载解析过程会优先选择非模板函数，而不是由模板生成的那个函数。第一次调用就属于这条规则：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span><span class="w">          </span><span class="c1">// 两个 int 值都完美匹配非模板函数</span>
+</code></pre></div>
+<p>然而，如果模板能够生成匹配得更好的函数，那么被选中的就是模板。<code>max()</code> 的第二、三次调用就体现了这一点：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mf">7.0</span><span class="p">,</span><span class="w"> </span><span class="mf">42.0</span><span class="p">);</span><span class="w">      </span><span class="c1">// 调用 max&lt;double&gt;（经由实参推导）</span>
+<span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="sc">'b'</span><span class="p">);</span><span class="w">       </span><span class="c1">// 调用 max&lt;char&gt;（经由实参推导）</span>
+</code></pre></div>
+<p>这里模板是更好的匹配，因为不需要把 <code>double</code> 或 <code>char</code> 转换成 <code>int</code>（重载解析的规则见第 682 页的 C.2 节）。</p>
+<p>我们也可以显式指定一个空的模板实参列表。这种语法表明：只有模板才可能完成这次调用的解析，但所有模板形参都应当从调用实参中推导出来：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span><span class="w">        </span><span class="c1">// 调用 max&lt;int&gt;（经由实参推导）</span>
+</code></pre></div>
+<p>由于自动类型转换对推导出的模板形参不予考虑，而对普通函数形参则会考虑，所以最后一次调用选用的是非模板函数（此时 <code>'a'</code> 与 <code>42.7</code> 都被转换成 <code>int</code>）：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="sc">'a'</span><span class="p">,</span><span class="w"> </span><span class="mf">42.7</span><span class="p">);</span><span class="w">      </span><span class="c1">// 只有非模板函数允许这种非平凡的转换</span>
+</code></pre></div>
+<p>一个有意思的例子是：重载求最大值的模板，使得可以只显式指定返回类型：</p>
+<p><em>basics/maxdefault4.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">RT</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="n">RT</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>现在，我们就可以这样调用 <code>max()</code>，例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">              </span><span class="c1">// 使用第一个模板</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">long</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">7.2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="c1">// 使用第二个模板</span>
+</code></pre></div>
+<p>然而，当这样调用时：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mf">7.2</span><span class="p">);</span><span class="w">  </span><span class="c1">// 错误：两个函数模板都匹配</span>
+</code></pre></div>
+<p>两个模板都匹配，这通常会让重载解析过程对任何一个都不予优先，从而产生二义性错误。因此，重载函数模板时，你应当确保对任何一次调用都只有一个模板匹配。</p>
+<p>一个有用的例子是：针对指针和普通的 C 字符串重载求最大值的模板：</p>
+<p><em>basics/max3val.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="c1">// 任意类型两个值的最大值：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 两个指针的最大值：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w">  </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 两个 C 字符串的最大值：</span>
+<span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w">  </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">);</span><span class="w">     </span><span class="c1">// 用于两个 int 值的 max()</span>
+
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hey"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"you"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">m2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span><span class="n">s2</span><span class="p">);</span><span class="w">   </span><span class="c1">// 用于两个 std::string 值的 max()</span>
+
+<span class="w">  </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">m3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">p1</span><span class="p">,</span><span class="n">p2</span><span class="p">);</span><span class="w">   </span><span class="c1">// 用于两个指针的 max()</span>
+
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"world"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">m4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">);</span><span class="w">     </span><span class="c1">// 用于两个 C 字符串的 max()</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>注意，在 <code>max()</code> 的所有重载版本中，我们都是按值传递实参。一般说来，重载函数模板时最好不要改动超出必要范围的东西。你应当把改动限制在形参个数上，或者限制在显式指定模板形参上。否则，就可能出现意想不到的后果。例如，如果你把 <code>max()</code> 模板实现成按引用传递实参，却又为两个按值传递的 C 字符串重载它，那么你就无法用三参数版本来计算三个 C 字符串中的最大值：</p>
+<p><em>basics/max3ref.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+
+<span class="c1">// 任意类型两个值的最大值（按引用传递）</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 两个 C 字符串的最大值（按值传递）</span>
+<span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">strcmp</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w">  </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 任意类型三个值的最大值（按引用传递）</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">);</span><span class="w">       </span><span class="c1">// 若 max(a,b) 采用按值传递，则出错</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="w"> </span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mi">68</span><span class="p">);</span><span class="w">     </span><span class="c1">// 正确</span>
+
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"frederic"</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"anica"</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="o">*</span><span class="w"> </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"lucas"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">auto</span><span class="w"> </span><span class="n">m2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span><span class="w"> </span><span class="n">s2</span><span class="p">,</span><span class="w"> </span><span class="n">s3</span><span class="p">);</span><span class="w">    </span><span class="c1">// 运行时错误</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>问题在于，如果你用三个 C 字符串调用 <code>max()</code>，那么语句</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">return</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+</code></pre></div>
+<p>就会变成运行期错误，因为对于 C 字符串来说，<code>max(a,b)</code> 会创建一个新的临时局部值，并以引用方式返回它，而这个临时值在 return 语句一结束时就失效了，于是留给 <code>main()</code> 的就是一个<strong>悬空引用</strong>（dangling reference）。遗憾的是，这个错误相当隐蔽，未必在所有情况下都会显现出来。<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup></p>
+<p>作为对照，请注意 <code>main()</code> 中的第一次调用并不受同样问题的影响。那里也会为实参（7、42 和 68）创建临时对象，但这些临时对象是在 <code>main()</code> 中创建的，它们会一直存活到该语句结束。</p>
+<p>这只是一个例子，说明由于重载解析的细致规则，代码的行为可能与预期不同。此外，还要确保一个函数的所有重载版本都在该函数被调用之前已经声明。这是因为，在发起相应的函数调用时，如果并非所有重载函数都可见，就可能产生影响。例如，如果在定义三参数的 <code>max()</code> 版本时还没有看到针对 <code>int</code> 的、专门的两参数 <code>max()</code> 版本的声明，那么三参数版本就会去使用两参数的那个模板版本：</p>
+<p><em>basics/max4.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="c1">// 任意类型两个值的最大值：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"max&lt;T&gt;() </span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// 任意类型三个值的最大值：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">T</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">c</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="p">),</span><span class="w"> </span><span class="n">c</span><span class="p">);</span><span class="w">  </span><span class="c1">// 即使对 int 也使用模板版本</span>
+<span class="p">}</span><span class="w">                            </span><span class="c1">// 因为下面的声明出现得</span>
+<span class="w">                             </span><span class="c1">// 太晚了：</span>
+<span class="c1">// 两个 int 值的最大值：</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"max(int,int) </span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="mi">47</span><span class="p">,</span><span class="mi">11</span><span class="p">,</span><span class="mi">33</span><span class="p">);</span><span class="w">  </span><span class="c1">// 糟糕：使用的是 max&lt;T&gt;() 而不是 max(int,int)</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>我们将在第 217 页的 13.2 节讨论细节。</p>
+<h2 id="16-可是我们难道不应该">1.6 可是，我们难道不应该……？<a class="headerlink" href="#16-可是我们难道不应该" title="Permanent link">&para;</a></h2>
+<p>即便是这些简单的函数模板示例，大概也会引出更多疑问。其中三个问题大概过于常见，值得我们在这里简要讨论一下。</p>
+<h3 id="161-传值还是传引用">1.6.1 传值还是传引用？<a class="headerlink" href="#161-传值还是传引用" title="Permanent link">&para;</a></h3>
+<p>你也许会问，为什么我们一般都把函数声明成按值传递实参，而不是使用引用。一般说来，对于除廉价的简单类型（如基本类型或 <code>std::string_view</code>）之外的类型，推荐按引用传递，因为这样不会产生不必要的拷贝。</p>
+<p>不过，出于若干理由，按值传递通常往往是更好的选择：</p>
+<ul>
+<li>
+<p>语法简单。</p>
+</li>
+<li>
+<p>编译器能优化得更好。</p>
+</li>
+<li>
+<p>移动语义常常让拷贝变得廉价。</p>
+</li>
+<li>
+<p>而且有时根本不会发生拷贝或移动。</p>
+</li>
+</ul>
+<p>此外，对于模板而言，还有一些特定因素会起作用：</p>
+<ul>
+<li>
+<p>一个模板可能同时用于简单类型和复杂类型，因此按复杂类型选定的方案，对简单类型而言可能适得其反。</p>
+</li>
+<li>
+<p>作为调用者，你通常仍然可以决定按引用传递实参，使用 <code>std::ref()</code> 和 <code>std::cref()</code>（见第 112 页的 7.3 节）。</p>
+</li>
+<li>
+<p>尽管传递字符串字面量或原始数组总是可能成为问题，但按引用传递它们往往被认为是更大的问题。</p>
+</li>
+</ul>
+<p>所有这些都将在第 7 章详细讨论。就目前而言，在本书中我们通常按值传递实参，除非某些功能只有使用引用才可能实现。</p>
+<h3 id="162-为什么不用-inline">1.6.2 为什么不用 inline？<a class="headerlink" href="#162-为什么不用-inline" title="Permanent link">&para;</a></h3>
+<p>一般说来，函数模板不必用 <code>inline</code> 声明。与普通的非内联函数不同，我们可以在一个头文件中定义非内联的函数模板，并把这个头文件包含到多个翻译单元中。</p>
+<p>这条规则唯一的例外是针对特定类型的模板完全特化（full specialization），此时生成的代码不再具有泛型性（所有模板形参都已确定）。更多细节见第 140 页的 9.2 节。</p>
+<p>从严格的语言定义角度看，<code>inline</code> 只意味着一个函数的定义可以在一个程序中出现多次。不过，它同时也被当作给编译器的一个提示：对该函数的调用应当「内联展开」。这样做在某些情形下能产生更高效的代码，但在许多其他情形下也可能让代码变得低效。如今，在没有 <code>inline</code> 关键字所隐含的这个提示时，编译器通常更善于自行作出决定。不过，编译器在决策时仍然会把 <code>inline</code> 的存在考虑进去。</p>
+<h3 id="163-为什么不用-constexpr">1.6.3 为什么不用 constexpr？<a class="headerlink" href="#163-为什么不用-constexpr" title="Permanent link">&para;</a></h3>
+<p>从 C++11 起，你可以使用 <code>constexpr</code> 让代码在编译期计算某些值。对很多模板来说，这是有意义的事。</p>
+<p>例如，为了能在编译期使用求最大值的函数，你必须这样声明它：</p>
+<p><em>basics/maxconstexpr.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T1</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T2</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">max</span><span class="w"> </span><span class="p">(</span><span class="n">T1</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>有了它，你就可以在需要编译期上下文的场合使用这个求最大值的函数模板，例如在声明原始数组的大小时：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">char</span><span class="p">),</span><span class="mi">1000u</span><span class="p">)];</span>
+</code></pre></div>
+<p>或者声明 <code>std::array&lt;&gt;</code> 的大小时：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">char</span><span class="p">),</span><span class="mi">1000u</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">arr</span><span class="p">;</span>
+</code></pre></div>
+<p>注意，我们把 <code>1000</code> 以 <code>unsigned int</code> 的形式传入，以避免模板内部比较有符号值与无符号值时的警告。</p>
+<p>第 125 页的 8.2 节将讨论使用 <code>constexpr</code> 的其他示例。不过，为了让重点保持在对基础内容的讲解上，在讨论其他模板特性时，我们通常会略去 <code>constexpr</code>。</p>
+<h2 id="17-小结">1.7 小结<a class="headerlink" href="#17-小结" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>函数模板为不同的模板实参定义了一族函数。</p>
+</li>
+<li>
+<p>当你把实参传递给依赖于模板形参的函数形参时，函数模板会推导出应当针对相应的形参类型实例化哪些模板形参。</p>
+</li>
+<li>
+<p>你可以显式限定开头的那些模板形参。</p>
+</li>
+<li>
+<p>你可以为模板形参定义默认实参。这些默认实参可以引用前面的模板形参，并且其后还可以跟着没有默认实参的形参。</p>
+</li>
+<li>
+<p>你可以重载函数模板。</p>
+</li>
+<li>
+<p>用其他函数模板重载函数模板时，你应当确保对任何一次调用都只有一个模板匹配。</p>
+</li>
+<li>
+<p>重载函数模板时，应把改动限制在显式指定模板形参上。</p>
+</li>
+<li>
+<p>在调用函数模板之前，确保编译器已经看到它的所有重载版本。</p>
+</li>
+</ul>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>注意，按照 [StepanovNotes]，<code>max()</code> 模板有意返回「<code>b &lt; a ? a : b</code>」而不是「<code>a</code> <code>&lt;</code> <code>b</code> <code>?</code> <code>b</code> <code>:</code> <code>a</code>」，以确保即使两个值等价（equivalent）而不相等（equal），函数的行为依然正确。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>在 C++17 之前，为了能够传入实参，类型 <code>T</code> 还必须是可拷贝的；但从 C++17 起，即使拷贝构造函数和移动构造函数都不可用，也可以传入临时对象（右值，见附录 B）。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>例如，如果某个实参类型定义在命名空间 <code>std</code> 中（如 <code>std::string</code>），那么按照 C++ 的名字查找规则，全局的 <code>max()</code> 模板和 <code>std</code> 中的 <code>max()</code> 模板都会被找到（见附录 C）。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>「一个实体通吃所有类型」的方案是可以设想的，但实践中并不采用（它在运行期效率更低）。所有语言规则都建立在这样一个原则之上：针对不同的模板实参生成不同的实体。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>在面向对象编程中，instance 和 instantiate 这两个词用在另一种语境下——指某个类的一个具体对象。但由于本书讲的是模板，除非特别说明，我们用这两个词来指模板的「使用」。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>例如，某些版本的 Visual C++ 编译器（如 Visual Studio 2013 和 2015）允许出现不依赖于模板形参的未声明名字，甚至允许某些语法缺陷（如缺少分号）。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>推导可以看作<strong>重载解析</strong>（overload resolution）的一部分——而重载解析同样不是基于返回类型的选择。唯一的例外是转换运算符成员的返回类型。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>在 C++ 中，返回类型也无法从调用者使用该调用的语境中推导出来。&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>在 C++11 之前，默认模板实参只允许出现在类模板中，这是函数模板发展过程中的一处历史遗留问题。&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>同样，在 C++11 中你必须写 <code>typename std::decay&lt;...&gt;::type</code>，而不能写 <code>std::decay_t&lt;...&gt;</code>（见第 40 页的 2.8 节）。&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>一般说来，符合标准的编译器甚至不被允许拒绝这段代码。&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+        
+          
+          <a href="../ch02/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 2 章　类模板">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 2 章　类模板
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>

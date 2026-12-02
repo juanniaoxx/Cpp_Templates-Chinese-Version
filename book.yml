@@ -1,0 +1,47 @@
+book:
+  title: C++ 模板：完整指南
+  en_title: 'C++ Templates: The Complete Guide'
+  edition: 第 2 版，2017
+  authors: David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor
+  publisher: Addison-Wesley
+  site_url: https://example.github.io/cpp-templates-zh/
+  repo: 
+volumes:
+  - {'no': 第1卷, zh: 基础, en: The Basics}
+  - {'no': 第2卷, zh: 深入模板, en: Templates in Depth}
+  - {'no': 第3卷, zh: 模板与设计, en: Templates and Design}
+  - {'no': 附录, zh: 参考资料, en: Appendices}
+chapters:
+  - {num: 1, src: c1.md, vol: 0, zh: "函数模板", en: "Function Templates"}
+  - {num: 2, src: c2.md, vol: 0, zh: "类模板", en: "Class Templates"}
+  - {num: 3, src: c3.md, vol: 0, zh: "非类型模板参数", en: "Nontype Template Parameters"}
+  - {num: 4, src: c4.md, vol: 0, zh: "可变参数模板", en: "Variadic Templates"}
+  - {num: 5, src: c5.md, vol: 0, zh: "棘手的细节", en: "Tricky Basics"}
+  - {num: 6, src: c6.md, vol: 0, zh: "移动语义与 enable_if<>", en: "Move Semantics and enable_if<>"}
+  - {num: 7, src: c7.md, vol: 0, zh: "按值传递还是按引用传递？", en: "By Value or by Reference?"}
+  - {num: 8, src: c8.md, vol: 0, zh: "编译期编程", en: "Compile-Time Programming"}
+  - {num: 9, src: c9.md, vol: 0, zh: "实践中的模板", en: "Using Templates in Practice"}
+  - {num: 10, src: c10.md, vol: 0, zh: "模板基本术语", en: "Basic Template Terminology"}
+  - {num: 11, src: c11.md, vol: 0, zh: "泛型库", en: "Generic Libraries"}
+  - {num: 12, src: c12.md, vol: 1, zh: "深入基础", en: "Fundamentals in Depth"}
+  - {num: 13, src: c13.md, vol: 1, zh: "模板中的名称", en: "Names in Templates"}
+  - {num: 14, src: c14.md, vol: 1, zh: "实例化", en: "Instantiation"}
+  - {num: 15, src: c15.md, vol: 1, zh: "模板实参推导", en: "Template Argument Deduction"}
+  - {num: 16, src: c16.md, vol: 1, zh: "特化与重载", en: "Specialization and Overloading"}
+  - {num: 17, src: c17.md, vol: 1, zh: "未来方向", en: "Future Directions"}
+  - {num: 18, src: c18.md, vol: 2, zh: "模板的多态威力", en: "The Polymorphic Power of Templates"}
+  - {num: 19, src: c19.md, vol: 2, zh: "实现 traits", en: "Implementing Traits"}
+  - {num: 20, src: c20.md, vol: 2, zh: "基于类型属性的重载", en: "Overloading on Type Properties"}
+  - {num: 21, src: c21.md, vol: 2, zh: "模板与继承", en: "Templates and Inheritance"}
+  - {num: 22, src: c22.md, vol: 2, zh: "桥接静态多态与动态多态", en: "Bridging Static and Dynamic Polymorphism"}
+  - {num: 23, src: c23.md, vol: 2, zh: "元编程", en: "Metaprogramming"}
+  - {num: 24, src: c24.md, vol: 2, zh: "类型列表", en: "Typelists"}
+  - {num: 25, src: c25.md, vol: 2, zh: "元组", en: "Tuples"}
+  - {num: 26, src: c26.md, vol: 2, zh: "判别联合", en: "Discriminated Unions"}
+  - {num: 27, src: c27.md, vol: 2, zh: "表达式模板", en: "Expression Templates"}
+  - {num: 28, src: c28.md, vol: 2, zh: "调试模板", en: "Debugging Templates"}
+  - {num: 'A', src: appA.md, vol: 3, zh: "单一定义规则", en: "The One-Definition Rule"}
+  - {num: 'B', src: appB.md, vol: 3, zh: "值类别", en: "Value Categories"}
+  - {num: 'C', src: appC.md, vol: 3, zh: "重载解析", en: "Overload Resolution"}
+  - {num: 'D', src: appD.md, vol: 3, zh: "标准类型工具", en: "Standard Type Utilities"}
+  - {num: 'E', src: appE.md, vol: 3, zh: "概念", en: "Concepts"}

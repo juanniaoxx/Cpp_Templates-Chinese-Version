@@ -1,0 +1,2851 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="C++ Templates: The Complete Guide · 中文译注">
+      
+      
+        <meta name="author" content="David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor">
+      
+      
+        <link rel="canonical" href="https://example.github.io/cpp-templates-zh/chapters/ch14/">
+      
+      
+        <link rel="prev" href="../ch13/">
+      
+      
+        <link rel="next" href="../ch15/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+  
+    
+      
+        <title>第 14 章 实例化 - C++ 模板：完整指南</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/book.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#第14章-实例化" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="C++ 模板：完整指南" class="md-header__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ 模板：完整指南
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 14 章　实例化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      <nav class="md-header__booknav" aria-label="主导航">
+        
+          
+            <a class="booknav-link" href="../..">首页</a>
+          
+        
+          
+            <a class="booknav-link" href="../../contents/">目录</a>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>卷</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../ch01/">第1卷　基础</a>
+                
+                  <a class="booknav-item" href="../ch12/">第2卷　深入模板</a>
+                
+                  <a class="booknav-item" href="../ch18/">第3卷　模板与设计</a>
+                
+                  <a class="booknav-item" href="../appA/">附录　参考资料</a>
+                
+              </div>
+            </details>
+          
+        
+          
+            <details class="booknav-drop">
+              <summary class="booknav-link">
+                <span>附录</span>
+                <span class="booknav-caret" aria-hidden="true"></span>
+              </summary>
+              <div class="booknav-menu">
+                
+                  <a class="booknav-item" href="../../glossary/">术语表</a>
+                
+                  <a class="booknav-item" href="../../about/">关于本书</a>
+                
+              </div>
+            </details>
+          
+        
+      </nav>
+    
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ 模板：完整指南" class="md-nav__button md-logo" aria-label="C++ 模板：完整指南" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C++ 模板：完整指南
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1卷　基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1卷　基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章　函数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章　类模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章　非类型模板参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章　可变参数模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章　棘手的细节
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章　移动语义与 enable_if<>
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章　按值传递还是按引用传递？
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章　编译期编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章　实践中的模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章　模板基本术语
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章　泛型库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2卷　深入模板
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第2卷　深入模板
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章　深入基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章　模板中的名称
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章　实例化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141-按需实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 按需实例化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-惰性实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 惰性实例化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.2 惰性实例化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1421-部分实例化与完全实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2.1 部分实例化与完全实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1422-被实例化的组成部分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2.2 被实例化的组成部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-c-的实例化模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 C++ 的实例化模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.3 C++ 的实例化模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1431-两阶段查找" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3.1 两阶段查找
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1432-实例化点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3.2 实例化点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1433-包含模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3.3 包含模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-实现方案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 实现方案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 实现方案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1441-贪婪实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4.1 贪婪实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1442-查询式实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4.2 查询式实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1443-迭代式实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4.3 迭代式实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-显式实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 显式实例化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 显式实例化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1451-手动实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5.1 手动实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1452-显式实例化声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5.2 显式实例化声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-编译期-if-语句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 编译期 if 语句
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147-标准库中的做法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7 标准库中的做法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#148-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.8 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章　模板实参推导
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章　特化与重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 17 章　未来方向
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第3卷　模板与设计
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第3卷　模板与设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 18 章　模板的多态威力
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 19 章　实现 traits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 20 章　基于类型属性的重载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 21 章　模板与继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 22 章　桥接静态多态与动态多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 23 章　元编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章　类型列表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 25 章　元组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 26 章　判别联合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 27 章　表达式模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 28 章　调试模板
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录　参考资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录　参考资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 A　单一定义规则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 B　值类别
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 C　重载解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 D　标准类型工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录 E　概念
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    附录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    附录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    术语表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    关于本书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="本页目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      本页目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141-按需实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 按需实例化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142-惰性实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 惰性实例化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.2 惰性实例化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1421-部分实例化与完全实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2.1 部分实例化与完全实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1422-被实例化的组成部分" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2.2 被实例化的组成部分
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143-c-的实例化模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 C++ 的实例化模型
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.3 C++ 的实例化模型">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1431-两阶段查找" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3.1 两阶段查找
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1432-实例化点" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3.2 实例化点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1433-包含模型" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3.3 包含模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-实现方案" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 实现方案
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.4 实现方案">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1441-贪婪实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4.1 贪婪实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1442-查询式实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4.2 查询式实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1443-迭代式实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4.3 迭代式实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145-显式实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 显式实例化
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 显式实例化">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1451-手动实例化" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5.1 手动实例化
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1452-显式实例化声明" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5.2 显式实例化声明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146-编译期-if-语句" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 编译期 if 语句
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147-标准库中的做法" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7 标准库中的做法
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#148-后记" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.8 后记
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="第14章-实例化">第 14 章　实例化<a class="headerlink" href="#第14章-实例化" title="Permanent link">&para;</a></h1>
+<div class="chap-en">Chapter 14 · Instantiation</div>
+
+<div class="chap-meta"><span>约 1.3 万字</span><span>阅读约 31 分钟</span><span>无图表</span></div>
+
+<blockquote>
+<p>原书章节：第 14 章 Instantiation（原书第 2 版，2017）<br />
+术语约定：专业术语首次出现时以「中文（English）」标注，其后按附录术语表统一；C++ 关键字、标识符、标准库组件名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章说明模板实例化在语言与实现两个层面的机制：</p>
+<ol>
+<li><strong>按需实例化</strong>：14.1 说明实例化何时发生。</li>
+<li><strong>惰性实例化</strong>：14.2 讨论部分实例化与完全实例化、被实例化的成员。</li>
+<li><strong>实例化模型</strong>：14.3 介绍两阶段查找、实例化点与包含模型。</li>
+<li><strong>实现方案</strong>：14.4 比较贪婪实例化、查询式实例化与迭代式实例化。</li>
+<li><strong>显式实例化</strong>：14.5 说明手动实例化与显式实例化声明。</li>
+<li><strong>相关主题</strong>：14.6–14.8 讨论 if 语句的编译期形式、标准库中的做法与后记。</li>
+</ol>
+</div>
+<p>模板实例化是从泛型模板定义生成类型、函数和变量的过程。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> C++ 模板的实例化概念既基础又有些微妙。造成这种微妙的一个根本原因在于，由模板生成的实体的定义不再局限于源代码中的单一位置。模板所在的位置、使用模板的位置，以及定义模板实参的位置，都会影响该实体的含义。</p>
+<p>本章说明应当如何组织源代码，以便正确使用模板。此外，我们还会概览最流行的 C++ 编译器处理模板实例化的各种方法。尽管这些方法在语义上都应当等价，但理解编译器实例化策略的基本原理仍然很有用。在构建实际软件时，每种机制都有自己的一套小怪癖；反过来，每种机制也都影响了 C++ 标准的最终规范。</p>
+<h2 id="141-按需实例化">14.1 按需实例化<a class="headerlink" href="#141-按需实例化" title="Permanent link">&para;</a></h2>
+<p>当 C++ 编译器遇到对某个模板特化的使用时，它会通过把所需的实参替换到模板形参上来创建该特化。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup> 这一过程自动完成，无需客户代码给出任何指示（就此而言，也无需模板定义给出指示）。这种<strong>按需实例化</strong>（on-demand instantiation）特性，使 C++ 模板区别于其他早期编译型语言（如 Ada 或 Eiffel）中的类似设施：这些语言有的要求显式的实例化指令，有的则使用运行期派发机制来完全避免实例化过程。它有时也被称为隐式实例化或自动实例化。</p>
+<p>按需实例化意味着，编译器在使用点往往需要访问模板及其部分成员的完整定义（换言之，不仅仅是声明）。考虑下面这个很小的源代码文件：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">;</span><span class="w">   </span><span class="c1">// #1 仅声明</span>
+
+<span class="n">C</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                  </span><span class="c1">// #2 没问题：不需要 C&lt;int&gt; 的定义</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">();</span><span class="w">                   </span><span class="c1">// #3 成员声明</span>
+<span class="p">};</span><span class="w">                              </span><span class="c1">// #4 类模板定义完成</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="w"> </span><span class="p">(</span><span class="n">C</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w">              </span><span class="c1">// #5 仅使用类模板声明</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">c</span><span class="p">.</span><span class="n">f</span><span class="p">();</span><span class="w">                      </span><span class="c1">// #6 使用类模板定义；</span>
+<span class="p">}</span><span class="w">                               </span><span class="c1">//    本翻译单元中需要 C::f() 的定义</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">C</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">f</span><span class="p">()</span><span class="w">                  </span><span class="c1">// 由于 #6 而需要的定义</span>
+<span class="p">{</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在源代码的第 1 处，只有模板的声明可用，而没有定义（这种声明有时称为<strong>前向声明</strong>（forward declaration））。与普通类的情形一样，要声明指向该类型的指针或引用，并不需要类模板的定义可见，正如第 2 处所做的那样。例如，函数 <code>g()</code> 的形参类型并不要求模板 <code>C</code> 的完整定义。然而，一旦某个组件需要知道某个模板特化的大小，或者要访问这种特化的成员，就必须能看到整个类模板定义。这就解释了为什么在源代码的第 6 处必须看到类模板定义；否则，编译器无法核实该成员存在且可访问（不是 private 或 protected）。此外，成员函数的定义也是必需的，因为第 6 处的调用要求 <code>C&lt;int&gt;::f()</code> 存在。</p>
+<p>下面还有另一个表达式，由于需要 <code>C&lt;void&gt;</code> 的大小，因此需要实例化前面的类模板：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">C</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">C</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>在这个例子中，必须进行实例化，编译器才能确定 <code>C&lt;void&gt;</code> 的大小，而 <code>new</code> 表达式需要该大小来决定分配多少存储空间。你可能会注意到，对于这个特定的模板，用来替换 <code>T</code> 的实参 <code>X</code> 的类型并不会影响模板的大小，因为无论如何 <code>C&lt;X&gt;</code> 都是空类。不过，编译器并不被要求通过分析模板定义来避免实例化（而在实践中，所有编译器确实都会执行实例化）。此外，本例中还需要实例化，以确定 <code>C&lt;void&gt;</code> 是否具有可访问的默认构造函数，并确保 <code>C&lt;void&gt;</code> 没有声明成员 <code>operator new</code> 或 <code>operator delete</code>。</p>
+<p>访问类模板成员的需求，并不总是在源代码中表现得十分明显。例如，C++ 的重载解析要求能看到候选函数各形参的类类型：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">C</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span><span class="w">                     </span><span class="c1">// 可用单个参数调用的构造函数</span>
+<span class="p">};</span><span class="w">                              </span><span class="c1">// 可能被用于隐式转换</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">candidate</span><span class="p">(</span><span class="n">C</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">);</span><span class="w">      </span><span class="c1">// #1</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">candidate</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w">         </span><span class="c1">// #2</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">candidate</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">              </span><span class="c1">// 前面两个函数声明都可以被调用</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>调用 <code>candidate(42)</code> 会解析到第 2 处的重载声明。然而，第 1 处的声明也可能被实例化，以检查它是否是该调用的可行候选（在本例中确实可行，因为单参数构造函数可以隐式地把 <code>42</code> 转换成类型 <code>C&lt;double&gt;</code> 的右值）。注意，如果编译器无需这次实例化就能解析该调用，那么它被允许（但并非必须）执行这次实例化（本例可能就是这种情况，因为隐式转换不会优先于精确匹配）。还要注意，<code>C&lt;double&gt;</code> 的实例化可能触发错误，这或许会令人意外。</p>
+<h2 id="142-惰性实例化">14.2 惰性实例化<a class="headerlink" href="#142-惰性实例化" title="Permanent link">&para;</a></h2>
+<p>到目前为止的例子所说明的要求，与使用非模板类时的要求并没有本质区别。许多用法都要求类类型是完整的（见 10.3.1 节，第 154 页）。在模板的情形下，编译器会根据类模板定义生成这个完整的定义。</p>
+<p>于是出现了一个切题的问题：模板中有多少内容会被实例化？一个含糊的回答是：只实例化真正需要的部分。换言之，编译器在实例化模板时应当是“懒惰”的。让我们仔细看看这种懒惰究竟意味着什么。</p>
+<h3 id="1421-部分实例化与完全实例化">14.2.1 部分实例化与完全实例化<a class="headerlink" href="#1421-部分实例化与完全实例化" title="Permanent link">&para;</a></h3>
+<p>如我们所见，编译器有时并不需要替换类模板或函数模板的完整定义。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">decltype</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</code></pre></div>
+<p>在这个例子中，<code>decltype(f(2))</code> 所指明的类型并不要求完全实例化函数模板 <code>f()</code>。因此，编译器只被允许替换 <code>f()</code> 的声明，而不替换它的“函数体”。这有时被称为<strong>部分实例化</strong>（partial instantiation）。</p>
+<p>类似地，如果引用某个类模板的实例时并不需要该实例成为完整类型，编译器就不应执行该类模板实例的完全实例化。考虑下面的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Q</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">using</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">::</span><span class="n">Type</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Q</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 没问题：Q&lt;int&gt; 的体没有被替换</span>
+</code></pre></div>
+<p>这里，<code>Q&lt;int&gt;</code> 的完全实例化会触发错误，因为当 <code>T</code> 是 <code>int</code> 时 <code>T::Type</code> 毫无意义。但由于本例中 <code>Q&lt;int&gt;</code> 不必是完整的，所以不会执行完全实例化，代码没有问题（尽管可疑）。</p>
+<p>变量模板同样有“完全”实例化与“部分”实例化之分。下面的例子说明了这一点：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">T</span><span class="o">::</span><span class="n">default_value</span><span class="p">();</span>
+
+<span class="k">decltype</span><span class="p">(</span><span class="n">v</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w">   </span><span class="c1">// 没问题：v&lt;int&gt; 的初始化器未被实例化</span>
+</code></pre></div>
+<p><code>v&lt;int&gt;</code> 的完全实例化会引发错误，但如果我们只需要该变量模板实例的类型，就不需要这样做。</p>
+<p>有趣的是，别名模板没有这种区分：替换它们的方式只有一种。</p>
+<p>在 C++ 中，当不加限定地谈论“模板实例化”时，指的就是完全实例化。也就是说，默认情况下，实例化即完全实例化。</p>
+<div class="admonition note">
+<p class="admonition-title">注 14.1　“按需”与“惰性”并不矛盾</p>
+<p>“按需实例化”回答的是<strong>何时</strong>实例化：只有在用到某个特化时才实例化它，无需显式的实例化指令。“惰性实例化”回答的则是<strong>实例化多少</strong>：即使某个特化确实被用到，也只替换其中真正需要的部分（比如只需要声明，或只需要类体而不需要成员函数体）。二者是正交的两个维度，同一份代码可以同时满足这两种描述。</p>
+</div>
+<h3 id="1422-被实例化的组成部分">14.2.2 被实例化的组成部分<a class="headerlink" href="#1422-被实例化的组成部分" title="Permanent link">&para;</a></h3>
+<p>当类模板被隐式地（完全）实例化时，其每个成员的声明也会被实例化，但相应的定义不会（也就是说，成员被部分实例化）。这一点有几个例外。首先，如果类模板包含<strong>匿名联合</strong>（anonymous union），那么该联合定义中的成员也会被实例化。<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup> 另一个例外是虚成员函数。作为类模板实例化的结果，它们的定义可能被实例化，也可能不被实例化。事实上，许多实现都会实例化这些定义，因为支撑虚调用机制的内部结构要求虚函数实际作为可链接实体存在。</p>
+<p>实例化模板时，函数调用的默认实参是单独考虑的。具体来说，除非确实存在对该函数（或成员函数）的调用并实际用到了该默认实参，否则它们不会被实例化。反之，如果调用该函数时给出了覆盖默认值的显式实参，那么默认实参不会被实例化。</p>
+<p>类似地，<strong>异常规格</strong>（exception specification）和<strong>默认成员初始化器</strong>（default member initializer）除非被需要，否则不会被实例化。</p>
+<p>让我们把一些示例放在一起，以说明上述部分原则：</p>
+<p><em>details/lazy1.hpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Safe</span><span class="w"> </span><span class="p">{</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Danger</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">arr</span><span class="p">[</span><span class="n">N</span><span class="p">];</span><span class="w">                   </span><span class="c1">// 这里没问题，尽管 N&lt;=0 时会失败</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Tricky</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">noBodyHere</span><span class="p">(</span><span class="n">Safe</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span><span class="w"> </span><span class="c1">// 没问题，直到使用默认值导致错误</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">inclass</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Danger</span><span class="o">&lt;</span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="n">noBoomYet</span><span class="p">;</span><span class="w">      </span><span class="c1">// 没问题，直到以 N&lt;=0 使用 inclass()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Nested</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Danger</span><span class="o">&lt;</span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pfew</span><span class="p">;</span><span class="w">           </span><span class="c1">// 没问题，直到以 N&lt;=0 使用 Nested</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="k">union</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// 由于是匿名联合：</span>
+<span class="w">        </span><span class="n">Danger</span><span class="o">&lt;</span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="n">anonymous</span><span class="p">;</span><span class="w">      </span><span class="c1">// 没问题，直到以 N&lt;=0 实例化 Tricky</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">align</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">unsafe</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">)[</span><span class="n">N</span><span class="p">]);</span><span class="w">       </span><span class="c1">// 没问题，直到以 N&lt;=0 实例化 Tricky</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">error</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Danger</span><span class="o">&lt;</span><span class="mi">-1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">boom</span><span class="p">;</span><span class="w">          </span><span class="c1">// 总是错误（并非所有编译器都能检测到）</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>标准的 C++ 编译器会检查这些模板定义，以核对语法和一般语义约束。在此过程中，当检查涉及模板形参的约束时，它会“做最好的假设”。例如，成员 <code>Danger::arr</code> 中的形参 <code>N</code> 有可能是零或负数（那将是无效的），但编译器假设并非如此。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 因此，<code>inclass()</code>、<code>struct Nested</code> 以及匿名联合的定义都不成问题。</p>
+<p>出于同样的原因，只要 <code>N</code> 是未被替换的模板形参，成员 <code>unsafe(T (*p)[N])</code> 的声明也不成问题。</p>
+<p>成员 <code>noBodyHere()</code> 声明上的默认实参规格（<code>= 3</code>）显得可疑，因为模板 <code>Safe&lt;&gt;</code> 无法用整数初始化；但编译器的假设是：要么 <code>Safe&lt;T&gt;</code> 的泛型定义实际上不需要这个默认实参，要么 <code>Safe&lt;T&gt;</code> 会被特化（见第 16 章）以支持用整数值初始化。然而，即使模板未被实例化，成员函数 <code>error()</code> 的定义也是错误的，因为使用 <code>Danger&lt;-1&gt;</code> 需要类 <code>Danger&lt;-1&gt;</code> 的完整定义，而生成该类会试图定义一个大小为负的数组。有趣的是，标准虽然明确指出这段代码无效，但也允许编译器在实际未使用该模板实例时不诊断该错误。也就是说，由于 <code>Tricky&lt;T,N&gt;::error()</code> 并未对任何具体的 <code>T</code> 和 <code>N</code> 使用，编译器不被要求为此报错。例如，在撰写本书时，GCC 和 Visual C++ 都不诊断该错误。</p>
+<p>现在让我们分析一下，当加入下面的定义时会发生什么：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="n">Tricky</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="mi">-1</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inst</span><span class="p">;</span>
+</code></pre></div>
+<p>这会使编译器（完全）实例化 <code>Tricky&lt;int, -1&gt;</code>，即在模板 <code>Tricky&lt;&gt;</code> 的定义中用 <code>int</code> 替换 <code>T</code>、用 <code>-1</code> 替换 <code>N</code>。并非所有成员定义都会被需要，但默认构造函数和析构函数（本例中两者都是隐式声明的）肯定会被调用，因此它们的定义必须以某种方式可用（在我们的例子中正是如此，因为它们是隐式生成的）。如上所述，<code>Tricky&lt;int, -1&gt;</code> 的成员是被部分实例化的（即只替换了它们的声明）：这一过程可能导致错误。例如，<code>unsafe(T (*p)[N])</code> 的声明创建了一个元素个数为负的数组类型，这是错误的。类似地，成员 <code>anonymous</code> 现在会触发错误，因为类型 <code>Danger&lt;-1&gt;</code> 无法完成。相反，成员 <code>inclass()</code> 和 <code>struct Nested</code> 的定义尚未被实例化，因此它们对完整类型 <code>Danger&lt;-1&gt;</code> 的需求不会产生错误（如前所述，该类型包含无效的数组定义）。</p>
+<p>如代码中所写，实践中实例化模板时也应当提供虚成员的定义。否则很可能出现链接器错误。例如：</p>
+<p><em>details/lazy2.cpp</em></p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">VirtualClass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">VirtualClass</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">vmem</span><span class="p">();</span><span class="w">  </span><span class="c1">// 若实例化时没有定义，很可能是错误</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">VirtualClass</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inst</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>最后，关于 <code>operator-&gt;</code> 还有一点需要说明。考虑：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="k">operator</span><span class="o">-&gt;</span><span class="w"> </span><span class="p">();</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>通常，<code>operator-&gt;</code> 必须返回指针类型，或者返回另一个可以应用 <code>operator-&gt;</code> 的类类型。这似乎意味着 <code>C&lt;int&gt;</code> 的完成会触发错误，因为它为 <code>operator-&gt;</code> 声明了 <code>int</code> 返回类型。然而，由于某些自然的类模板定义必然会导致这类定义，<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup> 语言规则实际上更为宽松：只有当用户定义的 <code>operator-&gt;</code> 确实被重载解析选中时，才要求它返回一个可以应用另一个（例如内建的）<code>operator-&gt;</code> 的类型。即使不在模板中，这一点同样成立（尽管在那些语境下这种宽松行为用处不大）。因此，即使返回类型被替换为 <code>int</code>，此处的声明也不会触发错误。</p>
+<h2 id="143-c-的实例化模型">14.3 C++ 的实例化模型<a class="headerlink" href="#143-c-的实例化模型" title="Permanent link">&para;</a></h2>
+<p>模板实例化是指：通过适当地替换模板形参，从相应的模板实体得到普通的类型、函数或变量的过程。这听起来可能相当直截了当，但在实践中，许多细节都需要在形式上加以确立。</p>
+<h3 id="1431-两阶段查找">14.3.1 两阶段查找<a class="headerlink" href="#1431-两阶段查找" title="Permanent link">&para;</a></h3>
+<p>第 13 章我们已经看到，依赖名在解析模板时无法确定；它们会在实例化点被再次查找。而非依赖名则很早就被查找，这样在第一次看到模板时就能诊断出许多错误。由此便引出了<strong>两阶段查找</strong>（two-phase lookup）的概念：<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> 第一阶段是模板的解析，第二阶段是模板的实例化。</p>
+<ol>
+<li>
+<p>在第一阶段，解析模板时，非依赖名会同时用普通查找规则以及（在适用时）实参依赖查找（argument-dependent lookup，ADL）的规则来查找。非限定的依赖名（它们之所以是依赖的，是因为在实参依赖于模板形参的函数调用中，它们看起来像是函数名）会用普通查找规则查找，但在第二阶段执行一次额外的查找（即模板被实例化时）之前，该查找的结果并不被视为完整。</p>
+</li>
+<li>
+<p>在第二阶段，在称为<strong>实例化点</strong>（point of instantiation，POI）的位置实例化模板时，会查找依赖的限定名（此时模板形参已被替换为该特定实例化的模板实参），并对第一阶段用普通查找查找过的非限定依赖名再执行一次 ADL。对于非限定依赖名，最初的普通查找虽然并不完整，却用于判定该名字是否是一个模板。</p>
+</li>
+</ol>
+<p>考虑下面的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">N</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">g</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">  </span><span class="k">enum</span><span class="w"> </span><span class="nc">E</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">h</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">      </span><span class="c1">// #1</span>
+<span class="w">    </span><span class="n">g</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">      </span><span class="c1">// #2 错误</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">h</span><span class="p">(</span><span class="n">N</span><span class="o">::</span><span class="n">e</span><span class="p">);</span><span class="w">        </span><span class="c1">// 以 T = N::E 调用模板 h</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在第 1 行，看到名字 <code>f</code> 后面跟着一个 <code>&lt;</code> 时，编译器必须判断这个 <code>&lt;</code> 是尖括号还是小于号。这取决于编译器是否已知 <code>f</code> 是模板名；在本例中，普通查找找到了 <code>f</code> 的声明，而它确实是模板，因此按尖括号解析成功。</p>
+<p>然而第 2 行会产生错误，因为普通查找找不到模板 <code>g</code>；于是 <code>&lt;</code> 被当作小于号处理，在本例中这就是语法错误。如果我们能越过这个问题，那么在为 <code>T = N::E</code> 实例化 <code>h</code> 时（因为 <code>N</code> 是与 <code>E</code> 关联的命名空间），最终会通过 ADL 找到模板 <code>N::g</code>；但是在成功解析 <code>h</code> 的泛型定义之前，我们根本走不到那一步。</p>
+<h3 id="1432-实例化点">14.3.2 实例化点<a class="headerlink" href="#1432-实例化点" title="Permanent link">&para;</a></h3>
+<p>我们已经说明过，在模板客户的源代码中存在一些位置，C++ 编译器在那里必须能够访问某个模板实体的声明或定义。当某个代码构造引用模板特化的方式要求实例化相应模板的定义才能创建该特化时，就创建了一个<strong>实例化点</strong>（point of instantiation，POI）。POI 是源代码中的一个位置，替换后的模板可以“插入”到那里。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MyInt</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">MyInt</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="n">MyInt</span><span class="w"> </span><span class="k">operator</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">MyInt</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="k">operator</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">MyInt</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">MyInt</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="p">);</span>
+
+<span class="k">using</span><span class="w"> </span><span class="n">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MyInt</span><span class="p">;</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">g</span><span class="p">(</span><span class="o">-</span><span class="n">i</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// #1</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="n">Int</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// #2</span>
+<span class="w">    </span><span class="n">f</span><span class="o">&lt;</span><span class="n">Int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">42</span><span class="p">);</span><span class="w">     </span><span class="c1">// 调用点</span>
+<span class="w">    </span><span class="c1">// #3</span>
+<span class="p">}</span>
+<span class="c1">// #4</span>
+</code></pre></div>
+<p>当 C++ 编译器看到调用 <code>f&lt;Int&gt;(42)</code> 时，它知道模板 <code>f</code> 需要以 <code>MyInt</code> 替换 <code>T</code> 来进行实例化：于是创建一个 POI。第 2 点和第 3 点非常靠近调用点，但它们不能是 POI，因为 C++ 不允许我们把 <code>::f&lt;Int&gt;(Int)</code> 的定义插入到那里。第 1 点与第 4 点的本质区别在于：在第 4 点，函数 <code>g(Int)</code> 是可见的，因此依赖于模板的调用 <code>g(-i)</code> 可以被解析。反之，如果第 1 点是 POI，那么该调用就无法被解析，因为 <code>g(Int)</code> 尚不可见。幸运的是，C++ 规定：对函数模板特化的引用，其 POI 位于包含该引用的最近的命名空间作用域声明或定义之后。在我们的例子中，这就是第 4 点。</p>
+<p>你可能会问，例子中为什么用类型 <code>MyInt</code> 而不是简单的 <code>int</code>。答案在于：在 POI 处执行的第二次查找只是一次 ADL。由于 <code>int</code> 没有关联的命名空间，因此在 POI 处根本不会进行查找，也就找不到函数 <code>g</code>。所以，如果把 <code>Int</code> 的类型别名声明替换为</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">;</span>
+</code></pre></div>
+<p>前面的例子就不再能编译。下面的例子也有类似的问题：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f1</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">g1</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="w">      </span><span class="c1">// #1</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">g1</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">f1</span><span class="p">(</span><span class="mi">7</span><span class="p">);</span><span class="w">      </span><span class="c1">// 错误：找不到 g1！</span>
+<span class="p">}</span>
+<span class="c1">// #2：f1&lt;int&gt;(int) 的 POI</span>
+</code></pre></div>
+<p>调用 <code>f1(7)</code> 会在 <code>main()</code> 之外的第 2 点为 <code>f1&lt;int&gt;(int)</code> 创建一个 POI。在这次实例化中，关键问题是对函数 <code>g1</code> 的查找。第一次遇到模板 <code>f1</code> 的定义时，编译器注意到非限定名 <code>g1</code> 是依赖的，因为它在实参依赖于模板形参的函数调用中是函数名（实参 <code>x</code> 的类型依赖于模板形参 <code>T</code>）。因此，<code>g1</code> 会在第 1 点用普通查找规则查找；然而在这个位置看不到任何 <code>g1</code>。在第 2 点（即 POI），该函数会在关联的命名空间和类中再次被查找，但唯一的实参类型是 <code>int</code>，而它没有关联的命名空间和类。因此，尽管在 POI 处用普通查找本可以找到 <code>g1</code>，<code>g1</code> 却始终没有被找到。</p>
+<p>变量模板的实例化点的处理方式与函数模板类似。<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup></p>
+<p>对于类模板特化，情况则不同，下面的例子说明了这一点：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="c1">// #1</span>
+
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">h</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// #2</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="k">sizeof</span><span class="p">(</span><span class="n">S</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// #3</span>
+<span class="p">}</span>
+<span class="c1">// #4</span>
+</code></pre></div>
+<p>同样，函数作用域中的第 2 点和第 3 点不能是 POI，因为命名空间作用域的类 <code>S&lt;int&gt;</code> 的定义不能出现在那里（而且模板一般也不能出现在函数作用域中<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">8</a></sup>）。如果沿用函数模板实例的规则，POI 就会位于第 4 点，但那样表达式 <code>sizeof(S&lt;int&gt;)</code> 就是无效的，因为直到第 4 点才能确定 <code>S&lt;int&gt;</code> 的大小。因此，对生成类实例的引用，其 POI 被定义为包含该实例引用的最近的命名空间作用域声明或定义之前的位置。在我们的例子中，这就是第 1 点。</p>
+<p>当模板真正被实例化时，可能会出现对额外实例化的需求。考虑一个简短的例子：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">using</span><span class="w"> </span><span class="n">I</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">int</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="c1">// #1</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">S</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;::</span><span class="n">I</span><span class="w"> </span><span class="n">var1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">41</span><span class="p">;</span>
+<span class="w">    </span><span class="k">typename</span><span class="w"> </span><span class="nc">S</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">I</span><span class="w"> </span><span class="n">var2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="c1">// #2：#2a、#2b</span>
+</code></pre></div>
+<p>前面的讨论已经确定，<code>f&lt;double&gt;()</code> 的 POI 位于第 2 点。函数模板 <code>f()</code> 还引用了类特化 <code>S&lt;char&gt;</code>，因此其 POI 位于第 1 点。它同时也引用了 <code>S&lt;T&gt;</code>，但由于后者仍是依赖的，我们此时无法真正实例化它。然而，如果我们在第 2 点实例化 <code>f&lt;double&gt;()</code>，就会注意到我们还需要实例化 <code>S&lt;double&gt;</code> 的定义。这类<strong>次级实例化点</strong>（secondary POI）或传递性 POI 的定义略有不同。对于函数模板，次级 POI 与主 POI 完全相同。对于类实体，次级 POI 紧接在主 POI 之前（位于最近的封闭命名空间作用域中）。在我们的例子中，这意味着 <code>f&lt;double&gt;()</code> 的 POI 可以放在第 2b 点，而紧接在其之前——第 2a 点——就是 <code>S&lt;double&gt;</code> 的次级 POI。请注意这与 <code>S&lt;char&gt;</code> 的 POI 有何不同。</p>
+<p>一个翻译单元中常常包含同一个实例的多个 POI。对于类模板实例，只保留每个翻译单元中的第一个 POI，其后的 POI 会被忽略（它们实际上不被视为 POI）。对于函数模板和变量模板的实例，所有 POI 都会被保留。无论哪种情况，单一定义规则（one-definition rule，ODR）都要求：在这些保留下来的 POI 处发生的实例化必须彼此等价，但 C++ 编译器不必核实并诊断对该规则的违反。这使得 C++ 编译器可以只挑选一个非类的 POI 来执行实际的实例化，而无需担心另一个 POI 会产生不同的实例化。</p>
+<p>在实践中，大多数编译器会把大多数函数模板的实际实例化推迟到翻译单元末尾。有些实例化无法推迟，包括为了确定推导出的返回类型而需要实例化的情况（见 15.10.1 节，第 296 页；以及 15.10.4 节，第 303 页），以及函数是 <code>constexpr</code>、必须求值以产生常量结果的情况。有些编译器会在内联函数第一次被使用时实例化它们，以便有可能立即内联该调用。<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">9</a></sup> 这实际上把相应模板特化的 POI 移到了翻译单元末尾，C++ 标准允许把它作为一种替代的 POI。</p>
+<h3 id="1433-包含模型">14.3.3 包含模型<a class="headerlink" href="#1433-包含模型" title="Permanent link">&para;</a></h3>
+<p>只要遇到一个 POI，相应模板的定义就必须以某种方式可访问。对类特化来说，这意味着类模板的定义必须在这个翻译单元中更早的位置已经出现过。对于函数模板和变量模板（以及类模板的成员函数和静态数据成员）的 POI，同样需要如此；通常的做法是直接把模板定义放进头文件，再通过 <code>#include</code> 把该头文件包含进翻译单元，即使它们属于非类型模板（nontype template），情况也是如此。这种模板定义的源代码组织模型称为<strong>包含模型</strong>（inclusion model），它是当前 C++ 标准所支持的、唯一一种针对模板的自动源代码模型。<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">10</a></sup></p>
+<p>尽管包含模型鼓励程序员把所有模板定义都放进头文件，使它们能满足任何可能出现的 POI，但也可以用显式实例化声明和显式实例化定义来显式管理实例化（见 14.5 节，第 260 页）。这样做在组织管理上并不轻松，多数时候程序员更愿意依赖自动实例化机制。对采用自动方案的实现来说，一个挑战是要处理这样一种可能性：不同的翻译单元中存在指向同一个函数模板或变量模板特化（或同一个类模板实例的成员函数或静态数据成员）的 POI。接下来我们讨论解决这个问题的各种方法。</p>
+<div class="admonition note">
+<p class="admonition-title">注 14.2　“两阶段查找”与“两阶段翻译”</p>
+<p>第 1 章介绍过<strong>两阶段翻译</strong>（two-phase translation）：模板先在不替换形参的情况下解析一次，实例化时再解析一次。本节的两阶段查找讲的则是名字查找发生在哪两个阶段：解析模板时做普通查找（必要时附以 ADL），到了实例化点再对依赖名做一次查找（对依赖的限定名是普通查找，对非限定依赖名则再执行一次 ADL）。前者描述整个翻译流程分两个阶段，后者专指名字解析的时机与范围；二者相关，但并不是同一件事。</p>
+</div>
+<h2 id="144-实现方案">14.4 实现方案<a class="headerlink" href="#144-实现方案" title="Permanent link">&para;</a></h2>
+<p>本节考察 C++ 实现支持包含模型（inclusion model）的若干方式。所有这些实现都依赖两个经典组件：编译器与链接器。编译器把源代码翻译成<strong>目标文件</strong>（object file），其中包含带有符号标注的机器码（这些标注会交叉引用其他目标文件与库）。链接器则把各个目标文件组合起来，并解析其中包含的符号交叉引用，从而生成可执行程序或库。下文假定存在这样一种模型，尽管完全可以用其他方式实现 C++（只是并不流行）。例如，可以设想一个 C++ 解释器。</p>
+<p>当某个类模板特化在多个翻译单元中被使用时，编译器会在每个翻译单元中重复整个实例化过程。这几乎不会带来什么问题，因为类定义并不直接产生低层代码。它们只在 C++ 实现内部被用来核实和解释各种其他表达式与声明。就此而言，类定义的多份实例，与类定义在多个翻译单元中的多重包含——通常是通过头文件包含——并没有实质区别。</p>
+<p>然而，如果实例化的是（非 <code>inline</code> 的）函数模板，情形就可能不同。如果你为普通的非 <code>inline</code> 函数提供了多份定义，就违反了单一定义规则（one-definition rule，ODR）。例如，假定你编译并链接一个由下面两个文件组成的程序：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// a.cpp：</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// b.cpp：</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>C++ 编译器会毫无问题地分别编译每个模块，因为这确实都是合法的 C++ 翻译单元。然而，若你试图把两者链接在一起，链接器多半会提出抗议：不允许重复定义。</p>
+<p>作为对照，考虑模板的情形：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// t.hpp：公共头文件（包含模型）</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">();</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">S</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">f</span><span class="p">()</span><span class="w">          </span><span class="c1">// 成员定义</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">helper</span><span class="p">(</span><span class="n">S</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;*</span><span class="p">);</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// a.cpp：</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"t.hpp"</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">helper</span><span class="p">(</span><span class="n">S</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;*</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">f</span><span class="p">();</span><span class="w">             </span><span class="c1">// #1 S&lt;T&gt;::f 的第一个实例化点</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// b.cpp：</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"t.hpp"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">S</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="w">    </span><span class="n">helper</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">);</span>
+<span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">f</span><span class="p">();</span><span class="w">              </span><span class="c1">// #2 S&lt;T&gt;::f 的第二个实例化点</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>如果链接器对待类模板的已实例化成员函数的方式，与对待普通函数或成员函数的方式相同，那么编译器就必须保证只在两个实例化点（point of instantiation，POI）之一生成代码：要么在第 1 处，要么在第 2 处，但绝不能两处都生成。为此，编译器必须把信息从一个翻译单元传递到另一个翻译单元，而在引入模板之前，C++ 编译器从未被要求做这样的事。下文讨论 C++ 实现者所用过的三大类解决方案。</p>
+<p>注意，模板实例化所产生的所有可链接实体都有同样的问题：已实例化的函数模板与成员函数模板，以及已实例化的静态数据成员与已实例化的变量模板。</p>
+<h3 id="1441-贪婪实例化">14.4.1 贪婪实例化<a class="headerlink" href="#1441-贪婪实例化" title="Permanent link">&para;</a></h3>
+<p>最早推广<strong>贪婪实例化</strong>（greedy instantiation）的 C++ 编译器出自一家名为 Borland 的公司。在形形色色的 C++ 系统中，它已经成为迄今为止最常用的技术。</p>
+<p>贪婪实例化假定链接器知道：某些实体——尤其是可链接的模板实例——实际上可能在各目标文件与库中重复出现。编译器通常会用特殊方式标记这些实体。当链接器发现多份实例时，它保留其中一份，丢弃其余所有份。除此之外就没有更多内容了。</p>
+<p>从理论上说，贪婪实例化有一些严重的缺点：</p>
+<ul>
+<li>编译器可能把时间浪费在生成并优化 N 份实例上，而其中只有一份会被保留。</li>
+<li>链接器通常不会检查两份实例是否相同，因为同一个模板特化的多份实例之间，生成代码确实可能合法地存在一些无关紧要的差异。这些微小的差异不应当导致链接失败。（这些差异可能源于实例化时刻编译器状态的细微不同。）然而，这也常常导致链接器注意不到更实质的差异，例如一份实例是在严格浮点运算规则下编译的，而另一份是在宽松的、性能更高的浮点运算规则下编译的。<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">11</a></sup></li>
+<li>所有目标文件的总和可能比其他方案大得多，因为同一份代码可能被复制许多次。</li>
+</ul>
+<p>在实践中，这些缺点似乎并未造成大问题。这也许是因为贪婪实例化在一个重要方面与其他方案相比极具优势：传统的“源文件—目标文件”依赖关系得以保留。具体来说，一个翻译单元只生成一个目标文件，而每个目标文件都包含对应源文件中所有可链接定义（其中也包括被实例化的定义）的已编译代码。另一个重要好处是，所有函数模板实例都是内联展开的候选者，而无需借助昂贵的“链接期”优化机制（而且实践中函数模板实例往往就是能从中受益的小函数）。其他实例化机制会特殊对待 <code>inline</code> 函数模板的实例，以确保它们能够被内联展开。而贪婪实例化甚至允许非 <code>inline</code> 的函数模板实例被内联展开。</p>
+<p>最后值得一提的是，允许可链接实体存在重复定义的那种链接器机制，通常也用来处理重复外溢的内联函数<sup id="fnref:12"><a class="footnote-ref" href="#fn:12">12</a></sup>以及虚函数分派表。<sup id="fnref:13"><a class="footnote-ref" href="#fn:13">13</a></sup> 如果没有这种机制，替代做法通常是以内部链接性生成这些条目，代价是生成更大的代码。而“内联函数必须具有唯一地址”这一要求，使得以符合标准的方式实现该替代做法变得困难。</p>
+<h3 id="1442-查询式实例化">14.4.2 查询式实例化<a class="headerlink" href="#1442-查询式实例化" title="Permanent link">&para;</a></h3>
+<p>20 世纪 90 年代中期，一家名为 Sun Microsystems 的公司<sup id="fnref:14"><a class="footnote-ref" href="#fn:14">14</a></sup>发布了其 C++ 编译器的一个重新实现（4.0 版），其中包含一种新颖而有趣的实例化问题解决方案，我们称之为<strong>查询式实例化</strong>（queried instantiation）。查询式实例化在概念上非常简单优雅，但从时间顺序上说，它却是我们这里考察的各类实例化方案中最新的一类。在这种方案中，维护着一个由参与同一程序的所有翻译单元的编译过程共享的数据库。该数据库记录哪些特化已经被实例化，以及它们依赖于哪些源代码。所生成的特化通常连同这些信息一起存放在数据库中。每当遇到某个可链接实体的实例化点时，可能发生三种情况之一：</p>
+<ol>
+<li>没有可用的特化：此时执行实例化，并把所得特化登记到数据库中。</li>
+<li>有可用的特化，但已经过期，因为自它生成以来源代码发生了变化：此处同样执行实例化，但所得特化会替换数据库中先前存放的那一份。</li>
+<li>数据库中有最新的特化：无需做任何事。</li>
+</ol>
+<p>尽管概念上简单，这一设计在实现上仍带来几个挑战：</p>
+<ul>
+<li>正确维护数据库内容对源代码状态的依赖关系并非易事。把第三种情况误判为第二种并不算错，但这样做会增加编译器的工作量（从而增加整体构建时间）。</li>
+<li>并发编译多个源文件相当常见。因此，工业级实现需要在数据库中提供适当程度的并发控制。</li>
+</ul>
+<p>尽管有这些挑战，该方案仍可以相当高效地实现。此外，没有明显的病态情形会使其扩展性变差——相比之下，例如贪婪实例化就可能导致大量无用功。</p>
+<p>遗憾的是，使用数据库也可能给程序员带来一些问题。多数问题的根源在于：从大多数 C 编译器继承而来的传统编译模型不再适用——单个翻译单元不再产生单个独立的目标文件。例如，假定你想链接最终程序。这一链接操作不仅需要与各个翻译单元相关联的每个目标文件的内容，还需要存放在数据库中的目标文件。类似地，如果你创建二进制库，就需要确保创建该库的工具（通常是链接器或归档器）了解数据库的内容。更一般地说，任何对目标文件进行操作的工具，都可能需要了解数据库的内容。只要不把实例存放在数据库中，而是把目标代码生成到最初引发实例化的那个目标文件中，上述许多问题都能得到缓解。</p>
+<p>库还会带来另一个挑战。若干已生成的特化可能被打包进一个库中。当该库被加入另一个项目时，该项目的数据库可能需要知道这些已经可用的实例。否则，如果该项目针对库中已有的特化自行创建了一些实例化点，就可能发生重复实例化。应对这类情形的一种可能策略，是采用与贪婪实例化相同的链接器技术：让链接器了解已生成的特化，并由它剔除重复项（不过这种情况出现的频率应当远低于贪婪实例化）。源代码、目标文件与库的其他各种微妙搭配，还可能导致令人沮丧的问题，例如因为包含所需实例的目标代码没有被链接进最终可执行程序，而出现实例缺失。</p>
+<p>最终，查询式实例化没能在市场上存活下来，甚至 Sun 的编译器现在也使用贪婪实例化。</p>
+<h3 id="1443-迭代式实例化">14.4.3 迭代式实例化<a class="headerlink" href="#1443-迭代式实例化" title="Permanent link">&para;</a></h3>
+<p>第一个支持 C++ 模板的编译器是 Cfront 3.0——它是 Bjarne Stroustrup 为开发这门语言而编写的编译器的直系后代。<sup id="fnref:15"><a class="footnote-ref" href="#fn:15">15</a></sup> Cfront 受到一项不容变通的约束：它必须能非常方便地在各平台之间移植，这意味着它（1）把 C 语言用作所有目标平台上的公共目标表示，（2）使用本地目标平台的链接器。特别地，这就意味着链接器对模板一无所知。事实上，Cfront 把模板实例作为普通 C 函数生成，因此它必须避免重复的实例。虽然 Cfront 的源代码模型与标准的包含模型不同，但它的实例化策略可以调整后适用于包含模型。因此，它也理应被认作<strong>迭代式实例化</strong>（iterated instantiation）的最早形态。Cfront 的迭代过程可以描述如下：</p>
+<ol>
+<li>编译各个源文件，不实例化任何所需的可链接特化。</li>
+<li>用<strong>预链接器</strong>（prelinker）链接目标文件。</li>
+<li>预链接器调用链接器并解析其错误消息，以确定是否有错误是由缺失的实例引起的。如果是，预链接器就针对包含所需模板定义的源文件调用编译器，并传入用于生成缺失实例的选项。</li>
+<li>如果生成了任何定义，就重复第 3 步。</li>
+</ol>
+<p>之所以需要迭代第 3 步，是因为可以观察到：一个可链接实体的实例化可能又导致需要另一个尚未实例化的此类实体。最终迭代会“收敛”，链接器将成功构建出完整的程序。</p>
+<p>最初的 Cfront 方案缺点相当严重：</p>
+<ul>
+<li>链接的感知时间不仅因预链接器的开销而增加，还因每一次所需的重编译与重链接的代价而增加。某些使用基于 Cfront 的系统的用户报告说，链接时间长达“几天”，而前面提到的其他方案约为“一小时”。</li>
+<li>诊断信息（错误、警告）被推迟到链接期。当链接变得昂贵时，这尤其痛苦：开发者可能得等上几个小时，只为发现模板定义中的一个拼写错误。</li>
+<li>必须特别小心地记住包含某个特定定义的源文件位于何处（第 1 步）。Cfront 尤其使用了一个中央仓库，因而不得不应对查询式实例化方案中中央数据库的一些挑战。特别地，最初的 Cfront 实现并不是为支持并发编译而设计的。</li>
+</ul>
+<p>迭代原则后来由 Edison Design Group（EDG）的实现和 HP 的 aC++<sup id="fnref:16"><a class="footnote-ref" href="#fn:16">16</a></sup> 加以改进，消除了最初 Cfront 实现的一些缺点。在实践中，这些实现工作得相当好；而且，尽管“从零开始”的构建通常比采用其他方案更耗时，但后续的构建时间却相当有竞争力。尽管如此，如今使用迭代式实例化的 C++ 编译器仍然相对较少。</p>
+<h2 id="145-显式实例化">14.5 显式实例化<a class="headerlink" href="#145-显式实例化" title="Permanent link">&para;</a></h2>
+<p>可以为模板特化显式地创建实例化点。实现这一点的构造称为<strong>显式实例化指令</strong>（explicit instantiation directive）。从语法上说，它由关键字 <code>template</code> 后跟待实例化特化的声明构成。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="c1">// 四个有效的显式实例化：</span>
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">int</span><span class="p">);</span>
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="kt">float</span><span class="p">);</span>
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">long</span><span class="p">);</span>
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="kt">char</span><span class="p">);</span>
+</code></pre></div>
+<p>注意，每个实例化指令都是有效的。模板实参可以被推导出来（见第 15 章）。</p>
+<p>类模板的成员也可以用这种方式显式实例化：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">S</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;::</span><span class="n">f</span><span class="p">();</span>
+
+<span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">S</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>此外，通过显式实例化某个类模板特化，可以显式实例化该特化的所有成员。由于这些显式实例化指令确保会创建所指名模板特化（或其成员）的定义，上面这些显式实例化指令更准确的叫法是<strong>显式实例化定义</strong>（explicit instantiation definition）。被显式实例化的模板特化不应当再被显式特化，反之亦然，因为那将意味着两份定义可能不同（从而违反 ODR）。</p>
+<h3 id="1451-手动实例化">14.5.1 手动实例化<a class="headerlink" href="#1451-手动实例化" title="Permanent link">&para;</a></h3>
+<p>许多 C++ 程序员都注意到，自动模板实例化对构建时间有着相当大的负面影响。对于实现贪婪实例化的编译器（14.4.1 节，第 256 页）来说尤其如此，因为同一批模板特化可能在许多不同的翻译单元中被实例化并优化。</p>
+<p>一种缩短构建时间的技术是：在单一位置手动实例化程序所需的那些模板特化，并抑制所有其他翻译单元中的实例化。确保这种抑制的一种可移植做法是：除了在显式实例化该模板的那个翻译单元中之外，不提供模板定义。<sup id="fnref:17"><a class="footnote-ref" href="#fn:17">17</a></sup> 例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 翻译单元 1：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">();</span><span class="w">   </span><span class="c1">// 无定义：阻止本翻译单元中的实例化</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// 翻译单元 2：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span><span class="w">    </span><span class="c1">// 实现</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">          </span><span class="c1">// 手动实例化</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">();</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">g</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在第一个翻译单元中，编译器看不到函数模板 <code>f</code> 的定义，因此它不会（也无法）生成 <code>f&lt;int&gt;</code> 的实例。第二个翻译单元通过一个显式实例化定义提供了 <code>f&lt;int&gt;</code> 的定义；如果没有它，程序将无法链接。</p>
+<p>手动实例化有一个明显的缺点：我们必须仔细跟踪要实例化哪些实体。对于大型项目，这很快就会变成过重的负担；因此我们不推荐这种做法。我们曾参与过几个最初低估了这一负担的项目，随着代码逐渐成熟，我们后悔了自己的决定。</p>
+<p>不过，手动实例化也有几点好处，因为实例化可以按程序的需要来调整。显然，大型头文件的开销得以避免，在多个翻译单元中用相同实参反复实例化同一批模板的开销也同样得以避免。此外，模板定义的源代码可以保持隐藏，但这样一来，客户程序就无法创建额外的实例了。</p>
+<p>把模板定义放进第三个源文件（按惯例使用 <code>.tpp</code> 扩展名），可以减轻手动实例化的部分负担。对于我们的函数 <code>f</code>，这分解为：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// f.hpp：</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">();</span><span class="w">   </span><span class="c1">// 无定义：阻止本翻译单元中的实例化</span>
+
+<span class="c1">// f.tpp：</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"f.hpp"</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span><span class="w">    </span><span class="c1">// 定义</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="c1">// f.cpp：</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"f.tpp"</span>
+
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">          </span><span class="c1">// 手动实例化</span>
+</code></pre></div>
+<p>这种结构提供了一定的灵活性。可以只包含 <code>f.hpp</code> 以获得 <code>f</code> 的声明，而不会带来自动实例化。需要时可以手动把显式实例化加进 <code>f.cpp</code>。或者，如果手动实例化变得过于繁重，也可以改为包含 <code>f.tpp</code>，从而启用自动实例化。</p>
+<h3 id="1452-显式实例化声明">14.5.2 显式实例化声明<a class="headerlink" href="#1452-显式实例化声明" title="Permanent link">&para;</a></h3>
+<p>消除冗余的自动实例化，一种更有针对性的做法是使用<strong>显式实例化声明</strong>（explicit instantiation declaration），即前缀了关键字 <code>extern</code> 的显式实例化指令。显式实例化声明通常会抑制所指名模板特化的自动实例化，因为它声明：所指名的模板特化将在程序中的某处（由某个显式实例化定义）给出定义。我们说“通常”，是因为这有许多例外：</p>
+<ul>
+<li>内联函数仍然可以被实例化，以便对它们进行内联展开（但不会生成单独的目标代码）。</li>
+<li>类型由 <code>auto</code> 或 <code>decltype(auto)</code> 推导得到的变量，以及返回类型被推导的函数，仍然可以被实例化，以确定它们的类型。</li>
+<li>其值可用作常量表达式的变量，仍然可以被实例化，以便对它们的值求值。</li>
+<li>引用类型的变量仍然可以被实例化，以便解析它们所引用的实体。</li>
+<li>类模板与别名模板仍然可以被实例化，以检查所得的类型。</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">注 14.3　显式实例化不等于显式特化</p>
+<p>14.5 节末尾强调：被显式实例化的模板特化不应当再被显式特化，反之亦然。二者的区别在于，显式实例化定义仍然是对某个模板特化的“实例化”——编译器用模板定义生成代码，只是时机由程序员指定；而显式特化（见第 16 章）是一份独立的定义，它完全可以与模板生成的版本不同。若对同一个特化同时使用这两种机制，程序中就会出现两份可能不同的定义，从而违反 ODR。这也是原文用“不应当”这种表述的原因：问题不在于语法，而在于两份定义可能不一致。</p>
+</div>
+<p>借助显式实例化声明，我们可以把模板 <code>f</code> 的定义放在头文件（<code>t.hpp</code>）中提供，然后抑制那些常用特化的自动实例化，如下所示：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="c1">// t.hpp:</span>
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="p">}</span>
+
+<span class="k">extern</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">     </span><span class="c1">// 已声明但未定义</span>
+<span class="k">extern</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">();</span><span class="w">   </span><span class="c1">// 已声明但未定义</span>
+
+<span class="c1">// t.cpp:</span>
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">();</span><span class="w">            </span><span class="c1">// 定义</span>
+<span class="k">template</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">();</span><span class="w">          </span><span class="c1">// 定义</span>
+</code></pre></div>
+<p>每个显式实例化声明都必须配以一个对应的显式实例化定义，而且该定义必须跟在显式实例化声明之后。若省略该定义，将导致链接错误。</p>
+<p>当某些特化在许多不同的翻译单元中都被使用时，可以用显式实例化声明来改善编译时间或链接时间。手动实例化在每次需要新的特化时，都必须手动更新显式实例化定义列表；显式实例化声明则不同，它可以在任何时候作为一项优化被引入。不过，它带来的编译期收益可能不如手动实例化那样显著：一方面，很可能仍会发生一些多余的自动实例化<sup id="fnref:18"><a class="footnote-ref" href="#fn:18">18</a></sup>；另一方面，模板定义仍然要作为头文件的一部分被解析。</p>
+<h2 id="146-编译期-if-语句">14.6 编译期 if 语句<a class="headerlink" href="#146-编译期-if-语句" title="Permanent link">&para;</a></h2>
+<p>如第 8.5 节（第 134 页）所介绍，C++17 增加了一种新的语句类别，它在编写模板时格外有用：<strong>编译期 if</strong>（compile-time if），亦即通常所说的 constexpr if 语句。它也为实例化过程引入了一个新的麻烦之处。</p>
+<p>下面的例子说明了它的基本工作方式：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">compare</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="c1">// 没问题</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>编译期 <code>if</code> 是一种 <code>if</code> 语句，其中 <code>if</code> 关键字后面紧跟 <code>constexpr</code> 关键字（如本例所示）。<sup id="fnref:19"><a class="footnote-ref" href="#fn:19">19</a></sup> 紧随其后的带括号条件必须具有常量布尔值（到 <code>bool</code> 的隐式转换也计入考虑范围）。因此编译器知道将会选中哪个分支；另一个分支称为<strong>被丢弃分支</strong>（discarded branch）。特别值得注意的是，在模板（包括<strong>泛型 lambda</strong>（generic lambda））的实例化过程中，被丢弃分支不会被实例化。这正是我们的例子能够成立的必要条件：我们用 <code>T = int</code> 实例化 <code>f(T)</code>，这意味着 else 分支被丢弃。如果它不被丢弃，它就会被实例化，于是表达式 <code>p.compare(0)</code> 会引发错误（当 <code>p</code> 只是一个普通整数时，该表达式无效）。</p>
+<p>在 C++17 及其 constexpr if 语句出现之前，要避免这类错误，需要借助显式模板特化或重载（见第 16 章）来达到类似效果。</p>
+<p>上面的例子若用 C++14 实现，可能写成下面这样：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">bool</span><span class="w"> </span><span class="n">b</span><span class="o">&gt;</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Dispatch</span><span class="w"> </span><span class="p">{</span><span class="w">        </span><span class="c1">// 仅当 b 为 false 时才被实例化</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// （因为下面针对 true 的特化）</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">compare</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Dispatch</span><span class="o">&lt;</span><span class="nb">true</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">Dispatch</span><span class="o">&lt;</span><span class="k">sizeof</span><span class="p">(</span><span class="n">T</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="o">&gt;::</span><span class="n">f</span><span class="p">(</span><span class="n">p</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">bool</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">n</span><span class="p">);</span><span class="w">   </span><span class="c1">// 没问题</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">注 14.4　C++14 里的分派技巧</p>
+<p>这段代码把「选哪个分支」转化成「实例化哪个类模板特化」：<code>Dispatch&lt;false&gt;</code> 的 <code>f()</code> 中调用 <code>p.compare(0)</code>，它只在 <code>sizeof(T) &gt; sizeof(long long)</code>（通常意味着 <code>T</code> 是类类型）时才会被实例化；而 <code>Dispatch&lt;true&gt;</code> 的完全特化把该分支换成 <code>p &gt; 0</code>。因此整数情形对应 <code>Dispatch&lt;true&gt;</code>，根本不会碰到 <code>compare()</code>。这正是 constexpr if 后来用一条语句表达的效果。</p>
+</div>
+<p>显然，constexpr if 方案把我们的意图表达得清楚、简洁得多。然而，它要求实现细化实例化的单位：以前函数定义总是作为一个整体被实例化，而现在必须能够抑制其中某些部分的实例化。</p>
+<p>constexpr if 的另一个非常方便的用途，是表达处理函数<strong>参数包</strong>（parameter pack）所需的递归。把第 8.5 节（第 134 页）所介绍的例子推广一下：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Head</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="p">...</span><span class="w"> </span><span class="n">Remainder</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">Head</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">Remainder</span><span class="o">&amp;&amp;</span><span class="p">...</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">doSomething</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">Head</span><span class="o">&gt;</span><span class="p">(</span><span class="n">h</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">...(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 递归处理其余部分（完美转发实参）：</span>
+<span class="w">    </span><span class="n">f</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">Remainder</span><span class="o">&gt;</span><span class="p">(</span><span class="n">r</span><span class="p">)...);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>若没有 constexpr if 语句，这就需要为 <code>f()</code> 模板额外提供一个重载，以确保递归能够终止。</p>
+<p>即使在非模板语境中，constexpr if 语句也有某种独特的效果：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">h</span><span class="p">();</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">g</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">h</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>在大多数平台上，<code>g()</code> 中的条件为 <code>false</code>，因此对 <code>h()</code> 的调用被丢弃。于是，<code>h()</code> 根本不必有定义（当然，除非它在别处被使用）。如果本例中省略了 <code>constexpr</code> 关键字，那么缺少 <code>h()</code> 的定义往往会在链接期引发错误。<sup id="fnref:20"><a class="footnote-ref" href="#fn:20">20</a></sup></p>
+<div class="admonition note">
+<p class="admonition-title">注 14.5　被丢弃分支仍须可解析</p>
+<p>被丢弃分支不被实例化，并不意味着可以在其中随意书写：该分支仍属于模板定义的一部分，编译器必须能够解析它。14.8 节在介绍 <code>static if</code> 提案时特别提到，「被丢弃分支完全不被解析」正是当时引起争议的技术细节之一，可见两者在这点上处理并不相同。</p>
+</div>
+<h2 id="147-标准库中的做法">14.7 标准库中的做法<a class="headerlink" href="#147-标准库中的做法" title="Permanent link">&para;</a></h2>
+<p>C++ 标准库中包含若干模板，它们通常只与少数几种基本类型搭配使用。例如，<code>std::basic_string</code> 类模板最常与 <code>char</code>（因为 <code>std::string</code> 是 <code>std::basic_string&lt;char&gt;</code> 的<strong>类型别名</strong>（type alias））或 <code>wchar_t</code> 搭配使用，尽管也可以用其他类似字符的类型来实例化它。因此，标准库实现通常会为这些常见情形引入显式实例化声明。例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">charT</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">traits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">char_traits</span><span class="o">&lt;</span><span class="n">charT</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">           </span><span class="k">typename</span><span class="w"> </span><span class="nc">Allocator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">allocator</span><span class="o">&lt;</span><span class="n">charT</span><span class="o">&gt;&gt;</span>
+<span class="w">  </span><span class="k">class</span><span class="w"> </span><span class="nc">basic_string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="w">  </span><span class="p">};</span>
+<span class="w">  </span><span class="k">extern</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">basic_string</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="k">extern</span><span class="w"> </span><span class="k">template</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">basic_string</span><span class="o">&lt;</span><span class="kt">wchar_t</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>实现标准库的源文件随后会包含相应的显式实例化定义，从而让标准库的所有使用者共享这些常见实现。各种流类（例如 <code>basic_iostream</code>、<code>basic_istream</code> 等）通常也存在类似的显式实例化。</p>
+<h2 id="148-后记">14.8 后记<a class="headerlink" href="#148-后记" title="Permanent link">&para;</a></h2>
+<p>本章讨论两个彼此相关但不同的问题：C++ 模板的<strong>编译模型</strong>（compilation model）与各种 C++ 模板<strong>实例化机制</strong>（instantiation mechanism）。</p>
+<p>编译模型确定模板在程序翻译各阶段中的含义。特别地，它确定了模板中的各种构造在被实例化时具有什么含义。<strong>名字查找</strong>（name lookup）是编译模型的关键组成部分。</p>
+<p>标准 C++ 只支持一种编译模型，即<strong>包含模型</strong>（inclusion model）。不过，1998 与 2003 标准还支持模板编译的<strong>分离模型</strong>（separation model），它允许把模板定义写在与其实例化不同的翻译单元中。这些<strong>导出模板</strong>（exported template）只被实现过一次，即由 Edison Design Group（EDG）实现。<sup id="fnref:21"><a class="footnote-ref" href="#fn:21">21</a></sup> 他们的实现工作表明：（1）实现 C++ 模板的分离模型远比预想的困难和耗时；（2）分离模型设想的好处（例如改善编译时间）由于该模型的复杂性而并未实现。当 2011 标准的制定接近尾声时，情况已经很清楚：其他实现者不会支持这一特性，于是 C++ 标准委员会投票决定从语言中移除导出模板。对分离模型的细节感兴趣的读者，可参阅本书第一版（[VandevoordeJosuttisTemplates1st]），其中描述了导出模板的行为。</p>
+<p>实例化机制是让 C++ 实现能够正确创建实例的外部机制。这些机制可能受到链接器及其他软件构建工具之要求的约束。尽管实例化机制因实现而异（而且各有取舍），它们一般不会对 C++ 的日常编程产生显著影响。</p>
+<p>C++11 完成后不久，Walter Bright、Herb Sutter 与 Andrei Alexandrescu 提出了一项与 constexpr if 颇为相似的「static if」特性（见提案 N3329）。不过它是一项更通用的特性，甚至可以出现在函数定义之外。（Walter Bright 是 D 编程语言的主要设计者与实现者，该语言有类似的特性。）例如：</p>
+<div class="language-cpp highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Fact</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="o">*</span><span class="n">Fact</span><span class="o">&lt;</span><span class="n">N</span><span class="mi">-1</span><span class="o">&gt;::</span><span class="n">value</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>注意本例中类作用域的声明是如何被条件化的。然而，这一强大的能力颇具争议：一些委员会成员担心它可能被滥用，另一些人则不喜欢该提案的某些技术细节（例如花括号不引入作用域，以及被丢弃分支完全不被解析）。</p>
+<p>几年之后，Ville Voutilainen 带着一项提案（P0128）回归，其内容大体上就是后来成为 constexpr if 语句的东西。该提案经历了几次小的设计迭代（涉及暂定关键字 <code>static_if</code> 与 <code>constexpr_if</code>），在 Jens Maurer 的帮助下，Ville 最终推动该提案进入语言（见论文 P0292r2）。</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>“实例化”一词有时也用来指从类型创建对象。但在本书中，它始终指模板实例化。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>“特化”一词是在一般意义上使用的，指作为模板的某个具体实例的实体（见第 10 章）。它不指第 16 章描述的显式特化机制。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>匿名联合在这方面总是特殊的：它的成员可以被视为外围类的成员。匿名联合主要是一种构造，用以表明某些类成员共享同一存储。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>有些编译器（如 GCC）允许零长度数组作为扩展，因此即使 <code>N</code> 最终为 0，也可能接受这段代码。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>典型的例子是智能指针模板（例如标准的 <code>std::unique_ptr&lt;T&gt;</code>）。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>除“两阶段查找”（two-phase lookup）之外，也使用“两阶段查找”（two-stage lookup）或“两阶段名字查找”（two-phase name lookup）等术语。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p>令人意外的是，在撰写本书时，标准对此并没有明确的规定。不过，预计这不会成为有争议的问题。&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+<li id="fn:8">
+<p>泛型 lambda 的调用运算符是这一观察的一个微妙例外。&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 8 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>在现代编译器中，调用的内联通常由编译器中一个基本与语言无关、专门负责优化的组件（“后端”或“中端”）来处理。然而，在 C++ 早期设计的 C++「前端」（C++ 编译器中与 C++ 相关的部分）也可能具备内联展开调用的能力，因为当时较早的后端在考虑是否内联时过于保守。&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 9 in the text">&#8617;</a></p>
+</li>
+<li id="fn:10">
+<p>最初的 C++98 标准还提供了一种<strong>分离模型</strong>（separation model）。它从未流行起来，并在 C++11 标准发布前不久被移除。&#160;<a class="footnote-backref" href="#fnref:10" title="Jump back to footnote 10 in the text">&#8617;</a></p>
+</li>
+<li id="fn:11">
+<p>不过，当前的系统已经发展到能够检测某些其他差异。例如，如果一份实例带有相关的调试信息而另一份没有，它们可能会给出报告。&#160;<a class="footnote-backref" href="#fnref:11" title="Jump back to footnote 11 in the text">&#8617;</a></p>
+</li>
+<li id="fn:12">
+<p>当编译器无法对用关键字 <code>inline</code> 标记的函数的每一次调用都进行“内联”时，它会在目标文件中生成该函数的一份单独副本。这可能发生在多个目标文件中。&#160;<a class="footnote-backref" href="#fnref:12" title="Jump back to footnote 12 in the text">&#8617;</a></p>
+</li>
+<li id="fn:13">
+<p>虚函数调用通常实现为通过函数指针表进行的间接调用。关于 C++ 这类实现层面的详尽研究，见 [LippmanObjMod]。&#160;<a class="footnote-backref" href="#fnref:13" title="Jump back to footnote 13 in the text">&#8617;</a></p>
+</li>
+<li id="fn:14">
+<p>Sun Microsystems 后来被 Oracle 收购。&#160;<a class="footnote-backref" href="#fnref:14" title="Jump back to footnote 14 in the text">&#8617;</a></p>
+</li>
+<li id="fn:15">
+<p>不要让这个说法误导你，以为 Cfront 只是学术原型：它曾被用于工业环境，并成为许多商业 C++ 编译器产品的基础。3.0 版于 1991 年发布，但饱受缺陷困扰；紧随其后的 3.0.1 版才让模板变得可用。&#160;<a class="footnote-backref" href="#fnref:15" title="Jump back to footnote 15 in the text">&#8617;</a></p>
+</li>
+<li id="fn:16">
+<p>HP 的 aC++ 是在一家名为 Taligent 的公司（后来被 International Business Machines，即 IBM 收购）的技术基础上发展而来的。HP 还为 aC++ 增加了贪婪实例化，并将它作为默认机制。&#160;<a class="footnote-backref" href="#fnref:16" title="Jump back to footnote 16 in the text">&#8617;</a></p>
+</li>
+<li id="fn:17">
+<p>在 1998 年和 2003 年的 C++ 标准中，这是抑制其他翻译单元中实例化的唯一可移植方法。&#160;<a class="footnote-backref" href="#fnref:17" title="Jump back to footnote 17 in the text">&#8617;</a></p>
+</li>
+<li id="fn:18">
+<p>这项优化问题中一个有趣的部分，是准确判定哪些特化适合作为显式实例化声明的候选。诸如常见的 Unix 工具 <code>nm</code> 之类的底层工具可以派上用场。&#160;<a class="footnote-backref" href="#fnref:18" title="Jump back to footnote 18 in the text">&#8617;</a></p>
+</li>
+<li id="fn:19">
+<p>尽管代码写作 <code>if constexpr</code>，该特性却被称为 constexpr if，因为它是 <code>if</code> 的「constexpr」形式。&#160;<a class="footnote-backref" href="#fnref:19" title="Jump back to footnote 19 in the text">&#8617;</a></p>
+</li>
+<li id="fn:20">
+<p>不过，优化仍可能掩盖该错误。使用 constexpr if 时，则可以保证该问题根本不存在。&#160;<a class="footnote-backref" href="#fnref:20" title="Jump back to footnote 20 in the text">&#8617;</a></p>
+</li>
+<li id="fn:21">
+<p>具有讽刺意味的是，当年把该特性加入原标准的工作草案时，EDG 正是最强烈反对它的那一家。&#160;<a class="footnote-backref" href="#fnref:21" title="Jump back to footnote 21 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ch13/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 13 章　模板中的名称">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 13 章　模板中的名称
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ch15/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 15 章　模板实参推导">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 15 章　模板实参推导
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      译文仅供学习交流 · 原书版权归原作者与出版方所有
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/book.js"></script>
+      
+    
+  </body>
+</html>
