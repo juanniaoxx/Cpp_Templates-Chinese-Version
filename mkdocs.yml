@@ -3,7 +3,7 @@
 # 章节页、目录、术语表由 scripts/build_site.py 生成；nav 会自动写入标记区间
 # ---------------------------------------------------------------------------
 site_name: C++ 模板：完整指南
-site_url: https://example.github.io/cpp-templates-zh/
+site_url: https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/
 site_description: 'C++ Templates: The Complete Guide · 中文译注'
 site_author: David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor
 copyright: 译文仅供学习交流 · 原书版权归原作者与出版方所有
@@ -116,7 +116,7 @@ nav:
 extra:
   generator: false
   homepage: .
-  repo: 
+  repo: https://github.com/juanniaoxx/Cpp_Templates-Chinese-Version
   # BOOKNAV:START
   booknav:
     - text: 首页

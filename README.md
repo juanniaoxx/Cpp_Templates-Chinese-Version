@@ -45,6 +45,21 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_links.py
 ```
 
+## 发布到 GitHub Pages
+
+仓库：<https://github.com/juanniaoxx/Cpp_Templates-Chinese-Version>
+站点：<https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/>
+
+工作流在 [.github/workflows/deploy.yml](.github/workflows/deploy.yml)：推送到 `main` 后自动执行
+`build_site.py` → `mkdocs build --strict` → `check_links.py` → 上传 `site/`。
+
+首次发布前需要：
+
+1. 仓库 Settings → Pages → Source 选择 **GitHub Actions**。
+2. 推送到 `main`。
+
+`site_url` 已设为上述 Pages 地址；如果仓库改名，需要同步修改 [mkdocs.yml](mkdocs.yml) 与 [book.yml](book.yml)。
+
 质量闸门：`mkdocs build --strict` 退出码 0；`check_links.py` 报告缺失链接 0、缺失锚点 0。
 
 ## 说明

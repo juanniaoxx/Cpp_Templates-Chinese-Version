@@ -80,3 +80,5 @@ for m in missing[:10]:
     print("  ", m)
 for m in anchors_missing[:10]:
     print("  ", m)
+if missing or anchors_missing:
+    sys.exit(1)

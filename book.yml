@@ -4,8 +4,8 @@ book:
   edition: 第 2 版，2017
   authors: David Vandevoorde、Nicolai M. Josuttis、Douglas Gregor
   publisher: Addison-Wesley
-  site_url: https://example.github.io/cpp-templates-zh/
-  repo: 
+  site_url: https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/
+  repo: https://github.com/juanniaoxx/Cpp_Templates-Chinese-Version
 volumes:
   - {'no': 第1卷, zh: 基础, en: The Basics}
   - {'no': 第2卷, zh: 深入模板, en: Templates in Depth}
